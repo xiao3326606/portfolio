@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>王利民 · AI 产品体验设计师</title>
   <meta name="description" content="王利民的个人作品集：12 年设计经验，专注 AI 应用产品体验设计、设计系统与 AI 设计工作流。" />
-  <link rel="stylesheet" href="style.css?v=20261228e" />
+  <link rel="preload" as="font" type="font/woff2" href="./vendor/rubik-pixels-hello.woff2" crossorigin />
+  <link rel="preload" as="image" href="portrait.jpg" fetchpriority="high" />
+  <link rel="modulepreload" href="./vendor/three.module.min.js" />
+  <link rel="stylesheet" href="style.css?v=20261228f" />
   <script type="importmap">
-    { "imports": { "three": "./vendor/three.module.js" } }
+    { "imports": { "three": "./vendor/three.module.min.js" } }
   </script>
 </head>
 <body>
@@ -78,7 +81,7 @@
 
           <aside class="about-side">
             <figure class="about-photo reveal">
-              <img src="about-photo.jpg" alt="王利民个人照片" />
+              <img src="about-photo.jpg" alt="王利民个人照片" loading="lazy" decoding="async" />
             </figure>
             <ol class="path reveal">
               <li><em>2013</em>品牌 / 平面视觉</li>
@@ -103,7 +106,7 @@
 
           <article class="case reveal">
             <button class="case-visual has-gallery" type="button" data-gallery="agents" aria-label="点击放大查看场景级智能体界面图集（共 5 张）">
-              <img src="assets/agents/02.jpg" alt="知本 Agents · 场景级智能体界面预览" />
+              <img src="assets/agents/02.jpg" alt="知本 Agents · 场景级智能体界面预览" loading="lazy" decoding="async" />
               <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">5 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
             </button>
             <div class="case-body">
@@ -117,7 +120,7 @@
 
           <article class="case reveal">
             <button class="case-visual has-gallery" type="button" data-gallery="zhiyan" aria-label="点击放大查看知本智研界面图集（共 4 张）">
-              <img src="assets/zhiyan/02.jpg" alt="知本智研 · 科研助手界面预览" />
+              <img src="assets/zhiyan/02.jpg" alt="知本智研 · 科研助手界面预览" loading="lazy" decoding="async" />
               <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">4 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
             </button>
             <div class="case-body">
@@ -131,7 +134,7 @@
 
           <article class="case reveal">
             <button class="case-visual has-gallery" type="button" data-gallery="acaflow" aria-label="点击放大查看 AcaFlow 界面图集（共 4 张）">
-              <img src="assets/acaflow/04.jpg" alt="AcaFlow · AI 情报系统界面预览" />
+              <img src="assets/acaflow/04.jpg" alt="AcaFlow · AI 情报系统界面预览" loading="lazy" decoding="async" />
               <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">4 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
             </button>
             <div class="case-body">
@@ -204,7 +207,7 @@
             <div class="card reveal"><i>C</i><h4>设计体系搭建</h4><p>PC / 移动端组件库与视觉规范，从 0 到 1 建立并持续维护。</p></div>
             <div class="card reveal"><i>D</i><h4>AI 设计工程化</h4><p>设计系统 → Skill → AI 生成，让规范真正被执行。</p></div>
             <div class="card reveal"><i>E</i><h4>品牌与视觉表现</h4><p>KV、插画、运营活动与发布会物料，懂品牌也懂营销。</p></div>
-            <div class="card reveal tools"><h4>常用工具</h4><p>Figma · MasterGo · Sketch · Photoshop · Illustrator · AI 生成 / 编码工具</p></div>
+            <div class="card reveal tools"><h4>常用工具</h4><p>Codex · Claude Code · Figma · Photoshop · Illustrator</p></div>
           </div>
         </div>
       </section>
@@ -220,7 +223,7 @@
           <div class="archive">
             <div class="arc reveal">
               <button class="arc-thumb has-gallery" type="button" data-gallery="saas" aria-label="点击放大查看 B 端 SaaS 界面与组件规范图集（共 3 张）">
-                <img src="assets/saas/01.jpg" alt="B 端 SaaS 界面预览 · 爱乐·幼与三味书屋后台" />
+                <img src="assets/saas/01.jpg" alt="B 端 SaaS 界面预览 · 爱乐·幼与三味书屋后台" loading="lazy" decoding="async" />
                 <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">3 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
               </button>
               <h4>B 端 SaaS</h4>
@@ -228,7 +231,7 @@
             </div>
             <div class="arc reveal">
               <button class="arc-thumb has-gallery" type="button" data-gallery="miniprogram" aria-label="点击放大查看 C 端小程序与运营活动界面图集（共 9 张）">
-                <img src="assets/miniprogram/03.jpg" alt="C 端小程序与运营活动界面预览 · 三味书屋绘本馆" />
+                <img src="assets/miniprogram/03.jpg" alt="C 端小程序与运营活动界面预览 · 三味书屋绘本馆" loading="lazy" decoding="async" />
                 <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">9 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
               </button>
               <h4>C 端小程序 · 运营活动</h4>
@@ -236,7 +239,7 @@
             </div>
             <div class="arc reveal">
               <button class="arc-thumb has-gallery" type="button" data-gallery="branding" aria-label="点击放大查看运营与品牌视觉作品图集（共 22 组）">
-                <img src="assets/branding/02.jpg" alt="运营与品牌视觉作品预览 · 玖茉品牌 VI" />
+                <img src="assets/branding/02.jpg" alt="运营与品牌视觉作品预览 · 玖茉品牌 VI" loading="lazy" decoding="async" />
                 <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">22 组</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
               </button>
               <h4>运营 / 品牌视觉</h4>
@@ -290,7 +293,7 @@
     <div class="modal-card">
       <button class="modal-close" type="button" aria-label="关闭" data-close-contact>×</button>
       <div class="qr-box">
-        <img src="wechat-qr.jpg" alt="王利民微信二维码" />
+        <img src="wechat-qr.jpg" alt="王利民微信二维码" loading="lazy" decoding="async" />
       </div>
       <p class="qr-tip">微信扫一扫，添加好友</p>
       <div class="modal-rows">
