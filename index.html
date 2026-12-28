@@ -8,10 +8,11 @@
   <link rel="preload" as="font" type="font/woff2" href="./vendor/rubik-pixels-hello.woff2" crossorigin />
   <link rel="preload" as="image" href="portrait.jpg" fetchpriority="high" />
   <link rel="modulepreload" href="./vendor/three.module.min.js" />
-  <link rel="stylesheet" href="style.css?v=20261228f" />
+  <link rel="stylesheet" href="style.css?v=20261228g" />
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.min.js" } }
   </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="ffaed93d-ce1d-4d72-994b-84c75b6d0bee"></script>
 </head>
 <body>
   <canvas id="gl" aria-hidden="true"></canvas>
@@ -60,16 +61,16 @@
       <div class="wrap">
         <div class="about-head">
           <p class="eyebrow reveal"><span>01</span>About</p>
-          <h2 class="display reveal">让复杂的 AI 能力<br />变得<span class="holo">可信、可用、好看</span></h2>
+          <h2 class="display reveal">让复杂的 AI 能力<br />变得<span class="holo">清晰、可信、好用</span></h2>
         </div>
         <div class="about-grid">
           <div class="about-main">
             <p class="lead reveal">
-              Hi，我是一名拥有 12 年经验的产品体验设计师。从品牌视觉、运营设计，到 B 端 SaaS 与设计体系，
-              如今专注于 <strong>AI 应用产品</strong> 的体验设计——制造业场景智能体、科研助手、AI 情报系统。
+              拥有 12 年产品与视觉设计经验。从品牌视觉、C 端产品一路走到 B 端 SaaS 与设计体系，
+              如今专注于 <strong>AI 应用产品</strong> 的体验设计——覆盖制造业场景智能体、科研助手与 AI 情报系统。
             </p>
             <p class="lead reveal">
-              我也在用 AI 重塑设计工作流：把设计系统封装成 Skill，让 AI 生成的每一个界面都符合规范。
+              在做好产品体验的同时，我也持续探索 <strong>AI 原生设计工作流</strong>：将设计系统沉淀为 AI 可读、可调用的 Skill，让规范真正成为生产力，而不是停留在文档里。
             </p>
             <div class="stats-row reveal">
               <div class="stat-item"><b>12<sup>+</sup></b><span>年设计经验</span></div>
@@ -159,17 +160,38 @@
 
           <ol class="flow reveal">
             <li><b>01</b><h4>定义设计系统</h4><p>与 AI 协作梳理原则、Token、组件</p></li>
-            <li><b>02</b><h4>三层载体</h4><p>MD 规范 · CSS Token · HTML 组件</p></li>
+            <li><b>02</b><h4>三层载体</h4><p>MD 规范 · CSS Token · HTML 文档</p></li>
             <li><b>03</b><h4>封装为 Skill</h4><p>AI 可读取、可调用的设计说明</p></li>
             <li><b>04</b><h4>GitHub 托管</h4><p>版本管理，团队共享</p></li>
             <li><b>05</b><h4>基于 Skill 生成</h4><p>输出符合规范的界面</p></li>
             <li class="loop"><b>↺</b><h4>走查反馈</h4><p>问题回流，规范持续迭代</p></li>
           </ol>
 
-          <div class="files reveal">
-            <div class="file"><span>design-system.md</span><p>设计原则、用法说明——写给 AI 读的规范</p></div>
-            <div class="file"><span>tokens.css</span><p>颜色、字号、间距、圆角等 Design Token</p></div>
-            <div class="file"><span>components.html</span><p>组件示例——让 AI 照着“抄”的标准答案</p></div>
+          <div class="files-block reveal">
+            <p class="files-lead"><strong>为什么是三层载体？</strong>MD 规范文档与 CSS Token 主要给 AI 阅读和调用，确保生成结果严谨一致；HTML 文档则面向设计师，用来在视觉上直观观察规范呈现在界面上的真实效果。</p>
+            <div class="files">
+              <div class="file">
+                <div class="file-head">
+                  <span class="file-name">design-system.md</span>
+                  <em class="file-role">供 AI 阅读</em>
+                </div>
+                <p>Markdown 格式的规范文档，记录设计原则、组件结构与用法规则，帮助 AI 准确理解设计意图。</p>
+              </div>
+              <div class="file">
+                <div class="file-head">
+                  <span class="file-name">tokens.css</span>
+                  <em class="file-role">供 AI 阅读</em>
+                </div>
+                <p>CSS Token 格式的样式文档，定义色彩、字号、间距、圆角等精确变量，供 AI 生成代码时直接引用。</p>
+              </div>
+              <div class="file is-visual">
+                <div class="file-head">
+                  <span class="file-name">design-system.html</span>
+                  <em class="file-role">供设计师视觉观察</em>
+                </div>
+                <p>HTML 格式的可视化文档，让设计师在界面上直观看到这套规范与组件的实际视觉呈现效果。</p>
+              </div>
+            </div>
           </div>
 
           <div class="spec-showcase reveal">
@@ -332,6 +354,6 @@
     <button class="lightbox-nav next" id="galleryNext" type="button" aria-label="下一张">›</button>
   </div>
 
-  <script type="module" src="main.js?v=20261228"></script>
+  <script type="module" src="main.js?v=20261228b"></script>
 </body>
 </html>

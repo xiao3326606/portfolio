@@ -454,8 +454,32 @@ const GALLERIES = {
   ],
 };
 
+/* ------------------------------------------------------------------ *
+ * Analytics (Umami custom events)
+ * ------------------------------------------------------------------ */
+const GALLERY_LABELS = {
+  agents: "场景级智能体",
+  zhiyan: "知本智研",
+  acaflow: "AcaFlow",
+  saas: "B 端 SaaS",
+  miniprogram: "C 端小程序 · 运营活动",
+  branding: "运营 / 品牌视觉",
+};
+
+function track(eventName, payload) {
+  try {
+    if (typeof window.umami?.track === "function") {
+      if (payload) window.umami.track(eventName, payload);
+      else window.umami.track(eventName);
+    }
+  } catch {
+    // Ignore analytics errors
+  }
+}
+
 let activeGallery = null;
 let activeIndex = 0;
+let galleryViewedSlides = new Set();
 
 function renderGallerySlide() {
   if (!activeGallery) return;
@@ -500,6 +524,7 @@ function renderGallerySlide() {
   }
   galleryCaption.textContent = item.caption;
   galleryCount.textContent = `${activeIndex + 1} / ${items.length}`;
+  galleryViewedSlides.add(activeIndex);
   galleryDots.querySelectorAll("button").forEach((dot, i) => {
     dot.classList.toggle("active", i === activeIndex);
   });
@@ -510,6 +535,12 @@ function openGallery(name, startIndex = 0) {
   if (!items || !items.length) return;
   activeGallery = name;
   activeIndex = startIndex;
+  galleryViewedSlides = new Set([startIndex]);
+  track("gallery_open", {
+    project: name,
+    title: GALLERY_LABELS[name] || name,
+    total: items.length,
+  });
   galleryDots.innerHTML = items.map((_, i) => `<button type="button" aria-label="第 ${i + 1} 张"></button>`).join("");
   galleryDots.querySelectorAll("button").forEach((dot, i) => {
     dot.addEventListener("click", () => { activeIndex = i; renderGallerySlide(); });
@@ -520,9 +551,19 @@ function openGallery(name, startIndex = 0) {
 }
 
 function closeGallery() {
+  if (activeGallery) {
+    const items = GALLERIES[activeGallery] || [];
+    track("gallery_close", {
+      project: activeGallery,
+      title: GALLERY_LABELS[activeGallery] || activeGallery,
+      viewed: galleryViewedSlides.size,
+      total: items.length,
+    });
+  }
   galleryModal?.classList.remove("open");
   galleryModal?.setAttribute("aria-hidden", "true");
   activeGallery = null;
+  galleryViewedSlides.clear();
 }
 
 function stepGallery(delta) {
@@ -554,7 +595,10 @@ function setContactModal(open) {
   contactModal?.setAttribute("aria-hidden", String(!open));
 }
 document.querySelectorAll("[data-open-contact]").forEach((btn) => {
-  btn.addEventListener("click", () => setContactModal(true));
+  btn.addEventListener("click", () => {
+    setContactModal(true);
+    track("contact_modal_open", { source: btn.id || "hero" });
+  });
 });
 document.querySelectorAll("[data-close-contact]").forEach((btn) => {
   btn.addEventListener("click", () => setContactModal(false));
@@ -565,6 +609,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
   btn.addEventListener("click", async () => {
     const text = btn.dataset.copy;
     if (!text) return;
+    track("contact_copy", { type: text.includes("@") ? "email" : "phone" });
     try {
       await navigator.clipboard.writeText(text);
       btn.classList.add("copied");
@@ -578,6 +623,21 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.setAttribute("title", "请手动复制");
     }
   });
+});
+
+// Direct phone / email link clicks (contact section & modal)
+document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const href = link.getAttribute("href") || "";
+    const type = href.startsWith("mailto:") ? "email" : "phone";
+    const source = link.closest("#contactModal") ? "modal" : "contact_section";
+    track("contact_link_click", { type, source });
+  });
+});
+
+// Live Design System fullscreen button
+document.querySelector(".spec-open-btn")?.addEventListener("click", () => {
+  track("design_system_fullscreen", { target: "design-system/index.html" });
 });
 
 const getDocTop = (el) => Math.round(el.getBoundingClientRect().top + scrollY);
@@ -676,6 +736,8 @@ document.querySelectorAll("[data-jump]").forEach((a) => {
     const href = a.getAttribute("href");
     if (!href || !href.startsWith("#")) return;
     e.preventDefault();
+    const source = a.closest(".nav-links") ? "nav" : "footer";
+    track("nav_click", { target: href.slice(1), label: a.textContent.trim(), source });
     if (href === "#top") {
       // Explicit click on Logo returns to the voxel portrait
       setEnteredPortfolio(false);
@@ -700,6 +762,21 @@ const revealObserver = new IntersectionObserver((entries) => {
   }
 }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+// Section view tracking (fires once per section per session)
+const viewedSections = new Set();
+const sectionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const id = entry.target.id;
+    if (id && !viewedSections.has(id)) {
+      viewedSections.add(id);
+      track("section_view", { section: id });
+      sectionObserver.unobserve(entry.target);
+    }
+  }
+}, { threshold: 0.25 });
+document.querySelectorAll("main section[id]").forEach((sec) => sectionObserver.observe(sec));
 
 // Active nav link tracking
 const navLinks = [...document.querySelectorAll(".nav-links a")];

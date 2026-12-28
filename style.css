@@ -370,12 +370,25 @@ main { --mono: var(--sans); font-family: var(--sans); }
 .flow h4 { margin-top: 16px; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--fg); }
 .flow p { margin-top: 6px; font-size: 13.5px; line-height: 1.68; color: var(--muted); }
 .flow .loop { background: rgba(19, 80, 91, .045); }
-.files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.files-block { margin-top: 28px; }
+.files-lead { font-size: 14px; line-height: 1.75; color: var(--muted); margin-bottom: 14px; }
+.files-lead strong { color: var(--fg); font-weight: 600; }
+.files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .file { padding: 22px; border: 0.5px solid var(--line); border-radius: var(--radius); background: var(--bg-2); transition: transform .5s var(--ease), border-color .4s, box-shadow .45s var(--ease); }
 .file:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: var(--shadow-hover); }
-.file span { font: 600 13.5px var(--mono); color: var(--fg); }
-.file span::before { content: "▤ "; color: var(--accent); }
-.file p { margin-top: 8px; font-size: 13.5px; line-height: 1.68; color: var(--muted); }
+.file-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.file-name { font: 600 13.5px var(--mono); color: var(--fg); }
+.file-name::before { content: "▤ "; color: var(--accent); }
+.file-role {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px; border-radius: 999px;
+  font-style: normal; font-size: 11.5px; font-weight: 500; line-height: 1.5;
+  color: var(--accent); background: rgba(19, 80, 91, .08);
+  border: 0.5px solid rgba(19, 80, 91, .16);
+}
+.file.is-visual { background: rgba(19, 80, 91, .03); border-color: rgba(19, 80, 91, .22); }
+.file.is-visual .file-role { color: #ffffff; background: var(--accent); border-color: var(--accent); }
+.file p { margin-top: 10px; font-size: 13.5px; line-height: 1.68; color: var(--muted); }
 .note { margin-top: 28px; font-size: 13px; color: var(--muted); }
 .note a { color: var(--muted); border-bottom: 0.5px solid var(--line-2); }
 
