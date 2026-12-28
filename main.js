@@ -369,7 +369,7 @@ const GALLERIES = {
     { src: "assets/zhiyan/01.jpg", caption: "知识问答 · 文献共识分析与可追溯引用" },
     { src: "assets/zhiyan/02.jpg", caption: "知识图谱 · 实体关系可视化与文献趋势" },
     { src: "assets/zhiyan/03.jpg", caption: "矩阵阅读 · 多文献对比与 AI 研读对话" },
-    { src: "assets/zhiyan/04.jpg", caption: "文献概览 · 摘要拆解与智能对话研读" },
+    { src: "assets/zhiyan/04.jpg?v=2", caption: "文献概览 · 摘要拆解与智能对话研读" },
   ],
   acaflow: [
     { src: "assets/acaflow/01.jpg", caption: "速递今日生成 · 研究画像构建、召回筛选与状态反馈" },
