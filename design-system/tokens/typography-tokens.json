@@ -1,0 +1,184 @@
+{
+  "$metadata": {
+    "tokenSetOrder": ["ui/字号", "ui/行高", "内容层/字号", "内容层/行高", "字重"]
+  },
+  "ui": {
+    "字号": {
+      "display": {
+        "value": "28",
+        "type": "fontSizes",
+        "description": "登录页、落地页视觉核心标题，工具内页几乎不用"
+      },
+      "h1": {
+        "value": "26",
+        "type": "fontSizes",
+        "description": "每个页面唯一，当前页面名称"
+      },
+      "h2": {
+        "value": "18",
+        "type": "fontSizes",
+        "description": "功能区块标题、弹窗标题、Drawer 主标题"
+      },
+      "h3": {
+        "value": "16",
+        "type": "fontSizes",
+        "description": "较重要的卡片标题、详情面板小节标题"
+      },
+      "h4": {
+        "value": "15",
+        "type": "fontSizes",
+        "description": "普通卡片标题、侧边栏分区名、次级表单分组"
+      },
+      "body": {
+        "value": "14",
+        "type": "fontSizes",
+        "description": "UI 说明文字、描述性段落"
+      },
+      "small": {
+        "value": "13",
+        "type": "fontSizes",
+        "description": "表格内容、导航菜单项、表单 Label、辅助说明"
+      },
+      "caption": {
+        "value": "12",
+        "type": "fontSizes",
+        "description": "时间戳、作者、字数统计等次级元数据"
+      },
+      "label": {
+        "value": "12",
+        "type": "fontSizes",
+        "description": "侧边栏分组标签、设置页分区标题；字间距 0.05em"
+      }
+    },
+    "行高": {
+      "display": {
+        "value": "125%",
+        "type": "lineHeights",
+        "description": "28px × 1.25"
+      },
+      "h1": {
+        "value": "125%",
+        "type": "lineHeights",
+        "description": "26px × 1.25"
+      },
+      "h2": {
+        "value": "140%",
+        "type": "lineHeights",
+        "description": "18px × 1.4"
+      },
+      "h3": {
+        "value": "150%",
+        "type": "lineHeights",
+        "description": "16px × 1.5"
+      },
+      "h4": {
+        "value": "150%",
+        "type": "lineHeights",
+        "description": "15px × 1.5"
+      },
+      "body": {
+        "value": "160%",
+        "type": "lineHeights",
+        "description": "14px × 1.6"
+      },
+      "small": {
+        "value": "160%",
+        "type": "lineHeights",
+        "description": "13px × 1.6"
+      },
+      "caption": {
+        "value": "150%",
+        "type": "lineHeights",
+        "description": "12px × 1.5"
+      },
+      "label": {
+        "value": "120%",
+        "type": "lineHeights",
+        "description": "12px × 1.2，用于徽章、标签等不换行场景"
+      }
+    }
+  },
+  "内容层": {
+    "字号": {
+      "h1": {
+        "value": "20",
+        "type": "fontSizes",
+        "description": "内容区最高级标题（较少使用）"
+      },
+      "h2": {
+        "value": "18",
+        "type": "fontSizes",
+        "description": "内容区主要章节标题"
+      },
+      "h3": {
+        "value": "16",
+        "type": "fontSizes",
+        "description": "内容区小节标题"
+      },
+      "body": {
+        "value": "16",
+        "type": "fontSizes",
+        "description": "正文段落、科研问答回答、文章主体"
+      },
+      "small": {
+        "value": "14",
+        "type": "fontSizes",
+        "description": "文献摘要列表、条目说明"
+      },
+      "caption": {
+        "value": "12",
+        "type": "fontSizes",
+        "description": "来源引用、脚注，不用于主要阅读内容"
+      }
+    },
+    "行高": {
+      "h1": {
+        "value": "130%",
+        "type": "lineHeights",
+        "description": "20px × 1.3"
+      },
+      "h2": {
+        "value": "140%",
+        "type": "lineHeights",
+        "description": "18px × 1.4"
+      },
+      "h3": {
+        "value": "150%",
+        "type": "lineHeights",
+        "description": "16px × 1.5"
+      },
+      "body": {
+        "value": "175%",
+        "type": "lineHeights",
+        "description": "16px × 1.75，长时间阅读核心参数"
+      },
+      "small": {
+        "value": "170%",
+        "type": "lineHeights",
+        "description": "14px × 1.7"
+      },
+      "caption": {
+        "value": "150%",
+        "type": "lineHeights",
+        "description": "12px × 1.5"
+      }
+    }
+  },
+  "字重": {
+    "regular": {
+      "value": "400",
+      "type": "fontWeights",
+      "description": "正文、说明、辅助信息，默认状态"
+    },
+    "medium": {
+      "value": "500",
+      "type": "fontWeights",
+      "description": "标题、强调、激活态导航项、表格表头"
+    },
+    "semibold": {
+      "value": "600",
+      "type": "fontWeights",
+      "description": "需要更强视觉权重的强调场景"
+    }
+  }
+}

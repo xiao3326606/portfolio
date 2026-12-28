@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Button · 按钮 · 知本 Design System</title>
+<style>
+  :root {
+    /* Brand/Blue */
+    --color-brand-300:  #5BB8C7;
+    --color-brand-400:  #379FB4;
+    --color-brand-500:  #1985A1;
+    /* Brand/Teal */
+    --color-teal-300:   #4D969D;
+    --color-teal-400:   #2B727C;
+    --color-teal-500:   #13505B;
+    /* Neutral */
+    --color-gray-900:   #212529;
+    --color-gray-800:   #383E46;
+    --color-gray-700:   #495057;
+    --color-gray-600:   #6C757D;
+    --color-gray-400:   #CED4DA;
+    --color-gray-300:   #DEE2E6;
+    --color-gray-200:   #E9ECEF;
+    --color-gray-100:   #F8F9FA;
+    /* Status/Red */
+    --color-danger-400: #EC4C51;
+    --color-danger-500: #E72836;
+    --color-danger-600: #C0192A;
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: #FCFCFC; color: var(--color-gray-900); }
+
+  /* ── Page Header ── */
+  .page-header { background: #13505B; padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .content { padding: 48px; max-width: 1020px; margin: 0 auto; }
+
+  .section { margin-bottom: 52px; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-gray-600);
+    margin-bottom: 24px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+
+  .group { margin-bottom: 32px; }
+  .group-label { font-size: 12px; color: var(--color-gray-600); margin-bottom: 16px; font-weight: 500; }
+
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .row--lg { gap: 20px; }
+  .row--baseline { align-items: baseline; }
+
+  /* ── 按钮基础 ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font);
+    font-weight: 400;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+    text-decoration: none;
+  }
+
+  /* ── 尺寸 ── */
+  .btn-lg { height: 48px; padding: 0 20px; font-size: 16px; font-weight: 500; border-radius: 6px; }
+  .btn-md { height: 38px; padding: 0 20px; font-size: 14px; border-radius: 4px; }
+  .btn-sm { height: 28px; padding: 0 12px; font-size: 12px; border-radius: 4px; }
+
+  /* ── Primary ── */
+  .btn-primary { background: var(--color-brand-500); color: #fff; }
+  .btn-primary:not(.disabled):hover  { background: var(--color-brand-400); }
+  .btn-primary:not(.disabled):active,
+  .btn-primary.sim-active            { background: var(--color-brand-300); }
+  .btn-primary.disabled { opacity: 0.5; pointer-events: none; }
+
+  /* ── Secondary ── */
+  .btn-secondary { background: var(--color-teal-500); color: #fff; }
+  .btn-secondary:not(.disabled):hover  { background: var(--color-teal-400); }
+  .btn-secondary:not(.disabled):active,
+  .btn-secondary.sim-active            { background: var(--color-teal-300); }
+  .btn-secondary.disabled { opacity: 0.5; pointer-events: none; }
+
+  /* ── Tertiary ── */
+  .btn-tertiary { background: var(--color-gray-900); color: #fff; }
+  .btn-tertiary:not(.disabled):hover  { background: var(--color-gray-800); }
+  .btn-tertiary:not(.disabled):active,
+  .btn-tertiary.sim-active            { background: var(--color-gray-700); }
+  .btn-tertiary.disabled { opacity: 0.5; pointer-events: none; }
+
+  /* ── Ghost ── */
+  .btn-ghost { background: var(--color-gray-200); color: var(--color-gray-900); }
+  .btn-ghost:not(.disabled):hover  { background: var(--color-gray-300); }
+  .btn-ghost:not(.disabled):active,
+  .btn-ghost.sim-active            { background: var(--color-gray-400); }
+  .btn-ghost.disabled { opacity: 0.5; pointer-events: none; }
+
+  /* ── Outline ── */
+  .btn-outline { background: #fff; border: 1px solid var(--color-gray-200); color: var(--color-gray-900); }
+  .btn-outline:not(.disabled):hover  { background: var(--color-gray-200); border-color: var(--color-gray-200); }
+  .btn-outline:not(.disabled):active,
+  .btn-outline.sim-active            { background: var(--color-gray-300); border-color: var(--color-gray-300); }
+  .btn-outline.disabled { opacity: 0.5; pointer-events: none; }
+
+  /* ── Danger ── */
+  .btn-danger { background: var(--color-danger-600); color: #fff; }
+  .btn-danger:not(.disabled):hover  { background: var(--color-danger-500); }
+  .btn-danger:not(.disabled):active,
+  .btn-danger.sim-active            { background: var(--color-danger-400); }
+  .btn-danger.disabled { opacity: 0.5; pointer-events: none; }
+
+  /* ── Hover / Active 模拟（状态表格用）── */
+  .btn-primary.sim-hover   { background: var(--color-brand-400); }
+  .btn-secondary.sim-hover { background: var(--color-teal-400); }
+  .btn-tertiary.sim-hover  { background: var(--color-gray-800); }
+  .btn-ghost.sim-hover     { background: var(--color-gray-300); }
+  .btn-outline.sim-hover   { background: var(--color-gray-200); border-color: var(--color-gray-200); }
+  .btn-danger.sim-hover    { background: var(--color-danger-500); }
+
+  /* ── Loading Spinner ── */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn-spinner-svg {
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .btn-loading { opacity: 0.85; pointer-events: none; cursor: not-allowed; }
+
+  /* 状态对比表格区 */
+  .state-table { width: 100%; border-collapse: collapse; }
+  .state-table th {
+    font-size: 11px; font-weight: 600; color: var(--color-gray-600);
+    text-align: left; padding: 0 0 10px;
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+  .state-table td {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-gray-100);
+    vertical-align: middle;
+  }
+  .state-table td:first-child {
+    font-size: 12px; color: var(--color-gray-600);
+    font-weight: 500; width: 100px;
+  }
+  .state-table .cell { display: flex; gap: 12px; align-items: center; }
+
+  /* 场景示例框 */
+  .scene-box {
+    background: var(--color-gray-100);
+    border-radius: 8px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .scene-label {
+    font-size: 11px;
+    color: var(--color-gray-600);
+    margin-bottom: 4px;
+  }
+
+  /* 注意事项 */
+  .rule-list { display: flex; flex-direction: column; gap: 10px; }
+  .rule {
+    font-size: 13px; color: var(--color-gray-900);
+    line-height: 1.7; padding-left: 16px;
+    border-left: 3px solid var(--color-brand-500);
+  }
+  .rule em { font-style: normal; color: var(--color-gray-600); font-size: 12px; }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Button · 按钮</h1>
+  <p class="ds-page-header__desc">6 种类型 × 3 种尺寸 × 4 种状态，含图标与加载态</p>
+</header>
+
+<div class="content">
+
+<!-- ─── 类型 ─── -->
+<div class="section">
+  <div class="section-title">Type · 类型</div>
+
+  <div class="group">
+    <div class="group-label">6 种类型 · Medium 尺寸 · Default 状态</div>
+    <div class="row row--lg">
+      <button class="btn btn-md btn-primary">Primary</button>
+      <button class="btn btn-md btn-secondary">Secondary</button>
+      <button class="btn btn-md btn-tertiary">Tertiary</button>
+      <button class="btn btn-md btn-ghost">Ghost</button>
+      <button class="btn btn-md btn-outline">Outline</button>
+      <button class="btn btn-md btn-danger">Danger</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 尺寸 ─── -->
+<div class="section">
+  <div class="section-title">Size · 尺寸</div>
+
+  <div class="group">
+    <div class="group-label">Large · 48px / 16px / 500 · 圆角 6px</div>
+    <div class="row row--lg">
+      <button class="btn btn-lg btn-primary">Primary</button>
+      <button class="btn btn-lg btn-tertiary">Tertiary</button>
+      <button class="btn btn-lg btn-ghost">Ghost</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Medium · 38px / 14px / 400 · 圆角 4px</div>
+    <div class="row row--lg">
+      <button class="btn btn-md btn-primary">Primary</button>
+      <button class="btn btn-md btn-tertiary">Tertiary</button>
+      <button class="btn btn-md btn-ghost">Ghost</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Small · 28px / 12px / 400 · 圆角 4px</div>
+    <div class="row row--lg">
+      <button class="btn btn-sm btn-primary">Primary</button>
+      <button class="btn btn-sm btn-tertiary">Tertiary</button>
+      <button class="btn btn-sm btn-ghost">Ghost</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 状态 ─── -->
+<div class="section">
+  <div class="section-title">State · 状态</div>
+
+  <table class="state-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Primary</th>
+        <th>Secondary</th>
+        <th>Tertiary</th>
+        <th>Ghost</th>
+        <th>Outline</th>
+        <th>Danger</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Default</td>
+        <td><button class="btn btn-md btn-primary">按钮</button></td>
+        <td><button class="btn btn-md btn-secondary">按钮</button></td>
+        <td><button class="btn btn-md btn-tertiary">按钮</button></td>
+        <td><button class="btn btn-md btn-ghost">按钮</button></td>
+        <td><button class="btn btn-md btn-outline">按钮</button></td>
+        <td><button class="btn btn-md btn-danger">按钮</button></td>
+      </tr>
+      <tr>
+        <td>Hover</td>
+        <td><button class="btn btn-md btn-primary sim-hover">按钮</button></td>
+        <td><button class="btn btn-md btn-secondary sim-hover">按钮</button></td>
+        <td><button class="btn btn-md btn-tertiary sim-hover">按钮</button></td>
+        <td><button class="btn btn-md btn-ghost sim-hover">按钮</button></td>
+        <td><button class="btn btn-md btn-outline sim-hover">按钮</button></td>
+        <td><button class="btn btn-md btn-danger sim-hover">按钮</button></td>
+      </tr>
+      <tr>
+        <td>Active</td>
+        <td><button class="btn btn-md btn-primary sim-active">按钮</button></td>
+        <td><button class="btn btn-md btn-secondary sim-active">按钮</button></td>
+        <td><button class="btn btn-md btn-tertiary sim-active">按钮</button></td>
+        <td><button class="btn btn-md btn-ghost sim-active">按钮</button></td>
+        <td><button class="btn btn-md btn-outline sim-active">按钮</button></td>
+        <td><button class="btn btn-md btn-danger sim-active">按钮</button></td>
+      </tr>
+      <tr>
+        <td>Loading</td>
+        <td><button class="btn btn-md btn-primary btn-loading"><svg class="btn-spinner-svg" width="16" height="16" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>按钮</button></td>
+        <td><button class="btn btn-md btn-secondary btn-loading"><svg class="btn-spinner-svg" width="16" height="16" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>按钮</button></td>
+        <td><button class="btn btn-md btn-tertiary btn-loading"><svg class="btn-spinner-svg" width="16" height="16" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>按钮</button></td>
+        <td><button class="btn btn-md btn-ghost btn-loading"><svg class="btn-spinner-svg" width="16" height="16" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(33,37,41,0.2)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>按钮</button></td>
+        <td><button class="btn btn-md btn-outline btn-loading"><svg class="btn-spinner-svg" width="16" height="16" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(33,37,41,0.2)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>按钮</button></td>
+        <td><button class="btn btn-md btn-danger btn-loading"><svg class="btn-spinner-svg" width="16" height="16" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>按钮</button></td>
+      </tr>
+      <tr>
+        <td>Disabled</td>
+        <td><button class="btn btn-md btn-primary disabled">按钮</button></td>
+        <td><button class="btn btn-md btn-secondary disabled">按钮</button></td>
+        <td><button class="btn btn-md btn-tertiary disabled">按钮</button></td>
+        <td><button class="btn btn-md btn-ghost disabled">按钮</button></td>
+        <td><button class="btn btn-md btn-outline disabled">按钮</button></td>
+        <td><button class="btn btn-md btn-danger disabled">按钮</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ─── 加载状态 ─── -->
+<div class="section">
+  <div class="section-title">Loading · 加载状态</div>
+
+  <div class="group">
+    <div class="group-label">各尺寸 · Tertiary</div>
+    <div class="row row--lg" style="align-items:flex-end;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button class="btn btn-lg btn-tertiary btn-loading"><svg class="btn-spinner-svg" width="18" height="18" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>提交</button>
+        <span style="font-size:11px;color:var(--color-gray-600);">Large</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button class="btn btn-md btn-tertiary btn-loading"><svg class="btn-spinner-svg" width="16" height="16" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>提交</button>
+        <span style="font-size:11px;color:var(--color-gray-600);">Medium</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button class="btn btn-sm btn-tertiary btn-loading"><svg class="btn-spinner-svg" width="12" height="12" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>提交</button>
+        <span style="font-size:11px;color:var(--color-gray-600);">Small</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">典型触发场景</div>
+    <div class="scene-box">
+      <div>
+        <div class="scene-label">表单提交中（主操作变 Loading，次要按钮同步禁用）</div>
+        <div class="row">
+          <button class="btn btn-md btn-ghost disabled">取消</button>
+          <button class="btn btn-md btn-tertiary btn-loading"><svg class="btn-spinner-svg" width="16" height="16" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>保存中</button>
+        </div>
+      </div>
+      <div>
+        <div class="scene-label">导出 / 生成报告</div>
+        <div class="row">
+          <button class="btn btn-md btn-primary btn-loading"><svg class="btn-spinner-svg" width="16" height="16" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/></svg>生成中</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">规则</div>
+    <div class="rule-list">
+      <div class="rule">点击触发后立即切换为 Loading 状态，按钮宽度保持不变，防止布局跳动。</div>
+      <div class="rule">Loading 期间按钮不可再次点击（pointer-events: none），避免重复提交。</div>
+      <div class="rule">并列的次要按钮（取消/返回）同步进入 Disabled 状态。</div>
+      <div class="rule">文字可改为进行时描述（「保存」→「保存中」），也可保持原文字，两者均可接受。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 带图标 ─── -->
+<div class="section">
+  <div class="section-title">Icon · 带图标</div>
+
+  <div class="group">
+    <div class="group-label">图标在左（Leading Icon）· Medium</div>
+    <div class="row row--lg">
+      <button class="btn btn-md btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        新建文献集
+      </button>
+      <button class="btn btn-md btn-tertiary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        导出
+      </button>
+      <button class="btn btn-md btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        搜索
+      </button>
+      <button class="btn btn-md btn-danger">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        删除
+      </button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">图标在右（Trailing Icon）· Medium</div>
+    <div class="row row--lg">
+      <button class="btn btn-md btn-primary">
+        开始使用
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <button class="btn btn-md btn-outline">
+        查看详情
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">仅图标（Icon Only）· 各尺寸</div>
+    <div class="row row--lg" style="align-items:flex-end;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button class="btn btn-lg btn-tertiary" style="padding:0;width:48px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <span style="font-size:11px;color:var(--color-gray-600);">Large 48px</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button class="btn btn-md btn-tertiary" style="padding:0;width:38px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <span style="font-size:11px;color:var(--color-gray-600);">Medium 38px</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button class="btn btn-sm btn-tertiary" style="padding:0;width:28px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <span style="font-size:11px;color:var(--color-gray-600);">Small 28px</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button class="btn btn-md btn-ghost" style="padding:0;width:38px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+        <span style="font-size:11px;color:var(--color-gray-600);">Ghost 更多</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 使用场景 ─── -->
+<div class="section">
+  <div class="section-title">Usage · 典型场景</div>
+
+  <div class="group">
+    <div class="group-label">主操作区（Tertiary + Ghost 并排）</div>
+    <div class="scene-box">
+      <div>
+        <div class="scene-label">表单提交 / 确认对话框</div>
+        <div class="row">
+          <button class="btn btn-md btn-tertiary">确认</button>
+          <button class="btn btn-md btn-ghost">取消</button>
+        </div>
+      </div>
+      <div>
+        <div class="scene-label">搜索 / 筛选</div>
+        <div class="row">
+          <button class="btn btn-md btn-tertiary">搜索</button>
+          <button class="btn btn-md btn-ghost">重置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">品牌引导 · Primary（一屏最多 1 个）</div>
+    <div class="scene-box">
+      <div class="scene-label">落地页 / 注册引导</div>
+      <div class="row">
+        <button class="btn btn-lg btn-primary">立即开始使用</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">商业转化 · Secondary</div>
+    <div class="scene-box">
+      <div class="scene-label">会员 / 付费升级</div>
+      <div class="row">
+        <button class="btn btn-lg btn-secondary">升级为专业版</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">破坏性操作 · Danger（需二次确认）</div>
+    <div class="scene-box">
+      <div class="scene-label">删除确认弹窗</div>
+      <div class="row">
+        <button class="btn btn-md btn-danger">删除文献集</button>
+        <button class="btn btn-md btn-ghost">取消</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 规则 ─── -->
+<div class="section">
+  <div class="section-title">Rules · 使用规则</div>
+  <div class="rule-list">
+    <div class="rule">同一操作区，Tertiary 为首选，配 Ghost 或 Outline 作次要操作。<em>（Primary / Secondary 属于特殊强调，不与 Tertiary 同区出现）</em></div>
+    <div class="rule">Primary 一屏最多出现 1 个，仅用于页面最核心的引导动作。</div>
+    <div class="rule">Secondary 限商业转化场景（付费、订阅、购买），不与 Primary 并列。</div>
+    <div class="rule">Danger 必须单独出现或置于破坏性操作专属区域，使用前需二次确认弹窗。</div>
+    <div class="rule">Ghost 不单独作为页面唯一操作按钮；Outline 不用于深色背景。</div>
+    <div class="rule">并列按钮排列顺序：次要操作在左，主要操作在右。<em>（符合从左到右的阅读习惯，用户视线落在右侧确认动作）</em></div>
+    <div class="rule">Disabled：Primary / Secondary / Tertiary / Danger → 整体 opacity 0.5；Ghost / Outline → 文字 opacity 0.5，背景不变。</div>
+  </div>
+</div>
+</div><!-- /.content -->
+<script src="ds-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popover · 气泡弹窗 · 知本 Design System</title>
+<style>
+  :root {
+    --teal-700: #13505B;
+    --brand-500: #1985A1;
+    --gray-900: #212529;
+    --gray-800: #383E46;
+    --gray-700: #495057;
+    --gray-600: #6C757D;
+    --gray-550: #8C959D;
+    --gray-500: #ADB5BD;
+    --gray-400: #CED4DA;
+    --gray-300: #DEE2E6;
+    --gray-200: #E9ECEF;
+    --gray-100: #F8F9FA;
+    --gray-50:  #FCFCFC;
+    --neutral-special: #ECF1F2;
+    --text-tertiary: #495057;
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --shadow-m: 0px 4px 12px -2px rgba(22,50,57,0.08), 0px 3px 6px -3px rgba(22,50,57,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--gray-50); color: var(--gray-900); min-height: 100vh; }
+
+  /* ── 页头 ── */
+  .header { background: var(--teal-700); padding: 40px 64px 36px; }
+  .header__back {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    text-decoration: none; margin-bottom: 16px; transition: color .15s;
+  }
+  .header__back:hover { color: rgba(255,255,255,0.85); }
+  .header__label { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .header__title { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .header__desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ── 主区 ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 48px 64px 80px; }
+  .section { margin-bottom: 56px; }
+  .section__header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  .section__title { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-600); white-space: nowrap; }
+  .section__line { flex: 1; height: 1px; background: var(--gray-200); }
+
+  /* ── spec-block ── */
+  .spec-block { background: #fff; border: 1px solid var(--gray-200); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .spec-block__preview {
+    background: var(--gray-100);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; overflow: hidden;
+  }
+  .spec-block__body { padding: 24px 28px; }
+  .spec-block__name { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 16px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 500; color: var(--gray-600); padding: 6px 12px 6px 0; border-bottom: 1px solid var(--gray-200); font-size: 12px; }
+  td { padding: 8px 12px 8px 0; color: var(--gray-800); border-bottom: 1px solid var(--gray-100); vertical-align: top; line-height: 1.5; }
+  tr:last-child td { border-bottom: none; }
+  td code { background: var(--gray-100); padding: 1px 5px; border-radius: 3px; font-size: 12px; font-family: "SF Mono","Menlo",monospace; color: var(--teal-700); }
+  .sub-title { font-size: 12px; font-weight: 600; color: var(--gray-600); letter-spacing: .05em; text-transform: uppercase; margin: 20px 0 10px; }
+
+  /* ── Popover ── */
+  .popover-demo-grid { display: flex; gap: 48px; align-items: flex-start; }
+  .demo-col { display: flex; flex-direction: column; gap: 6px; }
+  .demo-col__label { font-size: 11px; color: var(--gray-500); letter-spacing: .04em; margin-bottom: 4px; }
+  .trigger-btn {
+    height: 36px; padding: 0 14px;
+    background: var(--gray-200); border-radius: 6px;
+    font-size: 13px; color: var(--gray-900);
+    font-family: var(--font);
+    display: inline-flex; align-items: center; gap: 6px;
+    cursor: default; white-space: nowrap;
+  }
+  .popover-box {
+    background: #fff; border-radius: 12px; /* radius-m */
+    box-shadow: var(--shadow-m);
+    min-width: 160px;
+    margin-top: 8px;
+    padding: 8px;
+  }
+  .popover-item {
+    height: 45px; padding: 0 12px;
+    font-size: 14px; color: var(--gray-900);
+    display: flex; align-items: center; gap: 8px;
+    border-radius: 6px;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .popover-item::before { content: ''; position: absolute; inset: 0; background: transparent; border-radius: inherit; transition: background 0.12s; pointer-events: none; }
+  .popover-item--hover::before,
+  .popover-item:hover::before { background: rgba(0,0,0,0.06); }
+  .popover-item__icon { width: 16px; height: 16px; background: var(--gray-400); border-radius: 3px; flex-shrink: 0; }
+  .popover-divider { height: 1px; background: var(--gray-200); margin: 4px 0; }
+
+  .pos-diagram { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .pos-trigger {
+    height: 36px; padding: 0 14px;
+    background: var(--gray-200); border-radius: 6px;
+    font-size: 13px; color: var(--gray-900);
+    display: inline-flex; align-items: center; font-family: var(--font);
+  }
+  .pos-gap { width: 2px; height: 8px; background: var(--gray-400); margin-left: 16px; }
+  .pos-popover {
+    background: #fff; border-radius: 12px; /* radius-m */
+    box-shadow: var(--shadow-m);
+    padding: 10px 16px;
+    font-size: 13px; color: var(--gray-700); min-width: 140px;
+  }
+  .pos-note { margin-top: 10px; font-size: 11px; color: var(--gray-500); line-height: 1.6; }
+
+  .footer { text-align: center; padding: 32px; font-size: 12px; color: var(--gray-400); border-top: 1px solid var(--gray-200); }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Popover · 气泡弹窗</h1>
+  <p class="ds-page-header__desc">锚点定位，无遮罩，点击外部关闭。适用于操作菜单、快捷操作、补充说明。</p>
+</header>
+
+<div class="main">
+
+  <!-- ═══ Popover ═══ -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Popover · 气泡弹窗</div>
+      <div class="section__line"></div>
+    </div>
+
+    <div class="spec-block">
+      <div class="spec-block__preview" style="gap:48px;align-items:flex-start;padding:40px 48px;flex-wrap:wrap;">
+        <div class="demo-col">
+          <div class="demo-col__label">操作菜单</div>
+          <!-- IconPark: comment / headset / setting / logout -->
+          <div class="popover-box" style="margin-top:0;">
+            <div class="popover-item">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--gray-700);"><path d="M44 6H4V36H13V41L23 36H44V6Z"/><path d="M14 19.5V22.5"/><path d="M24 19.5V22.5"/><path d="M34 19.5V22.5"/></svg>
+              产品反馈
+            </div>
+            <div class="popover-item">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--gray-700);"><path d="M42 30V24.4615C42 14.2655 33.9411 6 24 6C14.0589 6 6 14.2655 6 24.4615V30"/><path d="M34 32C34 29.7909 35.7909 28 38 28H42V42H38C35.7909 42 34 40.2091 34 38V32Z"/><path d="M6 28H10C12.2091 28 14 29.7909 14 32V38C14 40.2091 12.2091 42 10 42H6V28Z"/></svg>
+              微信客服
+            </div>
+            <div class="popover-item">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" style="flex-shrink:0;color:var(--gray-700);"><path d="M36.686 15.171C37.9364 16.9643 38.8163 19.0352 39.2147 21.2727H44V26.7273H39.2147C38.8163 28.9648 37.9364 31.0357 36.686 32.829L40.0706 36.2137L36.2137 40.0706L32.829 36.686C31.0357 37.9364 28.9648 38.8163 26.7273 39.2147V44H21.2727V39.2147C19.0352 38.8163 16.9643 37.9364 15.171 36.686L11.7863 40.0706L7.92939 36.2137L11.314 32.829C10.0636 31.0357 9.18372 28.9648 8.78533 26.7273H4V21.2727H8.78533C9.18372 19.0352 10.0636 16.9643 11.314 15.171L7.92939 11.7863L11.7863 7.92939L15.171 11.314C16.9643 10.0636 19.0352 9.18372 21.2727 8.78533V4H26.7273V8.78533C28.9648 9.18372 31.0357 10.0636 32.829 11.314L36.2137 7.92939L40.0706 11.7863L36.686 15.171Z"/><circle cx="24" cy="24" r="5"/></svg>
+              个人设置
+            </div>
+            <div class="popover-item">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--gray-700);"><path d="M23.9917 6H6V42H24"/><path d="M33 33L42 24L33 15"/><path d="M16 23.9917H42"/></svg>
+              退出登录
+            </div>
+          </div>
+        </div>
+
+        <!-- 单选 -->
+        <div class="demo-col">
+          <div class="demo-col__label">单选</div>
+          <div class="popover-box" style="margin-top:0;min-width:180px;">
+            <div class="popover-item" style="justify-content:space-between;">
+              <span>按相关性排序</span>
+              <!-- IconPark: check -->
+              <svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="#1985A1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M43 11L16.875 37L5 25.1818"/></svg>
+            </div>
+            <div class="popover-item">按时间排序</div>
+            <div class="popover-item">按被引次数排序</div>
+            <div class="popover-item">按影响因子排序</div>
+          </div>
+        </div>
+
+        <!-- 多选 -->
+        <div class="demo-col">
+          <div class="demo-col__label">多选</div>
+          <div class="popover-box" style="margin-top:0;min-width:180px;">
+            <div class="popover-item">
+              <span style="width:16px;height:16px;border-radius:3px;background:#1985A1;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="10" height="10" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M43 11L16.875 37L5 25.1818"/></svg>
+              </span>
+              综述类
+            </div>
+            <div class="popover-item">
+              <span style="width:16px;height:16px;border-radius:3px;background:#1985A1;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="10" height="10" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M43 11L16.875 37L5 25.1818"/></svg>
+              </span>
+              实验研究
+            </div>
+            <div class="popover-item">
+              <span style="width:16px;height:16px;border-radius:3px;border:1px solid #CED4DA;background:#fff;display:inline-flex;flex-shrink:0;"></span>
+              临床试验
+            </div>
+            <div class="popover-item">
+              <span style="width:16px;height:16px;border-radius:3px;border:1px solid #CED4DA;background:#fff;display:inline-flex;flex-shrink:0;"></span>
+              Meta 分析
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-col">
+          <div class="demo-col__label">位置策略（默认：触发元素下方，左对齐）</div>
+          <div class="pos-diagram">
+            <div class="pos-trigger">触发元素</div>
+            <div class="pos-gap"></div>
+            <div class="pos-popover">Popover 默认出现在下方</div>
+            <div class="pos-note">
+              · 下方空间不足 → 翻转到上方<br>
+              · 右侧超出视口 → 改为右对齐
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spec-block__body">
+        <div class="spec-block__name">规格</div>
+        <table>
+          <tbody>
+            <tr><td style="width:160px;color:var(--gray-600);">最小宽度</td><td>160px</td></tr>
+            <tr><td style="color:var(--gray-600);">圆角</td><td>8px</td></tr>
+            <tr><td style="color:var(--gray-600);">背景</td><td><code>Neutral/0</code> #FFFFFF</td></tr>
+            <tr><td style="color:var(--gray-600);">阴影</td><td><code>Shadow/M</code></td></tr>
+            <tr><td style="color:var(--gray-600);">箭头</td><td>无</td></tr>
+            <tr><td style="color:var(--gray-600);">与触发元素间距</td><td>8px</td></tr>
+            <tr><td style="color:var(--gray-600);">关闭方式</td><td>Esc / 点击弹窗以外</td></tr>
+            <tr><td style="color:var(--gray-600);">进入动效</td><td>fade + translateY(-4px)，150ms</td></tr>
+            <tr><td style="color:var(--gray-600);">菜单行高</td><td>45px</td></tr>
+            <tr><td style="color:var(--gray-600);">菜单文字</td><td>14px / 400 / <code>Neutral/900</code> #212529</td></tr>
+            <tr><td style="color:var(--gray-600);">菜单悬停背景</td><td><code>::before</code> 叠 <code>rgba(0,0,0,0.06)</code></td></tr>
+          </tbody>
+        </table>
+        <div class="sub-title">位置策略</div>
+        <table>
+          <tbody>
+            <tr><td style="width:160px;color:var(--gray-600);">默认方向</td><td>触发元素下方，水平左对齐</td></tr>
+            <tr><td style="color:var(--gray-600);">下方不足时</td><td>翻转到触发元素上方</td></tr>
+            <tr><td style="color:var(--gray-600);">右侧超出视口</td><td>改为与触发元素右对齐</td></tr>
+            <tr><td style="color:var(--gray-600);">规则组合</td><td>以上规则联合判断，确保始终在可视区域内</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">知本 Design System v1 · Popover · 气泡弹窗 · 知本策研</div>
+<script src="ds-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typography · 字体 · 知本 Design System</title>
+<style>
+  :root {
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --color-gray-900: #212529;
+    --color-gray-700: #495057;
+    --color-gray-600: #6C757D;
+    --color-gray-400: #CED4DA;
+    --color-gray-200: #E9ECEF;
+    --color-gray-100: #F8F9FA;
+    --color-teal-700: #13505B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--color-gray-100); color: var(--color-gray-900); }
+
+  /* ── Page Header ── */
+  .page-header { background: var(--color-teal-700); padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+  .main { max-width: 1000px; margin: 0 auto; padding: 48px 48px 80px; }
+
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--color-gray-600);
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+
+  /* Font family */
+  .font-card {
+    background: #fff;
+    border: 1px solid var(--color-gray-200);
+    border-radius: 8px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 12px;
+  }
+  .font-card__sample { font-size: 28px; color: var(--color-gray-900); }
+  .font-card__info { }
+  .font-card__name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .font-card__desc { font-size: 12px; color: var(--color-gray-600); }
+
+  /* Type scale */
+  .scale-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid var(--color-gray-200);
+    border-radius: 0;
+    border-bottom: none;
+  }
+  .scale-row:first-child { border-radius: 8px 8px 0 0; }
+  .scale-row:last-child { border-radius: 0 0 8px 8px; border-bottom: 1px solid var(--color-gray-200); }
+  .scale-row__meta {
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .scale-row__token { font-size: 11px; font-family: monospace; color: var(--color-teal-700); }
+  .scale-row__spec { font-size: 11px; color: var(--color-gray-600); }
+  .scale-row__sample { color: var(--color-gray-900); line-height: 1.2; }
+
+  /* Weights */
+  .weight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .weight-card {
+    background: #fff;
+    border: 1px solid var(--color-gray-200);
+    border-radius: 8px;
+    padding: 20px 24px;
+  }
+  .weight-card__sample { font-size: 24px; margin-bottom: 12px; color: var(--color-gray-900); }
+  .weight-card__label { font-size: 12px; font-weight: 500; color: var(--color-gray-700); }
+  .weight-card__desc { font-size: 11px; color: var(--color-gray-600); margin-top: 2px; }
+
+  /* Usage table */
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-gray-200); }
+  th { background: var(--color-gray-100); padding: 10px 16px; text-align: left; font-size: 11px; font-weight: 600; color: var(--color-gray-600); letter-spacing: 0.05em; border-bottom: 1px solid var(--color-gray-200); }
+  td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid var(--color-gray-200); color: var(--color-gray-700); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-family: monospace; font-size: 12px; color: var(--color-teal-700); }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 3px; background: var(--color-gray-100); color: var(--color-gray-600); }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Foundation · 基础规范</div>
+  <h1 class="ds-page-header__title">Typography · 字体</h1>
+  <p class="ds-page-header__desc">字号 Scale、字重、行高规则，双轨字体体系</p>
+</header>
+
+<div class="main">
+
+  <div class="section">
+    <div class="section-title">Font Family · 字体族</div>
+    <div class="font-card">
+      <div class="font-card__sample" style="font-family:'PingFang SC','Microsoft YaHei',sans-serif;">AaBbCc 知本策研</div>
+      <div class="font-card__info">
+        <div class="font-card__name">Sans-serif · 无衬线（主用）</div>
+        <div class="font-card__desc">PingFang SC → Microsoft YaHei → sans-serif<br>Token: <code style="font-size:11px;color:#13505B;">--font-sans</code></div>
+      </div>
+    </div>
+    <div class="font-card">
+      <div class="font-card__sample" style="font-family:'Source Han Serif','Noto Serif SC',serif;">AaBbCc 知本策研</div>
+      <div class="font-card__info">
+        <div class="font-card__name">Serif · 衬线（辅助/引用）</div>
+        <div class="font-card__desc">Source Han Serif → Noto Serif SC → serif<br>Token: <code style="font-size:11px;color:#13505B;">--font-serif</code></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Type Scale · 字号体系</div>
+    <div>
+      <div class="scale-row">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-xs</div><div class="scale-row__spec">12px / leading 16.5px</div></div>
+        <div class="scale-row__sample" style="font-size:12px;">知本策研 · AcaFlow 科研情报平台</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-sm</div><div class="scale-row__spec">13px / leading 17.8px</div></div>
+        <div class="scale-row__sample" style="font-size:13px;">知本策研 · AcaFlow 科研情报平台</div>
+      </div>
+      <div class="scale-row" style="background:#F7FBFB;">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-base ★</div><div class="scale-row__spec">14px / leading 19.2px · 正文基准</div></div>
+        <div class="scale-row__sample" style="font-size:14px; font-weight:500;">知本策研 · AcaFlow 科研情报平台</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-md</div><div class="scale-row__spec">15px / leading 20.6px</div></div>
+        <div class="scale-row__sample" style="font-size:15px;">知本策研 · AcaFlow 科研情报平台</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-lg</div><div class="scale-row__spec">16px / leading 22px</div></div>
+        <div class="scale-row__sample" style="font-size:16px;">知本策研 · AcaFlow</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-xl</div><div class="scale-row__spec">18px / leading 24.7px</div></div>
+        <div class="scale-row__sample" style="font-size:18px;">知本策研 · AcaFlow</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-2xl</div><div class="scale-row__spec">20px / leading 27.4px</div></div>
+        <div class="scale-row__sample" style="font-size:20px;">知本策研</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-3xl</div><div class="scale-row__spec">24px / leading 32.9px</div></div>
+        <div class="scale-row__sample" style="font-size:24px;">知本策研</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-4xl</div><div class="scale-row__spec">28px / leading 38.4px</div></div>
+        <div class="scale-row__sample" style="font-size:28px;">知本策研</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-row__meta"><div class="scale-row__token">--text-6xl</div><div class="scale-row__spec">32px / leading 43.9px</div></div>
+        <div class="scale-row__sample" style="font-size:32px;">知本</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Font Weight · 字重</div>
+    <div class="weight-grid">
+      <div class="weight-card">
+        <div class="weight-card__sample" style="font-weight:400;">知本策研 AcaFlow</div>
+        <div class="weight-card__label">400 · Regular</div>
+        <div class="weight-card__desc">正文、说明文字、次要内容</div>
+      </div>
+      <div class="weight-card">
+        <div class="weight-card__sample" style="font-weight:500;">知本策研 AcaFlow</div>
+        <div class="weight-card__label">500 · Medium</div>
+        <div class="weight-card__desc">按钮、标签、信息组标题、表头</div>
+      </div>
+      <div class="weight-card">
+        <div class="weight-card__sample" style="font-weight:600;">知本策研 AcaFlow</div>
+        <div class="weight-card__label">600 · Semibold</div>
+        <div class="weight-card__desc">页面级标题、弹窗标题、导航品牌名</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Line Height · 行高规律</div>
+    <table>
+      <thead>
+        <tr><th>字号范围</th><th>推荐行高</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>26–28px</td><td>1.25</td><td>大字号，行高过大显松散</td></tr>
+        <tr><td>15–18px</td><td>1.4–1.5</td><td>中等字号标准行高</td></tr>
+        <tr><td>13–14px（界面层）</td><td>1.6</td><td>界面文字以扫视为主</td></tr>
+        <tr><td>16px（内容层正文）</td><td>1.75</td><td>长时间阅读，行高是舒适度最重要的参数</td></tr>
+        <tr style="background:#FFF7E8;">
+          <td>徽章、标签等固定高度组件</td>
+          <td><strong>1.2（最小值）</strong></td>
+          <td>任何场景行高不得低于 1.2，防止英文字母被截断</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:20px;">
+      <div style="font-size:12px;font-weight:600;color:var(--color-gray-600);margin-bottom:12px;">实际效果对比 · 11px / Badge Label</div>
+      <div style="display:flex;gap:32px;align-items:flex-end;">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+          <div style="display:inline-flex;align-items:center;height:16px;padding:0 6px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1;background:#FFEAE8;color:#C0192A;">line-height: 1</div>
+          <div style="font-size:11px;color:var(--color-gray-600);">行高 1 · 英文可能被截断</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+          <div style="display:inline-flex;align-items:center;height:16px;padding:0 6px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.2;background:#EBFFE8;color:#4DA852;">line-height: 1.2</div>
+          <div style="font-size:11px;color:var(--color-gray-600);">行高 1.2 · 最小安全值</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">使用场景速查</div>
+    <table>
+      <thead>
+        <tr><th>场景</th><th>字号</th><th>字重</th><th>颜色 Token</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>页面级大标题</td><td>20–28px</td><td>600</td><td>color-text-primary</td></tr>
+        <tr><td>弹窗标题</td><td>24px</td><td>600</td><td>color-text-primary</td></tr>
+        <tr><td>信息组标题</td><td>16px</td><td>500</td><td>color-text-primary</td></tr>
+        <tr><td>正文 / 列表内容</td><td>14px</td><td>400</td><td>color-text-primary</td></tr>
+        <tr><td>次要说明 / 描述</td><td>13–14px</td><td>400</td><td>color-text-secondary</td></tr>
+        <tr><td>辅助 / 时间 / 占位</td><td>12px</td><td>400</td><td>color-text-tertiary</td></tr>
+        <tr><td>按钮文字</td><td>14px</td><td>500</td><td>按按钮样式</td></tr>
+        <tr><td>标签 / Badge</td><td>12–14px</td><td>500</td><td>按标签样式</td></tr>
+        <tr><td>表头</td><td>12px</td><td>500</td><td>color-text-secondary</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+<script src="ds-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>退出弹窗 · 知本 Design System V1</title>
+  <style>
+    /* ── Reset ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: #F8F9FA;        /* Semantic/BG/Default */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* ── Trigger (demo only) ─────────────────────────── */
+    .demo-trigger {
+      padding: 10px 20px;
+      background: #212529;        /* Tertiary Default */
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .demo-trigger:hover { background: #2A3035; }
+
+    /* ── Overlay ─────────────────────────────────────── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(33, 37, 41, 0.50); /* Semantic/Color/Scrim */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ── Modal ───────────────────────────────────────── */
+    .modal {
+      width: 480px;               /* 小型 Modal */
+      max-width: calc(100vw - 32px);
+      background: #FFFFFF;        /* Semantic/BG/Surface */
+      border-radius: 10px;        /* 小型圆角 */
+      box-shadow:
+        0 9px 44px -2px rgba(24, 39, 75, 0.14),
+        0 4px 14px -3px rgba(22, 50, 57, 0.12); /* Shadow/XL */
+      transform: scale(0.94);
+      opacity: 0;
+      transition: transform 200ms ease, opacity 200ms ease;
+      overflow: hidden;
+    }
+    .overlay.open .modal {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* ── Header（h: 70px, padding: 30px 30px 16px）────── */
+    .modal-header {
+      height: 70px;
+      padding: 30px 30px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #212529;             /* Semantic/Text/Primary */
+    }
+    .modal-close {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #6C757D;             /* Semantic/Text/Quaternary */
+      border-radius: 4px;
+      flex-shrink: 0;
+      transition: color 120ms ease, background 120ms ease;
+    }
+    .modal-close:hover {
+      color: #212529;
+      background: #E9ECEF;        /* Semantic/BG/Sunken */
+    }
+    .modal-close svg { display: block; }
+
+    /* ── Content（padding: 16px 30px）────────────────── */
+    .modal-content {
+      padding: 0 30px 16px;
+    }
+    .modal-content p {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #495057;             /* Semantic/Text/Tertiary */
+    }
+
+    /* ── Footer（h: 98px, padding: 30px）─────────────── */
+    .modal-footer {
+      height: 98px;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* Ghost 按钮 — 取消 */
+    .btn-ghost {
+      height: 40px;
+      padding: 0 20px;
+      background: #E9ECEF;        /* Ghost Default bg */
+      color: #212529;             /* Neutral/900 */
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .btn-ghost:hover { background: #DDE0E3; }
+
+    /* Tertiary 按钮 — 确认 */
+    .btn-tertiary {
+      height: 40px;
+      padding: 0 20px;
+      background: #212529;        /* Tertiary Default bg */
+      color: #FFFFFF;             /* Neutral/0 */
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .btn-tertiary:hover { background: #2A3035; }
+  </style>
+</head>
+<body>
+
+  <!-- Demo trigger -->
+  <button class="demo-trigger" id="openBtn">退出登录</button>
+
+  <!-- Modal overlay -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">退出确认</h2>
+        <button class="modal-close" id="closeBtn" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div class="modal-content">
+        <p>你确认要退出吗？</p>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancelBtn">取消</button>
+        <button class="btn-tertiary" id="confirmBtn">确认</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const overlay  = document.getElementById('overlay');
+    const openBtn  = document.getElementById('openBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+
+    function openModal() {
+      overlay.classList.add('open');
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+
+    // 点击遮罩关闭
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) closeModal();
+    });
+
+    // Esc 键关闭
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+    });
+  </script>
+
+</body>
+</html>

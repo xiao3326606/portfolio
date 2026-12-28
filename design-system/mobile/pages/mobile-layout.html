@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Layout · 知本 Design System</title>
+<style>
+  :root {
+    --brand-blue-500: #1985A1;
+    --brand-blue-600: #106F8C;
+    --neutral-0:   #FFFFFF;
+    --neutral-100: #F8F9FA;
+    --neutral-200: #E9ECEF;
+    --neutral-400: #CED4DA;
+    --neutral-600: #6C757D;
+    --neutral-900: #212529;
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: #F8F9FA; color: var(--neutral-900); }
+
+  /* =====================
+     手机端：全屏真实预览
+     ===================== */
+  .mobile-view { display: none; }
+
+  @media (max-width: 430px) {
+    .desktop-view { display: none; }
+    .mobile-view  { display: block; }
+    body { background: var(--neutral-100); }
+  }
+
+  /* =====================
+     手机端组件样式
+     桌面画廊卡片（真实尺寸 .phone 内）与真机全屏预览共用同一套定义，
+     不允许出现另一套缩放/简化的假数值，保证两处所见即所得。
+     ===================== */
+
+    /* 导航首页 */
+    .m-index {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .m-index__header {
+      padding: 56px 16px 24px;
+      background: var(--neutral-0);
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .m-index__label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--neutral-600);
+      margin-bottom: 6px;
+    }
+    .m-index__title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--neutral-900);
+    }
+    .m-index__list {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .m-index__item {
+      background: var(--neutral-0);
+      border-radius: 10px;
+      border: 1px solid var(--neutral-200);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s;
+    }
+    .m-index__item:active { background: var(--neutral-100); }
+    .m-index__item-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--neutral-900);
+      margin-bottom: 2px;
+    }
+    .m-index__item-desc {
+      font-size: 13px;
+      color: var(--neutral-600);
+    }
+    .m-index__chevron {
+      color: var(--neutral-400);
+      flex-shrink: 0;
+    }
+
+    /* 预览屏幕（全屏覆盖） */
+    .m-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      flex-direction: column;
+      background: var(--neutral-0);
+      z-index: 100;
+    }
+    .m-screen.active { display: flex; }
+
+    /* 预览内的状态栏 */
+    .m-statusbar {
+      height: 44px;
+      background: var(--neutral-0);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      padding-top: env(safe-area-inset-top);
+      flex-shrink: 0;
+    }
+    .m-statusbar__time {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--neutral-900);
+    }
+    .m-statusbar__icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .m-statusbar__signal {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 10px;
+    }
+    .m-statusbar__signal span {
+      width: 3px;
+      background: var(--neutral-900);
+      border-radius: 1px;
+    }
+    .m-statusbar__wifi {
+      width: 16px;
+      height: 12px;
+    }
+    .m-statusbar__battery {
+      width: 22px;
+      height: 11px;
+      border: 1.5px solid var(--neutral-900);
+      border-radius: 2px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 1.5px;
+    }
+    .m-statusbar__battery::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 5px;
+      background: var(--neutral-900);
+      border-radius: 0 1px 1px 0;
+    }
+    .m-statusbar__battery-fill {
+      height: 100%;
+      width: 75%;
+      background: var(--neutral-900);
+      border-radius: 1px;
+    }
+
+    /* NavBar 常规 */
+    .m-navbar {
+      height: 44px;
+      background: var(--neutral-0);
+      border-bottom: 1px solid var(--neutral-200);
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .m-navbar__back {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 8px;
+      color: var(--brand-blue-500);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .m-navbar__back-text {
+      font-size: 17px;
+      color: var(--brand-blue-500);
+    }
+    .m-navbar__title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--neutral-900);
+      white-space: nowrap;
+    }
+    .m-navbar__actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+    }
+    .m-navbar__action-btn {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      color: var(--brand-blue-500);
+    }
+
+    /* NavBar 首页 tab 切换 */
+    .m-navbar-home {
+      height: 44px;
+      background: var(--neutral-0);
+      border-bottom: 1px solid var(--neutral-200);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 16px;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .m-navbar-home__tab {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--neutral-600);
+      padding-bottom: 8px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .m-navbar-home__tab--active {
+      font-weight: 600;
+      color: var(--neutral-900);
+      border-bottom: 2px solid var(--brand-blue-500);
+      padding-bottom: 6px;
+    }
+
+    /* 内容区 */
+    .m-content {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--neutral-100);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 文献卡片占位 */
+    .m-card {
+      background: var(--neutral-0);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .m-card__line {
+      height: 14px;
+      background: var(--neutral-200);
+      border-radius: 4px;
+    }
+    .m-card__line--sm { height: 10px; }
+    .m-card__tag-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .m-card__tag {
+      height: 20px;
+      width: 52px;
+      background: var(--neutral-100);
+      border-radius: 4px;
+    }
+
+    /* TabBar */
+    .m-tabbar {
+      background: var(--neutral-0);
+      border-top: 1px solid var(--neutral-200);
+      flex-shrink: 0;
+    }
+    .m-tabbar__inner {
+      height: 60px;
+      display: flex;
+    }
+    .m-tabbar__item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .m-tabbar__label {
+      font-size: 10px;
+      color: var(--neutral-600);
+    }
+    .m-tabbar__label--active { color: var(--brand-blue-500); }
+    .m-tabbar__safe {
+      height: calc(env(safe-area-inset-bottom, 20px) + 16px);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 返回按钮（悬浮，用于从预览返回列表） */
+    .m-back-btn {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 20px) + 16px);
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      background: rgba(33,37,41,0.75);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 200;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 标注 badge（手机端只在预览内顶部显示组件名） */
+    .m-preview-label {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 8px);
+      right: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      background: rgba(33,37,41,0.6);
+      border-radius: 4px;
+      padding: 3px 8px;
+      z-index: 201;
+      pointer-events: none;
+    }
+
+  /* =====================
+     电脑端：规范文档
+     ===================== */
+  .desktop-view {
+    padding: 48px 64px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .page-header { margin-bottom: 48px; }
+  .page-header__label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--neutral-600); margin-bottom: 8px;
+  }
+  .page-header__title { font-size: 24px; font-weight: 600; color: var(--neutral-900); margin-bottom: 6px; }
+  .page-header__desc  { font-size: 13px; color: var(--neutral-600); line-height: 1.6; }
+
+  .section { margin-bottom: 56px; }
+  .section__header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  .section__title {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--neutral-600); white-space: nowrap;
+  }
+  .section__line { flex: 1; height: 1px; background: var(--neutral-200); }
+
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    background: var(--neutral-0); border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--neutral-200); margin-bottom: 24px;
+  }
+  th {
+    background: var(--neutral-100); font-weight: 600; text-align: left;
+    padding: 10px 16px; color: var(--neutral-600); font-size: 11px;
+    letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--neutral-200);
+  }
+  td { padding: 10px 16px; border-bottom: 1px solid var(--neutral-200); color: var(--neutral-900); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td code {
+    background: var(--neutral-100); border: 1px solid var(--neutral-200);
+    border-radius: 3px; padding: 1px 5px; font-size: 12px;
+    font-family: "SF Mono", "Fira Code", monospace; color: var(--brand-blue-600);
+  }
+
+  .mockup-row  { display: flex; gap: 32px; flex-wrap: wrap; }
+  .mockup-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .mockup-label { font-size: 12px; font-weight: 500; color: var(--neutral-600); text-align: center; }
+
+  /* 真实尺寸手机框：宽度对齐 Canvas 设计稿基准 414px，
+     内部直接复用 .m-* 组件（与真机全屏预览同一套 CSS），
+     不再使用缩放假数值的迷你示意图 */
+  .phone {
+    width: 414px; background: var(--neutral-0); border-radius: 28px;
+    border: 1.5px solid var(--neutral-200); overflow: hidden;
+    box-shadow: 0px 4px 12px -2px rgba(22,50,57,0.08), 0px 3px 6px -3px rgba(22,50,57,0.12);
+    display: flex; flex-direction: column;
+  }
+  .d-home-indicator { width: 134px; height: 5px; background: var(--neutral-900); border-radius: 3px; opacity: 0.2; margin: 0 auto; }
+
+  .annot-row { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 24px; }
+  .annot { background: var(--neutral-0); border: 1px solid var(--neutral-200); border-radius: 8px; padding: 16px 20px; flex: 1; min-width: 220px; }
+  .annot__name { font-size: 12px; font-weight: 600; color: var(--neutral-900); margin-bottom: 10px; }
+  .annot__row { display: flex; justify-content: space-between; font-size: 12px; color: var(--neutral-600); padding: 4px 0; border-bottom: 1px solid var(--neutral-200); }
+  .annot__row:last-child { border-bottom: none; }
+  .annot__val { color: var(--neutral-900); font-weight: 500; }
+
+  .note {
+    font-size: 12px; color: var(--neutral-600); background: var(--neutral-100);
+    border-left: 3px solid var(--neutral-200); padding: 10px 14px;
+    border-radius: 0 6px 6px 0; line-height: 1.6; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     手机端：全屏真实预览
+     ============================================================ -->
+<div class="mobile-view">
+
+  <!-- 导航列表 -->
+  <div class="m-index" id="mIndex">
+    <div class="m-index__header">
+      <div class="m-index__label">Mobile Layout · 布局规范</div>
+      <div class="m-index__title">选择预览组件</div>
+    </div>
+    <div class="m-index__list">
+      <div class="m-index__item" onclick="showScreen('screenNavbar')">
+        <div>
+          <div class="m-index__item-name">NavBar · 顶部导航栏</div>
+          <div class="m-index__item-desc">常规返回态 · 首页 Tab 切换态</div>
+        </div>
+        <svg class="m-index__chevron" width="8" height="14" viewBox="0 0 8 14" fill="none">
+          <path d="M1 1L7 7L1 13" stroke="#CED4DA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="m-index__item" onclick="showScreen('screenTabbar')">
+        <div>
+          <div class="m-index__item-name">TabBar · 底部标签栏</div>
+          <div class="m-index__item-desc">速递 / 收藏 / 我的 · 激活与默认态</div>
+        </div>
+        <svg class="m-index__chevron" width="8" height="14" viewBox="0 0 8 14" fill="none">
+          <path d="M1 1L7 7L1 13" stroke="#CED4DA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="m-index__item" onclick="showScreen('screenFull')">
+        <div>
+          <div class="m-index__item-name">完整页面结构</div>
+          <div class="m-index__item-desc">NavBar + 内容区 + TabBar 整体布局</div>
+        </div>
+        <svg class="m-index__chevron" width="8" height="14" viewBox="0 0 8 14" fill="none">
+          <path d="M1 1L7 7L1 13" stroke="#CED4DA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 预览：NavBar -->
+  <div class="m-screen" id="screenNavbar">
+    <div class="m-preview-label">NavBar</div>
+
+    <div class="m-statusbar">
+      <span class="m-statusbar__time">9:41</span>
+      <div class="m-statusbar__icons">
+        <div class="m-statusbar__signal">
+          <span style="height:4px;"></span>
+          <span style="height:6px;"></span>
+          <span style="height:8px;"></span>
+          <span style="height:10px;"></span>
+        </div>
+        <svg class="m-statusbar__wifi" viewBox="0 0 16 12" fill="none">
+          <path d="M8 9.5C8.828 9.5 9.5 10.172 9.5 11C9.5 11.828 8.828 12.5 8 12.5C7.172 12.5 6.5 11.828 6.5 11C6.5 10.172 7.172 9.5 8 9.5Z" fill="#212529"/>
+          <path d="M1.5 5C3.2 3 5.5 2 8 2C10.5 2 12.8 3 14.5 5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M4 7.5C5.1 6.3 6.5 5.5 8 5.5C9.5 5.5 10.9 6.3 12 7.5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="m-statusbar__battery">
+          <div class="m-statusbar__battery-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NavBar 常规 -->
+    <!-- 图标：Left（返回）· Share（分享）· Bookmark outline（收藏）— IconPark -->
+    <div style="background:#F8F9FA; padding:12px 16px 8px; font-size:11px; font-weight:500; color:#6C757D; letter-spacing:0.06em; text-transform:uppercase;">常规态 · 返回键</div>
+    <div class="m-navbar">
+      <div class="m-navbar__back">
+        <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#212529;">
+          <path d="M31 36L19 24L31 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="m-navbar__title">文献详情</div>
+      <div class="m-navbar__actions">
+        <div class="m-navbar__action-btn">
+          <svg width="22" height="22" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#212529;">
+            <path d="M28 6H42V20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M42 29.4737V39C42 40.6569 40.6569 42 39 42H9C7.34315 42 6 40.6569 6 39V9C6 7.34315 7.34315 6 9 6L18 6" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M25.7998 22.1999L41.0998 6.8999" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="m-navbar__action-btn">
+          <svg width="22" height="22" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#212529;">
+            <path d="M10 44C8.89543 44 8 43.1046 8 42V6C8 4.89543 8.89543 4 10 4H38C39.1046 4 40 4.89543 40 6V42C40 43.1046 39.1046 44 38 44H10Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M21 22V4H33V22L27 15.7273L21 22Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 4H38" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- NavBar 首页 -->
+    <div style="background:#F8F9FA; padding:12px 16px 8px; font-size:11px; font-weight:500; color:#6C757D; letter-spacing:0.06em; text-transform:uppercase; margin-top:24px;">首页态 · Tab 切换</div>
+    <div class="m-navbar-home">
+      <div class="m-navbar-home__tab m-navbar-home__tab--active">今日</div>
+      <div class="m-navbar-home__tab">历史</div>
+    </div>
+
+    <div style="flex:1; background:#F8F9FA;"></div>
+    <!-- 图标：Close — IconPark -->
+    <div class="m-back-btn" onclick="hideScreen('screenNavbar')">
+      <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 8L40 40" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 40L40 8" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 预览：TabBar -->
+  <div class="m-screen" id="screenTabbar">
+    <div class="m-preview-label">TabBar</div>
+
+    <div class="m-statusbar">
+      <span class="m-statusbar__time">9:41</span>
+      <div class="m-statusbar__icons">
+        <div class="m-statusbar__signal">
+          <span style="height:4px;"></span><span style="height:6px;"></span>
+          <span style="height:8px;"></span><span style="height:10px;"></span>
+        </div>
+        <svg class="m-statusbar__wifi" viewBox="0 0 16 12" fill="none">
+          <path d="M8 9.5C8.828 9.5 9.5 10.172 9.5 11C9.5 11.828 8.828 12.5 8 12.5C7.172 12.5 6.5 11.828 6.5 11C6.5 10.172 7.172 9.5 8 9.5Z" fill="#212529"/>
+          <path d="M1.5 5C3.2 3 5.5 2 8 2C10.5 2 12.8 3 14.5 5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M4 7.5C5.1 6.3 6.5 5.5 8 5.5C9.5 5.5 10.9 6.3 12 7.5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="m-statusbar__battery"><div class="m-statusbar__battery-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- 图标：TableReport（速递）· People（我的）— IconPark -->
+    <div style="background:#F8F9FA; padding:12px 16px 8px; font-size:11px; font-weight:500; color:#6C757D; letter-spacing:0.06em; text-transform:uppercase;">速递激活</div>
+    <div class="m-tabbar">
+      <div class="m-tabbar__inner">
+        <div class="m-tabbar__item">
+          <!-- TableReport filled · 速递激活 -->
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#1985A1;">
+            <path d="M5 7C5 5.34315 6.34315 4 8 4H32C33.6569 4 35 5.34315 35 7V44H8C6.34315 44 5 42.6569 5 41V7Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M35 24C35 22.8954 35.8954 22 37 22H41C42.1046 22 43 22.8954 43 24V41C43 42.6569 41.6569 44 40 44H35V24Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M11 12H19" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 19H23" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="m-tabbar__label m-tabbar__label--active">速递</span>
+        </div>
+        <div class="m-tabbar__item">
+          <!-- People outline · 我的默认 -->
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#6C757D;">
+            <path d="M24 20C27.866 20 31 16.866 31 13C31 9.13401 27.866 6 24 6C20.134 6 17 9.13401 17 13C17 16.866 20.134 20 24 20Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 40.8V42H42V40.8C42 36.3196 42 34.0794 41.1281 32.3681C40.3611 30.8628 39.1372 29.6389 37.6319 28.8719C35.9206 28 33.6804 28 29.2 28H18.8C14.3196 28 12.0794 28 10.3681 28.8719C8.86278 29.6389 7.63893 30.8628 6.87195 32.3681C6 34.0794 6 36.3196 6 40.8Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="m-tabbar__label">我的</span>
+        </div>
+      </div>
+      <div class="m-tabbar__safe"></div>
+    </div>
+
+    <div style="background:#F8F9FA; padding:12px 16px 8px; font-size:11px; font-weight:500; color:#6C757D; letter-spacing:0.06em; text-transform:uppercase; margin-top:24px;">我的激活</div>
+    <div class="m-tabbar">
+      <div class="m-tabbar__inner">
+        <div class="m-tabbar__item">
+          <!-- TableReport outline · 速递默认 -->
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#6C757D;">
+            <path d="M5 7C5 5.34315 6.34315 4 8 4H32C33.6569 4 35 5.34315 35 7V44H8C6.34315 44 5 42.6569 5 41V7Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M35 24C35 22.8954 35.8954 22 37 22H41C42.1046 22 43 22.8954 43 24V41C43 42.6569 41.6569 44 40 44H35V24Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M11 12H19" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 19H23" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="m-tabbar__label">速递</span>
+        </div>
+        <div class="m-tabbar__item">
+          <!-- People filled · 我的激活 -->
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#1985A1;">
+            <path d="M24 20C27.866 20 31 16.866 31 13C31 9.13401 27.866 6 24 6C20.134 6 17 9.13401 17 13C17 16.866 20.134 20 24 20Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 40.8V42H42V40.8C42 36.3196 42 34.0794 41.1281 32.3681C40.3611 30.8628 39.1372 29.6389 37.6319 28.8719C35.9206 28 33.6804 28 29.2 28H18.8C14.3196 28 12.0794 28 10.3681 28.8719C8.86278 29.6389 7.63893 30.8628 6.87195 32.3681C6 34.0794 6 36.3196 6 40.8Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="m-tabbar__label m-tabbar__label--active">我的</span>
+        </div>
+      </div>
+      <div class="m-tabbar__safe"></div>
+    </div>
+
+    <div style="flex:1; background:#F8F9FA;"></div>
+    <!-- 图标：Close — IconPark -->
+    <div class="m-back-btn" onclick="hideScreen('screenTabbar')">
+      <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 8L40 40" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 40L40 8" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 预览：完整页面结构 -->
+  <div class="m-screen" id="screenFull">
+    <div class="m-preview-label">完整页面</div>
+
+    <div class="m-statusbar">
+      <span class="m-statusbar__time">9:41</span>
+      <div class="m-statusbar__icons">
+        <div class="m-statusbar__signal">
+          <span style="height:4px;"></span><span style="height:6px;"></span>
+          <span style="height:8px;"></span><span style="height:10px;"></span>
+        </div>
+        <svg class="m-statusbar__wifi" viewBox="0 0 16 12" fill="none">
+          <path d="M8 9.5C8.828 9.5 9.5 10.172 9.5 11C9.5 11.828 8.828 12.5 8 12.5C7.172 12.5 6.5 11.828 6.5 11C6.5 10.172 7.172 9.5 8 9.5Z" fill="#212529"/>
+          <path d="M1.5 5C3.2 3 5.5 2 8 2C10.5 2 12.8 3 14.5 5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M4 7.5C5.1 6.3 6.5 5.5 8 5.5C9.5 5.5 10.9 6.3 12 7.5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="m-statusbar__battery"><div class="m-statusbar__battery-fill"></div></div>
+      </div>
+    </div>
+    <div class="m-navbar-home">
+      <div class="m-navbar-home__tab m-navbar-home__tab--active">今日</div>
+      <div class="m-navbar-home__tab">历史</div>
+    </div>
+    <div class="m-content">
+      <div class="m-card">
+        <div class="m-card__line" style="width:95%;"></div>
+        <div class="m-card__line" style="width:80%;"></div>
+        <div class="m-card__line m-card__line--sm" style="width:65%;"></div>
+        <div class="m-card__tag-row">
+          <div class="m-card__tag"></div>
+          <div class="m-card__tag" style="width:40px;"></div>
+        </div>
+      </div>
+      <div class="m-card">
+        <div class="m-card__line" style="width:90%;"></div>
+        <div class="m-card__line" style="width:75%;"></div>
+        <div class="m-card__line m-card__line--sm" style="width:55%;"></div>
+        <div class="m-card__tag-row">
+          <div class="m-card__tag"></div>
+        </div>
+      </div>
+      <div class="m-card">
+        <div class="m-card__line" style="width:88%;"></div>
+        <div class="m-card__line" style="width:70%;"></div>
+        <div class="m-card__line m-card__line--sm" style="width:60%;"></div>
+      </div>
+    </div>
+    <!-- 图标：TableReport（速递）· People（我的）— IconPark -->
+    <div class="m-tabbar">
+      <div class="m-tabbar__inner">
+        <div class="m-tabbar__item">
+          <!-- TableReport filled · 速递激活 -->
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#1985A1;">
+            <path d="M5 7C5 5.34315 6.34315 4 8 4H32C33.6569 4 35 5.34315 35 7V44H8C6.34315 44 5 42.6569 5 41V7Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M35 24C35 22.8954 35.8954 22 37 22H41C42.1046 22 43 22.8954 43 24V41C43 42.6569 41.6569 44 40 44H35V24Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M11 12H19" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 19H23" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="m-tabbar__label m-tabbar__label--active">速递</span>
+        </div>
+        <div class="m-tabbar__item">
+          <!-- People outline · 我的默认 -->
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#6C757D;">
+            <path d="M24 20C27.866 20 31 16.866 31 13C31 9.13401 27.866 6 24 6C20.134 6 17 9.13401 17 13C17 16.866 20.134 20 24 20Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 40.8V42H42V40.8C42 36.3196 42 34.0794 41.1281 32.3681C40.3611 30.8628 39.1372 29.6389 37.6319 28.8719C35.9206 28 33.6804 28 29.2 28H18.8C14.3196 28 12.0794 28 10.3681 28.8719C8.86278 29.6389 7.63893 30.8628 6.87195 32.3681C6 34.0794 6 36.3196 6 40.8Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="m-tabbar__label">我的</span>
+        </div>
+      </div>
+      <div class="m-tabbar__safe"></div>
+    </div>
+
+    <!-- 图标：Close — IconPark -->
+    <div class="m-back-btn" onclick="hideScreen('screenFull')">
+      <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 8L40 40" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 40L40 8" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     电脑端：规范文档
+     ============================================================ -->
+<div class="desktop-view">
+
+  <div class="page-header">
+    <div class="page-header__label">Mobile · 移动端布局规范</div>
+    <div class="page-header__title">Layout · 布局系统</div>
+    <div class="page-header__desc">画布基准、页面边距、顶部导航栏（NavBar）、底部标签栏（TabBar）</div>
+  </div>
+
+  <div class="section">
+    <div class="section__header"><div class="section__title">Canvas · 画布基准</div><div class="section__line"></div></div>
+    <table>
+      <thead><tr><th>属性</th><th>值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>设计稿宽度</td><td><code>414px</code></td><td>iPhone Pro Max 基准尺寸</td></tr>
+        <tr><td>适配范围</td><td>375px – 430px</td><td>iPhone SE 至 Pro Max</td></tr>
+        <tr><td>设计单位</td><td>pt（逻辑像素）</td><td>对应 iOS 开发单位，与 px 1:1 对应</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section__header"><div class="section__title">Page Margin · 页面边距</div><div class="section__line"></div></div>
+    <table>
+      <thead><tr><th>属性</th><th>值</th><th>Token</th></tr></thead>
+      <tbody>
+        <tr><td>左右内边距</td><td><code>16px</code></td><td>Space-16</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section__header"><div class="section__title">Safe Area · 安全区适配</div><div class="section__line"></div></div>
+    <table>
+      <thead><tr><th>位置</th><th>取值</th><th>Token</th></tr></thead>
+      <tbody>
+        <tr><td>顶部</td><td><code>env(safe-area-inset-top)</code></td><td>--mobile-safe-top</td></tr>
+        <tr><td>底部</td><td><code>env(safe-area-inset-bottom, 20px)</code></td><td>--mobile-safe-bottom</td></tr>
+      </tbody>
+    </table>
+    <div class="note">顶部不加兜底：无刘海机型状态栏已由系统预留空间，safe-area-inset-top 为 0 时无需额外留白，NavBar 顶部内边距直接用 <code>var(--mobile-safe-top)</code>。<br>底部需要兜底：无 Home 指示条机型没有系统预留空间，兜底 20px 保证最小呼吸感；TabBar 底部间距 = <code>calc(var(--mobile-safe-bottom) + 16px)</code>。</div>
+  </div>
+
+  <div class="section">
+    <div class="section__header"><div class="section__title">NavBar · 顶部导航栏</div><div class="section__line"></div></div>
+    <div class="mockup-row">
+      <div class="mockup-wrap">
+        <div class="phone" style="height:auto;">
+          <div class="m-statusbar">
+            <span class="m-statusbar__time">9:41</span>
+            <div class="m-statusbar__icons">
+              <div class="m-statusbar__signal"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div>
+              <svg class="m-statusbar__wifi" viewBox="0 0 16 12" fill="none">
+                <path d="M8 9.5C8.828 9.5 9.5 10.172 9.5 11C9.5 11.828 8.828 12.5 8 12.5C7.172 12.5 6.5 11.828 6.5 11C6.5 10.172 7.172 9.5 8 9.5Z" fill="#212529"/>
+                <path d="M1.5 5C3.2 3 5.5 2 8 2C10.5 2 12.8 3 14.5 5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M4 7.5C5.1 6.3 6.5 5.5 8 5.5C9.5 5.5 10.9 6.3 12 7.5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <div class="m-statusbar__battery"><div class="m-statusbar__battery-fill"></div></div>
+            </div>
+          </div>
+          <!-- 图标：Left（返回）· Share（分享）· Bookmark outline（收藏）— IconPark -->
+          <div class="m-navbar">
+            <div class="m-navbar__back">
+              <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#212529;">
+                <path d="M31 36L19 24L31 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="m-navbar__title">文献详情</div>
+            <div class="m-navbar__actions">
+              <div class="m-navbar__action-btn">
+                <svg width="22" height="22" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#212529;">
+                  <path d="M28 6H42V20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M42 29.4737V39C42 40.6569 40.6569 42 39 42H9C7.34315 42 6 40.6569 6 39V9C6 7.34315 7.34315 6 9 6L18 6" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M25.7998 22.1999L41.0998 6.8999" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="m-navbar__action-btn">
+                <svg width="22" height="22" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#212529;">
+                  <path d="M10 44C8.89543 44 8 43.1046 8 42V6C8 4.89543 8.89543 4 10 4H38C39.1046 4 40 4.89543 40 6V42C40 43.1046 39.1046 44 38 44H10Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M21 22V4H33V22L27 15.7273L21 22Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 4H38" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="m-content" style="min-height:120px;">
+            <div class="m-card">
+              <div class="m-card__line" style="width:90%;"></div>
+              <div class="m-card__line" style="width:70%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-label">常规 NavBar（返回键）</div>
+      </div>
+      <div class="mockup-wrap">
+        <div class="phone" style="height:auto;">
+          <div class="m-statusbar">
+            <span class="m-statusbar__time">9:41</span>
+            <div class="m-statusbar__icons">
+              <div class="m-statusbar__signal"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div>
+              <svg class="m-statusbar__wifi" viewBox="0 0 16 12" fill="none">
+                <path d="M8 9.5C8.828 9.5 9.5 10.172 9.5 11C9.5 11.828 8.828 12.5 8 12.5C7.172 12.5 6.5 11.828 6.5 11C6.5 10.172 7.172 9.5 8 9.5Z" fill="#212529"/>
+                <path d="M1.5 5C3.2 3 5.5 2 8 2C10.5 2 12.8 3 14.5 5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M4 7.5C5.1 6.3 6.5 5.5 8 5.5C9.5 5.5 10.9 6.3 12 7.5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <div class="m-statusbar__battery"><div class="m-statusbar__battery-fill"></div></div>
+            </div>
+          </div>
+          <div class="m-navbar-home">
+            <div class="m-navbar-home__tab m-navbar-home__tab--active">今日</div>
+            <div class="m-navbar-home__tab">历史</div>
+          </div>
+          <div class="m-content" style="min-height:120px;">
+            <div class="m-card">
+              <div class="m-card__line" style="width:90%;"></div>
+              <div class="m-card__line" style="width:70%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-label">首页 NavBar（Tab 切换）</div>
+      </div>
+    </div>
+    <div class="annot-row">
+      <div class="annot">
+        <div class="annot__name">NavBar Token</div>
+        <div class="annot__row"><span>总高度</span><span class="annot__val">88px（状态栏 44px + 内容区 44px）</span></div>
+        <div class="annot__row"><span>顶部安全区</span><span class="annot__val">env(safe-area-inset-top)，无兜底</span></div>
+        <div class="annot__row"><span>背景</span><span class="annot__val">Neutral-0（#FFFFFF）</span></div>
+        <div class="annot__row"><span>底部边框</span><span class="annot__val">1px solid Neutral-200</span></div>
+        <div class="annot__row"><span>标题字号</span><span class="annot__val">18px / fw:600 / Neutral-900</span></div>
+        <div class="annot__row"><span>标题位置</span><span class="annot__val">水平居中</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">交互元素</div>
+        <div class="annot__row"><span>返回图标</span><span class="annot__val">IconPark · 触控区 44×44px</span></div>
+        <div class="annot__row"><span>右侧操作图标</span><span class="annot__val">最多 2 个 · 触控区 44×44px</span></div>
+        <div class="annot__row"><span>首页 Tab 激活</span><span class="annot__val">18px / fw:600 + 2px 下划线（Brand/Blue/500）</span></div>
+        <div class="annot__row"><span>首页 Tab 默认</span><span class="annot__val">18px / fw:400 / Neutral-600</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section__header"><div class="section__title">TabBar · 底部标签栏</div><div class="section__line"></div></div>
+    <div class="mockup-row">
+      <div class="mockup-wrap">
+        <div class="phone" style="height:auto;">
+          <div class="m-statusbar">
+            <span class="m-statusbar__time">9:41</span>
+            <div class="m-statusbar__icons">
+              <div class="m-statusbar__signal"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div>
+              <svg class="m-statusbar__wifi" viewBox="0 0 16 12" fill="none">
+                <path d="M8 9.5C8.828 9.5 9.5 10.172 9.5 11C9.5 11.828 8.828 12.5 8 12.5C7.172 12.5 6.5 11.828 6.5 11C6.5 10.172 7.172 9.5 8 9.5Z" fill="#212529"/>
+                <path d="M1.5 5C3.2 3 5.5 2 8 2C10.5 2 12.8 3 14.5 5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M4 7.5C5.1 6.3 6.5 5.5 8 5.5C9.5 5.5 10.9 6.3 12 7.5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <div class="m-statusbar__battery"><div class="m-statusbar__battery-fill"></div></div>
+            </div>
+          </div>
+          <div class="m-navbar-home">
+            <div class="m-navbar-home__tab m-navbar-home__tab--active">今日</div>
+            <div class="m-navbar-home__tab">历史</div>
+          </div>
+          <div class="m-content" style="min-height:80px;">
+            <div class="m-card">
+              <div class="m-card__line" style="width:90%;"></div>
+              <div class="m-card__line" style="width:70%;"></div>
+            </div>
+          </div>
+          <!-- 图标：TableReport（速递）· People（我的）— IconPark -->
+          <div class="m-tabbar">
+            <div class="m-tabbar__inner">
+              <div class="m-tabbar__item">
+                <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#1985A1;">
+                  <path d="M5 7C5 5.34315 6.34315 4 8 4H32C33.6569 4 35 5.34315 35 7V44H8C6.34315 44 5 42.6569 5 41V7Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M35 24C35 22.8954 35.8954 22 37 22H41C42.1046 22 43 22.8954 43 24V41C43 42.6569 41.6569 44 40 44H35V24Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M11 12H19" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11 19H23" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="m-tabbar__label m-tabbar__label--active">速递</span>
+              </div>
+              <div class="m-tabbar__item">
+                <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#6C757D;">
+                  <path d="M24 20C27.866 20 31 16.866 31 13C31 9.13401 27.866 6 24 6C20.134 6 17 9.13401 17 13C17 16.866 20.134 20 24 20Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M6 40.8V42H42V40.8C42 36.3196 42 34.0794 41.1281 32.3681C40.3611 30.8628 39.1372 29.6389 37.6319 28.8719C35.9206 28 33.6804 28 29.2 28H18.8C14.3196 28 12.0794 28 10.3681 28.8719C8.86278 29.6389 7.63893 30.8628 6.87195 32.3681C6 34.0794 6 36.3196 6 40.8Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="m-tabbar__label">我的</span>
+              </div>
+            </div>
+            <div class="m-tabbar__safe"><div class="d-home-indicator"></div></div>
+          </div>
+        </div>
+        <div class="mockup-label">速递激活</div>
+      </div>
+      <div class="mockup-wrap">
+        <div class="phone" style="height:auto;">
+          <div class="m-statusbar">
+            <span class="m-statusbar__time">9:41</span>
+            <div class="m-statusbar__icons">
+              <div class="m-statusbar__signal"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div>
+              <svg class="m-statusbar__wifi" viewBox="0 0 16 12" fill="none">
+                <path d="M8 9.5C8.828 9.5 9.5 10.172 9.5 11C9.5 11.828 8.828 12.5 8 12.5C7.172 12.5 6.5 11.828 6.5 11C6.5 10.172 7.172 9.5 8 9.5Z" fill="#212529"/>
+                <path d="M1.5 5C3.2 3 5.5 2 8 2C10.5 2 12.8 3 14.5 5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M4 7.5C5.1 6.3 6.5 5.5 8 5.5C9.5 5.5 10.9 6.3 12 7.5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <div class="m-statusbar__battery"><div class="m-statusbar__battery-fill"></div></div>
+            </div>
+          </div>
+          <div class="m-navbar"><div class="m-navbar__title">我的</div></div>
+          <div class="m-content" style="min-height:80px;">
+            <div class="m-card"><div class="m-card__line" style="width:50%;"></div></div>
+          </div>
+          <div class="m-tabbar">
+            <div class="m-tabbar__inner">
+              <div class="m-tabbar__item">
+                <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#6C757D;">
+                  <path d="M5 7C5 5.34315 6.34315 4 8 4H32C33.6569 4 35 5.34315 35 7V44H8C6.34315 44 5 42.6569 5 41V7Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M35 24C35 22.8954 35.8954 22 37 22H41C42.1046 22 43 22.8954 43 24V41C43 42.6569 41.6569 44 40 44H35V24Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M11 12H19" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11 19H23" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="m-tabbar__label">速递</span>
+              </div>
+              <div class="m-tabbar__item">
+                <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#1985A1;">
+                  <path d="M24 20C27.866 20 31 16.866 31 13C31 9.13401 27.866 6 24 6C20.134 6 17 9.13401 17 13C17 16.866 20.134 20 24 20Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M6 40.8V42H42V40.8C42 36.3196 42 34.0794 41.1281 32.3681C40.3611 30.8628 39.1372 29.6389 37.6319 28.8719C35.9206 28 33.6804 28 29.2 28H18.8C14.3196 28 12.0794 28 10.3681 28.8719C8.86278 29.6389 7.63893 30.8628 6.87195 32.3681C6 34.0794 6 36.3196 6 40.8Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="m-tabbar__label m-tabbar__label--active">我的</span>
+              </div>
+            </div>
+            <div class="m-tabbar__safe"><div class="d-home-indicator"></div></div>
+          </div>
+        </div>
+        <div class="mockup-label">我的激活</div>
+      </div>
+    </div>
+    <div class="annot-row">
+      <div class="annot">
+        <div class="annot__name">TabBar Token</div>
+        <div class="annot__row"><span>总高度</span><span class="annot__val">94px（内容区 60px + 安全区 ~34px）</span></div>
+        <div class="annot__row"><span>安全区</span><span class="annot__val">env(safe-area-inset-bottom, 20px) + 16px</span></div>
+        <div class="annot__row"><span>背景</span><span class="annot__val">Neutral-0（#FFFFFF）</span></div>
+        <div class="annot__row"><span>顶部边框</span><span class="annot__val">1px solid Neutral-200</span></div>
+        <div class="annot__row"><span>Tab 数量</span><span class="annot__val">2 个（速递、我的）</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">Tab Item Token</div>
+        <div class="annot__row"><span>图标尺寸</span><span class="annot__val">24×24px</span></div>
+        <div class="annot__row"><span>标签字号</span><span class="annot__val">10px / fw:400</span></div>
+        <div class="annot__row"><span>激活色</span><span class="annot__val">Brand/Blue/500（#1985A1）</span></div>
+        <div class="annot__row"><span>未激活色</span><span class="annot__val">Neutral-600（#6C757D）</span></div>
+        <div class="annot__row"><span>触控区域</span><span class="annot__val">每个 Tab 最小 44×44px</span></div>
+      </div>
+    </div>
+    <div class="note">图标使用 IconPark 实心（面）版本作为激活态，线形版本作为默认态。</div>
+  </div>
+
+  <div class="section">
+    <div class="section__header"><div class="section__title">Divider · 分割线</div><div class="section__line"></div></div>
+    <table>
+      <thead><tr><th>属性</th><th>值</th><th>Token</th></tr></thead>
+      <tbody>
+        <tr><td>颜色</td><td><code>#E9ECEF</code></td><td>Neutral-200</td></tr>
+        <tr><td>粗细</td><td><code>1px</code></td><td>—</td></tr>
+        <tr><td>样式</td><td>solid</td><td>—</td></tr>
+        <tr><td>使用场景</td><td>文献与文献之间的水平分隔；NavBar / TabBar 边框</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="annot-row">
+      <div class="annot" style="max-width:480px;">
+        <div class="annot__name">分割线示意</div>
+        <div style="padding:16px 0; display:flex; flex-direction:column; gap:16px;">
+          <div style="font-size:13px; color:var(--neutral-900); line-height:1.5;">文献条目一：基于深度学习的文献推荐方法研究</div>
+          <div style="height:1px; background:var(--neutral-200);"></div>
+          <div style="font-size:13px; color:var(--neutral-900); line-height:1.5;">文献条目二：科研情报自动摘要生成综述</div>
+          <div style="height:1px; background:var(--neutral-200);"></div>
+          <div style="font-size:13px; color:var(--neutral-900); line-height:1.5;">文献条目三：知识图谱在学术推荐中的应用</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">列表页不使用卡片，文献间距由留白与分割线共同界定，保持页面呼吸感。</div>
+  </div>
+
+</div>
+
+<script>
+  function showScreen(id) {
+    document.getElementById('mIndex').style.display = 'none';
+    document.getElementById(id).classList.add('active');
+  }
+  function hideScreen(id) {
+    document.getElementById(id).classList.remove('active');
+    document.getElementById('mIndex').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>

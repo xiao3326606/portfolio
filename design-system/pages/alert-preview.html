@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alert / Banner · 页面提示 · 知本 Design System</title>
+  <style>
+    :root {
+      --brand-teal-500: #13505B;
+      --brand-blue-400: #379FB4;
+      --brand-blue-500: #1985A1;
+      --brand-blue-600: #106F8C;
+      --brand-blue-100: #E8FEFF;
+      --status-green-500: #4DA852;
+      --status-green-600: #32913A;
+      --status-green-100: #EBFFE8;
+      --status-orange-500: #F48A29;
+      --status-orange-600: #D16C15;
+      --status-orange-100: #FFF2E6;
+      --status-red-600: #C0192A;
+      --status-red-700: #9E0E1D;
+      --status-red-100: #FFEAE9;
+      --neutral-900: #212529;
+      --neutral-700: #495057;
+      --neutral-600: #6C757D;
+      --neutral-500: #ADB5BD;
+      --neutral-300: #DEE2E6;
+      --neutral-200: #E9ECEF;
+      --neutral-100: #F8F9FA;
+      --neutral-0: #FFFFFF;
+      --space-inline-xs: 8px;
+      --space-inset-sm: 12px;
+      --space-inset-md: 16px;
+      --radius-s: 8px;
+      --radius-xxs: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--neutral-100);
+      color: var(--neutral-900);
+      min-height: 100vh;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px;
+    }
+
+    .section {
+      margin-bottom: 52px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--neutral-600);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--neutral-600);
+      margin: 18px 0 8px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Alert Component */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-inline-xs);
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-s);
+      padding: var(--space-inset-sm) var(--space-inset-md);
+    }
+
+    .alert__icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .alert__icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .alert__body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .alert__title {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--neutral-900);
+    }
+
+    .alert__text {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--neutral-700);
+    }
+
+    .alert__action {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .alert__action:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .alert--info .alert__action { color: var(--brand-blue-600); }
+    .alert--success .alert__action { color: var(--status-green-600); }
+    .alert--warning .alert__action { color: var(--status-orange-600); }
+    .alert--error .alert__action { color: var(--status-red-600); }
+
+    .alert__close {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-xxs);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background 0.15s ease;
+    }
+
+    .alert__close svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .alert--info .alert__close:hover { background: var(--brand-blue-100); }
+    .alert--success .alert__close:hover { background: var(--status-green-100); }
+    .alert--warning .alert__close:hover { background: var(--status-orange-100); }
+    .alert--error .alert__close:hover { background: var(--status-red-100); }
+    .alert--neutral .alert__close:hover { background: var(--neutral-100); }
+
+    .alert-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .alert-badge--brand {
+      background: var(--brand-blue-100);
+      color: var(--brand-blue-600);
+    }
+
+    .alert-badge--neutral {
+      background: var(--neutral-200);
+      color: var(--neutral-700);
+    }
+
+    .alert-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--neutral-700);
+      background: var(--neutral-100);
+      border: 1px solid var(--neutral-200);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .alert-btn:hover { background: var(--neutral-200); }
+
+    .alert-btn--primary {
+      background: var(--neutral-900);
+      border-color: var(--neutral-900);
+      color: var(--neutral-0);
+    }
+
+    .alert-btn--primary:hover { background: #343A40; }
+
+    .note {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--neutral-600);
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-left: 3px solid var(--brand-teal-500);
+      border-radius: 6px;
+      padding: 12px 16px;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 12px;
+      background: var(--neutral-200);
+      color: var(--neutral-900);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<!-- TOC -->
+<!-- Header -->
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Alert / Banner · 页面提示</h1>
+  <p class="ds-page-header__desc">页面级提示条。内嵌于内容区（Alert）或紧贴页面顶部（Banner），持久展示状态或推广信息。</p>
+</header>
+
+<div class="content">
+
+  <!-- ── 1. 语义变体 ── -->
+  <section class="section" id="variants">
+    <div class="section-title">语义变体</div>
+    <div class="stack">
+
+      <!-- Info -->
+      <div class="alert alert--info" role="alert">
+        <div class="alert__icon">
+          <!-- IconPark · Info · outline -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#379FB4" stroke="#379FB4" stroke-width="4" stroke-linejoin="round"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M24 11C25.3807 11 26.5 12.1193 26.5 13.5C26.5 14.8807 25.3807 16 24 16C22.6193 16 21.5 14.8807 21.5 13.5C21.5 12.1193 22.6193 11 24 11Z" fill="#FFF"/>
+            <path d="M24.5 34V20H23.5H22.5" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 34H28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="alert__body">
+          <div class="alert__title">提示标题（可选）</div>
+          <div class="alert__text">这是一条信息提示，用于告知用户某项状态或背景信息，不需要立即操作。</div>
+          <a class="alert__action" href="#">了解更多</a>
+        </div>
+        <button class="alert__close" aria-label="关闭">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Success -->
+      <div class="alert alert--success" role="alert">
+        <div class="alert__icon">
+          <!-- IconPark · CheckOne · outline -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#4DA852" stroke="#4DA852" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M16 24L22 30L34 18" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="alert__body">
+          <div class="alert__title">操作成功</div>
+          <div class="alert__text">你的更改已保存，数据同步将在几秒内完成。</div>
+        </div>
+        <button class="alert__close" aria-label="关闭">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Warning -->
+      <div class="alert alert--warning" role="alert">
+        <div class="alert__icon">
+          <!-- IconPark · Attention · outline -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#F48A29" stroke="#F48A29" stroke-width="4" stroke-linejoin="round"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M24 37C25.3807 37 26.5 35.8807 26.5 34.5C26.5 33.1193 25.3807 32 24 32C22.6193 32 21.5 33.1193 21.5 34.5C21.5 35.8807 22.6193 37 24 37Z" fill="#FFF"/>
+            <path d="M24 12V28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="alert__body">
+          <div class="alert__title">注意</div>
+          <div class="alert__text">此操作将影响当前项目所有成员的访问权限，请确认后继续。</div>
+          <a class="alert__action" href="#">查看受影响成员</a>
+        </div>
+        <button class="alert__close" aria-label="关闭">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Error -->
+      <div class="alert alert--error" role="alert">
+        <div class="alert__icon">
+          <!-- IconPark · CloseOne · outline -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="#C0192A" stroke="#C0192A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M29.6567 18.3432L18.343 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.3433 18.3432L29.657 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="alert__body">
+          <div class="alert__title">加载失败</div>
+          <div class="alert__text">无法获取数据，请检查网络连接后重试。如问题持续，请联系技术支持。</div>
+          <a class="alert__action" href="#">重新加载</a>
+        </div>
+        <button class="alert__close" aria-label="关闭">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 2. 结构组合 ── -->
+  <section class="section" id="structure">
+    <div class="section-title">结构组合</div>
+
+    <div class="section-label">仅正文</div>
+    <div class="stack" style="margin-bottom:4px;">
+      <div class="alert alert--info" role="alert">
+        <div class="alert__icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#379FB4" stroke="#379FB4" stroke-width="4" stroke-linejoin="round"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M24 11C25.3807 11 26.5 12.1193 26.5 13.5C26.5 14.8807 25.3807 16 24 16C22.6193 16 21.5 14.8807 21.5 13.5C21.5 12.1193 22.6193 11 24 11Z" fill="#FFF"/>
+            <path d="M24.5 34V20H23.5H22.5" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 34H28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="alert__body">
+          <div class="alert__text">试用期剩余 3 天，到期后数据保留 30 天。</div>
+        </div>
+        <button class="alert__close" aria-label="关闭">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="section-label">标题 + 正文</div>
+    <div class="stack" style="margin-bottom:4px;">
+      <div class="alert alert--success" role="alert">
+        <div class="alert__icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#4DA852" stroke="#4DA852" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M16 24L22 30L34 18" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="alert__body">
+          <div class="alert__title">文件导出成功</div>
+          <div class="alert__text">已生成 PDF 报告，可在「下载记录」中查看。</div>
+        </div>
+        <button class="alert__close" aria-label="关闭">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="section-label">标题 + 正文 + 操作链接</div>
+    <div class="stack">
+      <div class="alert alert--warning" role="alert">
+        <div class="alert__icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#F48A29" stroke="#F48A29" stroke-width="4" stroke-linejoin="round"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M24 37C25.3807 37 26.5 35.8807 26.5 34.5C26.5 33.1193 25.3807 32 24 32C22.6193 32 21.5 33.1193 21.5 34.5C21.5 35.8807 22.6193 37 24 37Z" fill="#FFF"/>
+            <path d="M24 12V28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="alert__body">
+          <div class="alert__title">存储空间不足</div>
+          <div class="alert__text">当前已使用 92% 的存储配额，空间耗尽后将无法上传新文件。</div>
+          <a class="alert__action" href="#">升级存储方案</a>
+        </div>
+        <button class="alert__close" aria-label="关闭">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="alert alert--error" role="alert">
+        <div class="alert__icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="#C0192A" stroke="#C0192A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M29.6567 18.3432L18.343 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.3433 18.3432L29.657 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="alert__body">
+          <div class="alert__title">账户欠费，服务已暂停</div>
+          <div class="alert__text">请在 2026-05-25 前完成续费，否则项目数据将被清除。</div>
+          <a class="alert__action" href="#">前往续费</a>
+        </div>
+        <button class="alert__close" aria-label="关闭">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. 中性变体 ── -->
+  <section class="section" id="neutral">
+    <div class="section-title">中性变体（功能推广 / 新功能提示）</div>
+
+    <div class="section-label">内嵌式</div>
+    <div class="stack" style="margin-bottom:4px;">
+      <div class="alert alert--neutral" role="alert" style="align-items:center;">
+        <span class="alert-badge alert-badge--brand">Pro</span>
+        <div class="alert__body">
+          <div class="alert__text">高级搜索的免费预览已启用，可使用更精准的文献筛选。</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0;align-items:center;">
+          <a class="alert-btn">了解更多</a>
+          <button class="alert__close" aria-label="关闭">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="alert alert--neutral" role="alert">
+        <div class="alert__body">
+          <div style="display:flex;align-items:center;gap:var(--space-inline-xs);">
+            <span class="alert-badge alert-badge--neutral">New</span>
+            <div class="alert__title">全景地图现已支持导出</div>
+          </div>
+          <div class="alert__text">可将当前知识地图导出为 PDF 或图片格式，在报告中直接使用。</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0;align-items:center;">
+          <a class="alert-btn alert-btn--primary">立即体验</a>
+          <button class="alert__close" aria-label="关闭">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 8L40 40" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 40L40 8" stroke="#ADB5BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="note"><strong>中性变体使用场景：</strong>功能上线通知、付费升级引导、活动推广等运营信息。无语义色，不传达系统状态，不与告警类 Alert 混用。</p>
+  </section>
+
+  <!-- ── 4. 规范细则 ── -->
+  <section class="section" id="spec">
+    <div class="section-title">规范细则</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;color:var(--neutral-700);">
+      <thead>
+        <tr style="border-bottom:2px solid var(--neutral-200);">
+          <th style="text-align:left;padding:8px 12px;font-weight:500;color:var(--neutral-900);width:32%;">属性</th>
+          <th style="text-align:left;padding:8px 12px;font-weight:500;color:var(--neutral-900);">值</th>
+          <th style="text-align:left;padding:8px 12px;font-weight:500;color:var(--neutral-900);">Token</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">背景</td><td style="padding:8px 12px;"><code>Neutral/0</code>（白底）</td><td style="padding:8px 12px;"><code>Semantic/BG/Surface</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">边框</td><td style="padding:8px 12px;"><code>1px solid Neutral/200</code></td><td style="padding:8px 12px;"><code>Semantic/Border/Default</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">圆角</td><td style="padding:8px 12px;"><code>radius-s</code>（8px）</td><td style="padding:8px 12px;"><code>radius-s</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">上下内边距</td><td style="padding:8px 12px;">12px</td><td style="padding:8px 12px;"><code>--space-inset-sm</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">左右内边距</td><td style="padding:8px 12px;">16px</td><td style="padding:8px 12px;"><code>--space-inset-md</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">图标尺寸</td><td style="padding:8px 12px;">20px，IconPark outline 主题</td><td style="padding:8px 12px;">—</td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">图标↔文字间距</td><td style="padding:8px 12px;">8px</td><td style="padding:8px 12px;"><code>--space-inline-xs</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">标题字号 / 字重</td><td style="padding:8px 12px;">14px / 500</td><td style="padding:8px 12px;"><code>--ui-text-body</code> · <code>--font-weight-medium</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">正文字号 / 字重</td><td style="padding:8px 12px;">14px / 400</td><td style="padding:8px 12px;"><code>--ui-text-body</code> · <code>--font-weight-regular</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">标题颜色</td><td style="padding:8px 12px;"><code>Neutral/900</code></td><td style="padding:8px 12px;"><code>Semantic/Text/Primary</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">正文颜色</td><td style="padding:8px 12px;"><code>Neutral/700</code></td><td style="padding:8px 12px;"><code>Semantic/Text/Tertiary</code></td></tr>
+        <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">操作链接颜色</td><td style="padding:8px 12px;"><code>Status/X/600~700</code>，随变体</td><td style="padding:8px 12px;">—</td></tr>
+        <tr><td style="padding:8px 12px;">关闭按钮</td><td style="padding:8px 12px;">24×24px，<code>radius-xxs</code>（4px），图标色 <code>Neutral/500</code>，hover 背景 <code>Status/X/100</code></td><td style="padding:8px 12px;"><code>Neutral/500</code></td></tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:20px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;color:var(--neutral-700);">
+        <thead>
+          <tr style="border-bottom:2px solid var(--neutral-200);">
+            <th style="text-align:left;padding:8px 12px;font-weight:500;color:var(--neutral-900);width:32%;">语义变体</th>
+            <th style="text-align:left;padding:8px 12px;font-weight:500;color:var(--neutral-900);">图标色</th>
+            <th style="text-align:left;padding:8px 12px;font-weight:500;color:var(--neutral-900);">图标名（IconPark）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">Info</td><td style="padding:8px 12px;"><code>Brand/Blue/400</code></td><td style="padding:8px 12px;">Info（filled）</td></tr>
+          <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">Success</td><td style="padding:8px 12px;"><code>Status/Green/500</code></td><td style="padding:8px 12px;">CheckOne（filled）</td></tr>
+          <tr style="border-bottom:1px solid var(--neutral-100);"><td style="padding:8px 12px;">Warning</td><td style="padding:8px 12px;"><code>Status/Orange/500</code></td><td style="padding:8px 12px;">Attention（filled）</td></tr>
+          <tr><td style="padding:8px 12px;">Error</td><td style="padding:8px 12px;"><code>Status/Red/600</code></td><td style="padding:8px 12px;">CloseOne（filled）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+<script src="ds-shell.js"></script>
+</body>
+</html>

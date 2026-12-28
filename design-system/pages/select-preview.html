@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select · 下拉选择 · 知本 Design System</title>
+<style>
+  :root {
+    --brand-500:     #1985A1;
+    --brand-50:      #E8FEFF;
+    --teal-500:      #13505B;
+    --teal-700:      #163239;
+    --teal-50:       #F7FBFB;
+    --neutral-900:   #212529;
+    --neutral-700:   #495057;
+    --neutral-600:   #6C757D;
+    --neutral-550:   #899197;
+    --neutral-500:   #ADB5BD;
+    --neutral-400:   #CED4DA;
+    --neutral-300:   #DEE2E6;
+    --neutral-200:   #E9ECEF;
+    --neutral-100:   #F8F9FA;
+    --neutral-special:#ECF1F2;
+    --neutral-50:    #FCFCFC;
+    --neutral-0:     #FFFFFF;
+    --red-600:       #C0192A;
+    --red-50:        #FFEAE8;
+    --green-700:     #1C7A27;
+    --shadow-m:      0 4px 12px -2px rgba(22,50,57,.08), 0 3px 6px -3px rgba(22,50,57,.12);
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--neutral-50); color: var(--neutral-900); }
+
+  /* ── Page Header ── */
+  .page-header { background: var(--teal-500); padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+  .content { padding: 48px; max-width: 1020px; margin: 0 auto; }
+  .section { margin-bottom: 52px; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--neutral-600);
+    margin-bottom: 24px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--neutral-200);
+  }
+  .group { margin-bottom: 32px; }
+  .group-label { font-size: 12px; color: var(--neutral-600); margin-bottom: 16px; font-weight: 500; }
+  .row { display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+  .col { display: flex; flex-direction: column; gap: 8px; }
+  .col-label { font-size: 11px; color: var(--neutral-550); }
+
+  /* ── Select Trigger ── */
+  .select-wrap { position: relative; display: inline-block; }
+
+  .select-trigger {
+    display: flex;
+    align-items: center;
+    width: 220px;
+    border: 1px solid var(--neutral-200);
+    border-radius: 6px;
+    background: var(--neutral-0);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s;
+    font-family: var(--font);
+  }
+  .select-trigger--lg { height: 48px; padding: 0 16px; font-size: 16px; }
+  .select-trigger--md { height: 38px; padding: 0 12px; font-size: 14px; }
+  .select-trigger--sm { height: 32px; padding: 0 8px; font-size: 13px; }
+
+  .select-trigger__value { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .select-trigger__value--placeholder { color: var(--neutral-500); }
+
+  .select-trigger__icons { display: flex; align-items: center; gap: 4px; margin-left: 8px; flex-shrink: 0; }
+  .select-trigger__icons svg { display: block; }
+  .select-trigger__clear {
+    display: flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 4px;
+    color: var(--neutral-500); cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: color 0.12s;
+  }
+  .select-trigger__clear::before { content: ''; position: absolute; inset: 0; background: transparent; border-radius: inherit; transition: background 0.12s; pointer-events: none; }
+  .select-trigger__clear:hover { color: var(--neutral-700); }
+  .select-trigger__clear:hover::before { background: rgba(0,0,0,0.06); }
+  .select-trigger__chevron { display: flex; align-items: center; color: var(--neutral-500); transition: transform 0.15s ease; flex-shrink: 0; }
+
+  /* 状态 */
+  .select-trigger--open { border-color: var(--brand-500); }
+  .select-trigger--open .select-trigger__chevron { transform: rotate(180deg); }
+  .select-trigger--error { border-color: var(--red-600); }
+  .select-trigger--disabled {
+    background: var(--neutral-50);
+    pointer-events: none;
+    cursor: default;
+  }
+  .select-trigger--disabled .select-trigger__value { color: var(--neutral-400); }
+  .select-trigger--disabled .select-trigger__chevron { color: var(--neutral-400); }
+
+  /* Hover（非禁用、非打开） */
+  .select-trigger:not(.select-trigger--open):not(.select-trigger--disabled):hover {
+    border-color: var(--neutral-400);
+  }
+
+  .select-error-msg {
+    font-size: 13px; color: var(--red-600); margin-top: 8px;
+  }
+
+  /* ── Panel ── */
+  .select-panel {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    background: var(--neutral-0);
+    border: 1px solid var(--neutral-200);
+    border-radius: 8px;
+    box-shadow: var(--shadow-m);
+    padding: 8px;
+    overflow: hidden;
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+  }
+  .select-panel--visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  /* 上翻：空间不足时 */
+  .select-panel--above {
+    top: auto;
+    bottom: calc(100% + 4px);
+    transform: translateY(4px);
+  }
+  .select-panel--above.select-panel--visible { transform: translateY(0); }
+
+  /* ── Search Bar ── */
+  .select-search {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--neutral-200);
+    gap: 8px;
+  }
+  .select-search svg { flex-shrink: 0; color: var(--neutral-500); }
+  .select-search input {
+    flex: 1; border: none; outline: none; font-size: 14px;
+    font-family: var(--font); color: var(--neutral-900);
+    background: transparent;
+  }
+  .select-search input::placeholder { color: var(--neutral-500); }
+
+  /* ── Option List ── */
+  .select-list { max-height: 240px; overflow-y: auto; padding: 0; }
+  .select-list--with-search { max-height: 204px; }
+
+  .select-group-label {
+    font-size: 12px; font-weight: 500; color: var(--neutral-550);
+    padding: 8px 12px 4px; letter-spacing: 0.05em;
+  }
+  .select-divider { height: 1px; background: var(--neutral-200); margin: 4px 0; }
+
+  .select-option {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 36px; padding: 0 12px;
+    font-size: 14px; color: var(--neutral-900);
+    cursor: pointer; gap: 8px; border-radius: 6px;
+    position: relative; overflow: hidden;
+  }
+  .select-option::before { content: ''; position: absolute; inset: 0; background: transparent; border-radius: inherit; transition: background 0.1s; pointer-events: none; }
+  .select-option:hover::before { background: rgba(0,0,0,0.06); }
+  .select-option--selected {
+    background: var(--neutral-0);
+    color: var(--teal-500);
+  }
+  .select-option--selected:hover::before { background: transparent; }
+  .select-option--disabled {
+    color: var(--neutral-400);
+    pointer-events: none;
+  }
+  .select-option__text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .select-option__check { display: none !important; }
+
+  /* ── Empty State inline ── */
+  .select-empty {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 24px 16px; gap: 8px;
+  }
+  .select-empty svg { opacity: 0.4; }
+  .select-empty span { font-size: 13px; color: var(--neutral-600); }
+
+  /* ── Multi Tags ── */
+  .select-tags {
+    display: flex; flex-wrap: nowrap; gap: 4px;
+    flex: 1; overflow: hidden; align-items: center;
+    min-height: 22px;
+  }
+  .select-tag {
+    display: inline-flex; align-items: center;
+    height: 20px; padding: 0 8px;
+    background: var(--teal-50); color: var(--teal-700);
+    border-radius: 4px; font-size: 12px; font-weight: 500;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .select-tag--more {
+    background: var(--neutral-special); color: var(--neutral-700);
+  }
+
+  /* ── State Table ── */
+  .state-table { width: 100%; border-collapse: collapse; }
+  .state-table th {
+    font-size: 11px; font-weight: 600; color: var(--neutral-600);
+    text-align: left; padding: 0 0 10px;
+    border-bottom: 1px solid var(--neutral-200);
+  }
+  .state-table td {
+    padding: 14px 0; border-bottom: 1px solid var(--neutral-100);
+    vertical-align: middle;
+  }
+  .state-table td:first-child {
+    font-size: 12px; color: var(--neutral-600);
+    font-weight: 500; width: 90px;
+  }
+
+  /* ── Scene Box ── */
+  .scene-box {
+    background: var(--neutral-100); border-radius: 8px;
+    padding: 24px 28px; display: flex; flex-direction: column; gap: 20px;
+  }
+  .scene-label { font-size: 11px; color: var(--neutral-600); margin-bottom: 8px; }
+
+  /* ── Rules ── */
+  .rule-list { display: flex; flex-direction: column; gap: 10px; }
+  .rule {
+    font-size: 13px; color: var(--neutral-900);
+    line-height: 1.7; padding-left: 16px;
+    border-left: 3px solid var(--brand-500);
+  }
+  .rule em { font-style: normal; color: var(--neutral-600); font-size: 12px; }
+
+  /* ── TOC ── */
+  .ds-toc {
+    position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+    width: 136px; background: #fff; border: 1px solid var(--neutral-200);
+    border-radius: 0 8px 8px 0; padding: 10px 0;
+    box-shadow: 2px 0 12px rgba(22,50,57,0.08); z-index: 100;
+    max-height: 80vh; overflow-y: auto;
+  }
+  .ds-toc__label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--neutral-500);
+    text-transform: uppercase; padding: 0 12px 8px;
+    display: block; border-bottom: 1px solid var(--neutral-200); margin-bottom: 4px;
+  }
+  .ds-toc__item {
+    display: block; padding: 5px 12px 5px 14px; font-size: 11px;
+    color: var(--neutral-600); text-decoration: none; line-height: 1.5;
+    transition: color 0.12s; border-left: 2px solid transparent; cursor: pointer;
+  }
+  .ds-toc__item:hover { color: var(--neutral-900); }
+  .ds-toc__item--active { color: var(--brand-500); border-left-color: var(--brand-500); }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Select · 下拉选择</h1>
+  <p class="ds-page-header__desc">Single / Multi / Searchable · 3 种尺寸 · 5 种状态 · 含分组与键盘交互</p>
+</header>
+
+<div class="content">
+
+<!-- SVG 图标定义 -->
+<svg style="display:none">
+  <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="6 9 12 15 18 9"/>
+  </symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+  </symbol>
+</svg>
+
+<!-- ─── 尺寸 ─── -->
+<div class="section" id="sec-0">
+  <div class="section-title">Size · 尺寸</div>
+  <div class="group">
+    <div class="group-label">Large · 48px / 16px · 圆角 6px</div>
+    <div class="row">
+      <div class="col">
+        <div class="select-wrap" data-select>
+          <div class="select-trigger select-trigger--lg" data-trigger tabindex="0">
+            <span class="select-trigger__value select-trigger__value--placeholder" data-value>请选择研究领域</span>
+            <span class="select-trigger__icons">
+              <span class="select-trigger__chevron"><svg width="18" height="18"><use href="#icon-chevron-down"/></svg></span>
+            </span>
+          </div>
+          <div class="select-panel" data-panel>
+            <div class="select-list">
+              <div class="select-option" data-option="生命科学"><span class="select-option__text">生命科学</span></div>
+              <div class="select-option" data-option="材料科学"><span class="select-option__text">材料科学</span></div>
+              <div class="select-option" data-option="人工智能"><span class="select-option__text">人工智能</span></div>
+              <div class="select-option" data-option="量子计算"><span class="select-option__text">量子计算</span></div>
+              <div class="select-option" data-option="新能源"><span class="select-option__text">新能源</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="col-label">Large</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Medium · 38px / 14px · 圆角 6px</div>
+    <div class="row">
+      <div class="col">
+        <div class="select-wrap" data-select>
+          <div class="select-trigger select-trigger--md" data-trigger tabindex="0">
+            <span class="select-trigger__value select-trigger__value--placeholder" data-value>请选择排序方式</span>
+            <span class="select-trigger__icons">
+              <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+            </span>
+          </div>
+          <div class="select-panel" data-panel>
+            <div class="select-list">
+              <div class="select-option" data-option="相关性优先"><span class="select-option__text">相关性优先</span></div>
+              <div class="select-option" data-option="引用量从高到低"><span class="select-option__text">引用量从高到低</span></div>
+              <div class="select-option" data-option="发表时间最新"><span class="select-option__text">发表时间最新</span></div>
+              <div class="select-option" data-option="影响因子从高到低"><span class="select-option__text">影响因子从高到低</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="col-label">Medium</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Small · 32px / 13px · 圆角 6px</div>
+    <div class="row">
+      <div class="col">
+        <div class="select-wrap" data-select>
+          <div class="select-trigger select-trigger--sm" data-trigger tabindex="0">
+            <span class="select-trigger__value select-trigger__value--placeholder" data-value>请选择时间范围</span>
+            <span class="select-trigger__icons">
+              <span class="select-trigger__chevron"><svg width="14" height="14"><use href="#icon-chevron-down"/></svg></span>
+            </span>
+          </div>
+          <div class="select-panel" data-panel>
+            <div class="select-list">
+              <div class="select-option" data-option="近一年"><span class="select-option__text">近一年</span></div>
+              <div class="select-option" data-option="近三年"><span class="select-option__text">近三年</span></div>
+              <div class="select-option" data-option="近五年"><span class="select-option__text">近五年</span></div>
+              <div class="select-option" data-option="全部时间"><span class="select-option__text">全部时间</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="col-label">Small</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 状态 ─── -->
+<div class="section" id="sec-1">
+  <div class="section-title">State · 状态</div>
+  <div class="group">
+    <div class="row" style="align-items:flex-start;">
+
+      <div class="col">
+        <div class="select-trigger select-trigger--md" style="width:200px;">
+          <span class="select-trigger__value select-trigger__value--placeholder">请选择…</span>
+          <span class="select-trigger__icons">
+            <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+          </span>
+        </div>
+        <span class="col-label">Default</span>
+      </div>
+
+      <div class="col">
+        <div class="select-trigger select-trigger--md select-trigger--open" style="width:200px;">
+          <span class="select-trigger__value select-trigger__value--placeholder">请选择…</span>
+          <span class="select-trigger__icons">
+            <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+          </span>
+        </div>
+        <span class="col-label">Open · 描边变为品牌蓝，chevron 旋转</span>
+      </div>
+
+      <div class="col">
+        <div class="select-trigger select-trigger--md" style="width:200px;">
+          <span class="select-trigger__value">材料科学</span>
+          <span class="select-trigger__icons">
+            <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+          </span>
+        </div>
+        <span class="col-label">Filled · 已选中值</span>
+      </div>
+
+      <div class="col">
+        <div class="select-trigger select-trigger--md select-trigger--disabled" style="width:200px;">
+          <span class="select-trigger__value select-trigger__value--placeholder" style="color:var(--neutral-400);">不可选择</span>
+          <span class="select-trigger__icons">
+            <span class="select-trigger__chevron" style="color:var(--neutral-400);"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+          </span>
+        </div>
+        <span class="col-label">Disabled</span>
+      </div>
+
+      <div class="col">
+        <div>
+          <div class="select-trigger select-trigger--md select-trigger--error" style="width:200px;">
+            <span class="select-trigger__value select-trigger__value--placeholder">请选择…</span>
+            <span class="select-trigger__icons">
+              <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+            </span>
+          </div>
+          <div class="select-error-msg">请选择一个研究领域</div>
+        </div>
+        <span class="col-label">Error</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ─── 变体 ─── -->
+<div class="section" id="sec-2">
+  <div class="section-title">Variant · 变体</div>
+
+  <!-- Single -->
+  <div class="group">
+    <div class="group-label">Single · 单选 — 选中后面板立即关闭</div>
+    <div class="row">
+      <div class="col">
+        <div class="select-wrap" data-select>
+          <div class="select-trigger select-trigger--md" data-trigger tabindex="0" style="width:220px;">
+            <span class="select-trigger__value select-trigger__value--placeholder" data-value>请选择期刊分区</span>
+            <span class="select-trigger__icons">
+              <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+            </span>
+          </div>
+          <div class="select-panel" data-panel>
+            <div class="select-list">
+              <div class="select-option" data-option="Q1 · 顶级期刊"><span class="select-option__text">Q1 · 顶级期刊</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="Q2"><span class="select-option__text">Q2</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="Q3"><span class="select-option__text">Q3</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option select-option--disabled" data-option="Q4（暂无数据）"><span class="select-option__text" style="color:var(--neutral-400);">Q4（暂无数据）</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="col-label">含 Disabled 选项</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi -->
+  <div class="group">
+    <div class="group-label">Multi · 多选 — 面板保持打开，选中项以 Tag 展示</div>
+
+    <!-- 静态状态展示 -->
+    <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+      <div class="col">
+        <div class="select-trigger select-trigger--md" style="width:300px; height:auto; min-height:38px; padding:6px 12px;">
+          <span class="select-tags" style="display:flex; flex-wrap:wrap; gap:4px; flex:1; align-items:center;">
+            <span class="select-trigger__value select-trigger__value--placeholder">请选择作者机构</span>
+          </span>
+          <span class="select-trigger__icons" style="align-self:center;">
+            <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+          </span>
+        </div>
+        <span class="col-label">Default · 未选择</span>
+      </div>
+
+      <div class="col">
+        <div class="select-trigger select-trigger--md" style="width:300px; height:38px; padding:0 12px;">
+          <span class="select-tags">
+            <span class="select-tag">麻省理工学院</span>
+            <span class="select-tag">斯坦福大学</span>
+          </span>
+          <span class="select-trigger__icons">
+            <span class="select-trigger__clear" style="display:flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:4px; color:var(--neutral-500); cursor:pointer;"><svg width="14" height="14" style="display:block;"><use href="#icon-close"/></svg></span>
+            <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+          </span>
+        </div>
+        <span class="col-label">Filled · 2 个 Tag，右侧全部清除</span>
+      </div>
+
+      <div class="col">
+        <div class="select-trigger select-trigger--md" style="width:300px; height:38px; padding:0 12px;">
+          <span class="select-tags">
+            <span class="select-tag">麻省理工学院</span>
+            <span class="select-tag">斯坦福大学</span>
+            <span class="select-tag">哈佛大学</span>
+            <span class="select-tag select-tag--more">+2</span>
+          </span>
+          <span class="select-trigger__icons">
+            <span class="select-trigger__clear" style="display:flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:4px; color:var(--neutral-500); cursor:pointer;"><svg width="14" height="14" style="display:block;"><use href="#icon-close"/></svg></span>
+            <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+          </span>
+        </div>
+        <span class="col-label">超出 · 3 个显示 + +N 溢出标记</span>
+      </div>
+    </div>
+
+    <!-- 可交互实例 -->
+    <div class="group-label" style="margin-top:4px;">可交互版本</div>
+    <div class="row">
+      <div class="col">
+        <div class="select-wrap" data-select data-multi>
+          <div class="select-trigger select-trigger--md" data-trigger tabindex="0" style="width:280px; height:auto; min-height:38px; padding: 6px 12px;">
+            <span class="select-tags" data-tags>
+              <span class="select-trigger__value select-trigger__value--placeholder" data-placeholder>请选择作者机构</span>
+            </span>
+            <span class="select-trigger__icons" style="align-self:center;">
+              <span class="select-trigger__clear" data-clear style="display:none;"><svg width="14" height="14"><use href="#icon-close"/></svg></span>
+              <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+            </span>
+          </div>
+          <div class="select-panel" data-panel>
+            <div class="select-list">
+              <div class="select-option" data-option="麻省理工学院"><span class="select-option__text">麻省理工学院</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="斯坦福大学"><span class="select-option__text">斯坦福大学</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="哈佛大学"><span class="select-option__text">哈佛大学</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="剑桥大学"><span class="select-option__text">剑桥大学</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="清华大学"><span class="select-option__text">清华大学</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="北京大学"><span class="select-option__text">北京大学</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+            </div>
+          </div>
+        </div>
+        <span class="col-label">超过 3 个显示 +N</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Searchable -->
+  <div class="group">
+    <div class="group-label">Searchable · 可搜索 — 面板顶部内嵌搜索框</div>
+    <div class="row">
+      <div class="col">
+        <div class="select-wrap" data-select data-searchable>
+          <div class="select-trigger select-trigger--md" data-trigger tabindex="0" style="width:240px;">
+            <span class="select-trigger__value select-trigger__value--placeholder" data-value>搜索并选择国家/地区</span>
+            <span class="select-trigger__icons">
+              <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+            </span>
+          </div>
+          <div class="select-panel" data-panel>
+            <div class="select-search">
+              <svg width="14" height="14"><use href="#icon-search"/></svg>
+              <input type="text" placeholder="搜索…" data-search-input autocomplete="off">
+            </div>
+            <div class="select-list select-list--with-search" data-option-list>
+              <div class="select-option" data-option="中国"><span class="select-option__text">中国</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="美国"><span class="select-option__text">美国</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="英国"><span class="select-option__text">英国</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="德国"><span class="select-option__text">德国</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="日本"><span class="select-option__text">日本</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="法国"><span class="select-option__text">法国</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="韩国"><span class="select-option__text">韩国</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="澳大利亚"><span class="select-option__text">澳大利亚</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+            </div>
+            <div class="select-empty" data-empty style="display:none;">
+              <svg width="32" height="22" viewBox="0 0 235 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="90" cy="65" r="50" stroke="#6C757D" stroke-width="10"/>
+                <line x1="128" y1="103" x2="175" y2="120" stroke="#6C757D" stroke-width="10" stroke-linecap="round"/>
+              </svg>
+              <span>无匹配结果</span>
+            </div>
+          </div>
+        </div>
+        <span class="col-label">实时本地过滤</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 分组 ─── -->
+<div class="section" id="sec-3">
+  <div class="section-title">Group · 分组</div>
+  <div class="group">
+    <div class="group-label">分组标签 + 分隔线</div>
+    <div class="row">
+      <div class="col">
+        <div class="select-wrap" data-select>
+          <div class="select-trigger select-trigger--md" data-trigger tabindex="0" style="width:240px;">
+            <span class="select-trigger__value select-trigger__value--placeholder" data-value>请选择数据库</span>
+            <span class="select-trigger__icons">
+              <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+            </span>
+          </div>
+          <div class="select-panel" data-panel>
+            <div class="select-list">
+              <div class="select-group-label">文献数据库</div>
+              <div class="select-option" data-option="Web of Science"><span class="select-option__text">Web of Science</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="PubMed"><span class="select-option__text">PubMed</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="Scopus"><span class="select-option__text">Scopus</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-divider"></div>
+              <div class="select-group-label">专利数据库</div>
+              <div class="select-option" data-option="USPTO"><span class="select-option__text">USPTO</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="EPO"><span class="select-option__text">EPO</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              <div class="select-option" data-option="CNIPA"><span class="select-option__text">CNIPA</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+            </div>
+          </div>
+        </div>
+        <span class="col-label">两个分组，分隔线居中</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 动画与关闭触发 ─── -->
+<div class="section" id="sec-4">
+  <div class="section-title">Animation & Close · 动画与关闭触发</div>
+  <div class="group">
+    <div class="rule-list">
+      <div class="rule">
+        <strong>进入动画：</strong>opacity 0→1 + translateY(−4px)→0，150ms ease-out。Chevron 同步旋转 180°，150ms。
+      </div>
+      <div class="rule">
+        <strong>退出动画：</strong>opacity 1→0 + translateY(0)→−4px，100ms ease-in。
+      </div>
+      <div class="rule">
+        <strong>位置策略：</strong>默认出现在触发器正下方，左对齐。下方空间不足时翻转到上方；右侧超出视口时改为右对齐。
+      </div>
+    </div>
+  </div>
+  <div class="group">
+    <div class="group-label">关闭触发方式</div>
+    <table class="state-table">
+      <thead><tr><th>触发方式</th><th>Single</th><th>Multi</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="width:180px;">选中一项</td>
+          <td>立即关闭</td>
+          <td>面板保持打开</td>
+        </tr>
+        <tr>
+          <td>点击面板外部</td>
+          <td>关闭</td>
+          <td>关闭</td>
+        </tr>
+        <tr>
+          <td>按 Esc 键</td>
+          <td>关闭，焦点回到触发器</td>
+          <td>关闭，焦点回到触发器</td>
+        </tr>
+        <tr>
+          <td>按 Tab 键</td>
+          <td>关闭，焦点移至下一元素</td>
+          <td>关闭，焦点移至下一元素</td>
+        </tr>
+        <tr>
+          <td>点击 Clear 图标</td>
+          <td>—（单选无此图标）</td>
+          <td>清除全部 Tag，面板不打开</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ─── 键盘交互 ─── -->
+<div class="section" id="sec-5">
+  <div class="section-title">Keyboard · 键盘交互</div>
+  <div class="group">
+    <table class="state-table">
+      <thead><tr><th>按键</th><th>行为</th></tr></thead>
+      <tbody>
+        <tr><td>Enter / Space</td><td>打开面板；面板打开时确认当前高亮选项</td></tr>
+        <tr><td>↑ / ↓</td><td>在选项间移动高亮，到顶/底后循环</td></tr>
+        <tr><td>Esc</td><td>关闭面板，焦点回到触发器</td></tr>
+        <tr><td>Tab</td><td>关闭面板，焦点移至下一个可聚焦元素</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ─── 典型场景 ─── -->
+<div class="section" id="sec-6">
+  <div class="section-title">Usage · 典型场景</div>
+  <div class="group">
+    <div class="group-label">与 Input、Button 组合的筛选栏</div>
+    <div class="scene-box">
+      <div class="scene-label">文献搜索 — 顶部筛选区</div>
+      <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px; color:var(--neutral-600); margin-bottom:6px;">研究领域</div>
+          <div class="select-wrap" data-select>
+            <div class="select-trigger select-trigger--md" data-trigger tabindex="0" style="width:160px;">
+              <span class="select-trigger__value select-trigger__value--placeholder" data-value>全部领域</span>
+              <span class="select-trigger__icons">
+                <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+              </span>
+            </div>
+            <div class="select-panel" data-panel>
+              <div class="select-list">
+                <div class="select-option" data-option="生命科学"><span class="select-option__text">生命科学</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+                <div class="select-option" data-option="材料科学"><span class="select-option__text">材料科学</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+                <div class="select-option" data-option="人工智能"><span class="select-option__text">人工智能</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px; color:var(--neutral-600); margin-bottom:6px;">期刊分区</div>
+          <div class="select-wrap" data-select>
+            <div class="select-trigger select-trigger--md" data-trigger tabindex="0" style="width:130px;">
+              <span class="select-trigger__value select-trigger__value--placeholder" data-value>全部分区</span>
+              <span class="select-trigger__icons">
+                <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+              </span>
+            </div>
+            <div class="select-panel" data-panel>
+              <div class="select-list">
+                <div class="select-option" data-option="Q1"><span class="select-option__text">Q1</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+                <div class="select-option" data-option="Q2"><span class="select-option__text">Q2</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+                <div class="select-option" data-option="Q3"><span class="select-option__text">Q3</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+                <div class="select-option" data-option="Q4"><span class="select-option__text">Q4</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px; color:var(--neutral-600); margin-bottom:6px;">排序方式</div>
+          <div class="select-wrap" data-select>
+            <div class="select-trigger select-trigger--md" data-trigger tabindex="0" style="width:160px;">
+              <span class="select-trigger__value select-trigger__value--placeholder" data-value>相关性优先</span>
+              <span class="select-trigger__icons">
+                <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+              </span>
+            </div>
+            <div class="select-panel" data-panel>
+              <div class="select-list">
+                <div class="select-option select-option--selected" data-option="相关性优先"><span class="select-option__text">相关性优先</span><svg class="select-option__check" width="16" height="16"><use href="#icon-check"/></svg></div>
+                <div class="select-option" data-option="引用量从高到低"><span class="select-option__text">引用量从高到低</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+                <div class="select-option" data-option="发表时间最新"><span class="select-option__text">发表时间最新</span><svg class="select-option__check" width="16" height="16" style="display:none;"><use href="#icon-check"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button style="height:38px; padding:0 20px; background:var(--neutral-900); color:#fff; border:none; border-radius:4px; font-size:14px; font-family:var(--font); cursor:pointer;">搜索</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">与表单配合的 Error 状态</div>
+    <div class="scene-box">
+      <div class="scene-label">创建文献集 — 必填字段未选择</div>
+      <div style="display:flex; flex-direction:column; gap:16px; max-width:360px;">
+        <div>
+          <div style="font-size:13px; color:var(--neutral-900); margin-bottom:8px; font-weight:500;">研究领域 <span style="color:var(--red-600);">*</span></div>
+          <div class="select-trigger select-trigger--md select-trigger--error" style="width:100%;">
+            <span class="select-trigger__value select-trigger__value--placeholder">请选择研究领域</span>
+            <span class="select-trigger__icons">
+              <span class="select-trigger__chevron"><svg width="16" height="16"><use href="#icon-chevron-down"/></svg></span>
+            </span>
+          </div>
+          <div class="select-error-msg">请选择至少一个研究领域</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 规则 ─── -->
+<div class="section" id="sec-7">
+  <div class="section-title">Rules · 使用规则</div>
+  <div class="rule-list">
+    <div class="rule">触发器外观与 Input 完全对齐，同一表单中两者高度保持一致（均使用 Large 或均使用 Medium）。</div>
+    <div class="rule">单选选中后直接重新点击下拉即可更换选项，不提供 Clear 图标。多选有 Tag 时，触发器右侧显示 Clear 图标可一键清空全部；点击 Clear 不触发面板展开。<em>（避免误操作）</em></div>
+    <div class="rule">单选模式选中后立即关闭面板；多选模式面板保持打开，直到用户点击外部或按 Esc。</div>
+    <div class="rule">选项超过 8 条时建议使用 Searchable 变体，降低用户查找成本。</div>
+    <div class="rule">分组标签仅用于对选项有明确分类时；不要为了分组而分组，两组以上才有意义。</div>
+    <div class="rule">多选 Tag 单行不换行，最多展示 3 个，超出以 +N 代替。个别 Tag 无删除图标，通过右侧 Clear 一键清空，或在面板中再次点击取消选中。</div>
+    <div class="rule">Disabled 选项仍在列表中显示，颜色降级为 Neutral/400，不可点击。<em>（让用户感知选项存在但当前不可用，而非隐藏）</em></div>
+    <div class="rule">Error 状态提示文字放在触发器正下方，与 Input 错误样式保持统一，13px / Status/Red/600，间距 8px。</div>
+  </div>
+</div>
+
+</div><!-- /.content -->
+<script>
+(function () {
+  var wraps = document.querySelectorAll('[data-select]');
+
+  function closeAll(except) {
+    wraps.forEach(function (w) {
+      if (w === except) return;
+      var t = w.querySelector('[data-trigger]');
+      var p = w.querySelector('[data-panel]');
+      if (t) t.classList.remove('select-trigger--open');
+      if (p) p.classList.remove('select-panel--visible');
+    });
+  }
+
+  wraps.forEach(function (wrap) {
+    var trigger = wrap.querySelector('[data-trigger]');
+    var panel = wrap.querySelector('[data-panel]');
+    if (!trigger || !panel) return;
+
+    var isMulti = wrap.hasAttribute('data-multi');
+    var valueEl = wrap.querySelector('[data-value]');
+    var tagsEl = wrap.querySelector('[data-tags]');
+    var clearBtn = wrap.querySelector('[data-clear]');
+    var searchInput = wrap.querySelector('[data-search-input]');
+    var emptyEl = wrap.querySelector('[data-empty]');
+    var options = Array.prototype.slice.call(wrap.querySelectorAll('[data-option]'));
+    var placeholder = (valueEl && valueEl.textContent.trim()) ||
+      (tagsEl && tagsEl.querySelector('[data-placeholder]') && tagsEl.querySelector('[data-placeholder]').textContent.trim()) ||
+      '请选择';
+
+    var selected = [];
+    options.forEach(function (opt) {
+      if (opt.classList.contains('select-option--selected')) {
+        selected.push(opt.getAttribute('data-option'));
+      }
+    });
+
+    function syncMultiUI() {
+      if (!tagsEl) return;
+      tagsEl.innerHTML = '';
+      if (selected.length === 0) {
+        var ph = document.createElement('span');
+        ph.className = 'select-trigger__value select-trigger__value--placeholder';
+        ph.setAttribute('data-placeholder', '');
+        ph.textContent = placeholder;
+        tagsEl.appendChild(ph);
+      } else {
+        var maxShow = 3;
+        selected.slice(0, maxShow).forEach(function (val) {
+          var tag = document.createElement('span');
+          tag.className = 'select-tag';
+          tag.textContent = val;
+          tagsEl.appendChild(tag);
+        });
+        if (selected.length > maxShow) {
+          var more = document.createElement('span');
+          more.className = 'select-tag select-tag--more';
+          more.textContent = '+' + (selected.length - maxShow);
+          tagsEl.appendChild(more);
+        }
+      }
+      if (clearBtn) {
+        clearBtn.style.display = selected.length > 0 ? 'inline-flex' : 'none';
+      }
+    }
+
+    function syncOptions() {
+      options.forEach(function (opt) {
+        var val = opt.getAttribute('data-option');
+        var isSel = selected.indexOf(val) !== -1;
+        opt.classList.toggle('select-option--selected', isSel);
+        var check = opt.querySelector('.select-option__check');
+        if (check) check.style.display = isSel ? '' : 'none';
+      });
+    }
+
+    if (isMulti) {
+      syncMultiUI();
+      syncOptions();
+    }
+
+    trigger.addEventListener('click', function (e) {
+      if (trigger.classList.contains('select-trigger--disabled')) return;
+      if (clearBtn && clearBtn.contains(e.target)) return;
+      var willOpen = !panel.classList.contains('select-panel--visible');
+      closeAll(wrap);
+      trigger.classList.toggle('select-trigger--open', willOpen);
+      panel.classList.toggle('select-panel--visible', willOpen);
+      if (willOpen && searchInput) {
+        setTimeout(function () { searchInput.focus(); }, 20);
+      }
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        selected = [];
+        syncMultiUI();
+        syncOptions();
+      });
+    }
+
+    options.forEach(function (opt) {
+      opt.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (opt.classList.contains('select-option--disabled')) return;
+        var val = opt.getAttribute('data-option');
+        if (isMulti) {
+          var idx = selected.indexOf(val);
+          if (idx === -1) selected.push(val);
+          else selected.splice(idx, 1);
+          syncMultiUI();
+          syncOptions();
+        } else {
+          selected = [val];
+          if (valueEl) {
+            valueEl.textContent = val;
+            valueEl.classList.remove('select-trigger__value--placeholder');
+          }
+          syncOptions();
+          trigger.classList.remove('select-trigger--open');
+          panel.classList.remove('select-panel--visible');
+        }
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        var q = searchInput.value.trim().toLowerCase();
+        var visibleCount = 0;
+        options.forEach(function (opt) {
+          var txt = opt.textContent.trim().toLowerCase();
+          var match = !q || txt.indexOf(q) !== -1;
+          opt.style.display = match ? '' : 'none';
+          if (match) visibleCount++;
+        });
+        if (emptyEl) emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+      });
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-select]')) closeAll(null);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll(null);
+  });
+})();
+</script>
+<script src="ds-shell.js"></script>
+</body>
+</html>

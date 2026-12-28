@@ -1,0 +1,189 @@
+/**
+ * 知本 Design System V1 — CSS Variables
+ * Figma: LKS0VB3nbDu6s98eD90dDW
+ * 最后同步: 2026-02-27
+ *
+ * 用法: 在项目入口 (index.css / globals.css) @import 本文件
+ */
+
+:root {
+  /* ─── 字体 ──────────────────────────────────── */
+  --font-sans:  "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Source Han Serif", "Noto Serif SC", serif;
+
+  /* ─── 字号 ──────────────────────────────────── */
+  --text-xs:   12px;   /* 辅助/次要文案/侧边栏菜单 */
+  --text-sm:   13px;   /* 辅助/正文-小文案 */
+  --text-base: 14px;   /* 正文/按钮/下拉菜单/标签 */
+  --text-md:   15px;   /* 正文 */
+  --text-lg:   16px;   /* 信息组标题 */
+  --text-xl:   18px;   /* 标题 */
+  --text-2xl:  20px;   /* 页面级标题 */
+  --text-3xl:  24px;   /* 弹窗标题 */
+  --text-4xl:  28px;   /* 大标题 */
+  --text-5xl:  30px;
+  --text-6xl:  32px;
+  --text-7xl:  36px;
+
+  /* ─── 行高 ──────────────────────────────────── */
+  --leading-xs:   16.5px;
+  --leading-sm:   17.8px;
+  --leading-base: 19.2px;
+  --leading-md:   20.6px;
+  --leading-lg:   22px;
+  --leading-xl:   24.7px;
+  --leading-2xl:  27.4px;
+  --leading-3xl:  32.9px;
+  --leading-4xl:  38.4px;
+  --leading-5xl:  41.2px;
+  --leading-6xl:  43.9px;
+  --leading-7xl:  49.4px;
+
+  /* ─── 主色 · 普鲁士蓝-松石青 ────────────────── */
+  --color-brand-900: #00334D;
+  --color-brand-800: #044562;
+  --color-brand-700: #095A77;
+  --color-brand-600: #106F8C;
+  --color-brand-500: #1985A1;  /* base */
+  --color-brand-400: #379FB4;
+  --color-brand-300: #5BB8C7;
+  --color-brand-200: #84D1D9;
+  --color-brand-100: #B3E8EC;
+  --color-brand-50:  #E8FEFF;
+
+  /* ─── 辅助色 · 深松石青绿 ───────────────────── */
+  --color-teal-900: #163239;
+  --color-teal-800: #0E3F47;
+  --color-teal-700: #13505B;
+  --color-teal-600: #2B727C;
+  --color-teal-500: #4D969D;
+  --color-teal-400: #77BABD;
+  --color-teal-300: #ABDDDE;
+  --color-teal-50:  #F7FBFB;
+
+  /* ─── 辅助色 · 琥珀金 ───────────────────────── */
+  --color-amber-900: #4D2A00;
+  --color-amber-800: #794906;
+  --color-amber-700: #A66D11;
+  --color-amber-600: #D29420;
+  --color-amber-500: #FFBE33;  /* base */
+  --color-amber-400: #FFCF57;
+  --color-amber-300: #FFDE7B;
+  --color-amber-200: #FFEAA0;
+  --color-amber-100: #FFF4C4;
+  --color-amber-50:  #FFFCE8;
+
+  /* ─── 功能色 · 成功 ─────────────────────────── */
+  --color-success-900: #004D0E;
+  --color-success-800: #0B6319;
+  --color-success-700: #1C7A27;
+  --color-success-600: #32913A;
+  --color-success-500: #4DA852;  /* base */
+  --color-success-400: #66B967;
+  --color-success-300: #83CB82;
+  --color-success-200: #A4DCA1;
+  --color-success-100: #C6EEC3;
+  --color-success-50:  #EBFFE8;
+
+  /* ─── 功能色 · 危险/错误 ────────────────────── */
+  --color-danger-900: #4D000F;
+  --color-danger-800: #730517;
+  --color-danger-700: #9A0D20;
+  --color-danger-600: #C0192A;
+  --color-danger-500: #E72836;  /* base */
+  --color-danger-400: #EC4C51;
+  --color-danger-300: #F17171;
+  --color-danger-200: #F59A97;
+  --color-danger-100: #FAC3BF;
+  --color-danger-50:  #FFEAE8;
+
+  /* ─── 功能色 · 警告 ─────────────────────────── */
+  --color-warning-500: #F48A29;
+
+  /* ─── 中性色 · 冷灰 ─────────────────────────── */
+  --color-gray-900:  #212529;
+  --color-gray-800:  #383E46;
+  --color-gray-700:  #495057;
+  --color-gray-600:  #6C757D;
+  --color-gray-500:  #ADB5BD;
+  --color-gray-400:  #CED4DA;
+  --color-gray-300:  #DEE2E6;
+  --color-gray-200:  #E9ECEF;
+  --color-gray-100:  #F8F9FA;
+  --color-gray-50:   #FCFCFC;
+  --color-white:     #FFFFFF;
+
+  /* ─── 间距 Scale (4px 基准) ─────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ─── 语义化间距 ──────────────────────────────
+   * 组件中使用语义别名，不直接写像素值或原始 Token
+   */
+
+  /* inline: 同行元素之间的 gap */
+  --space-inline-xs: var(--space-2);   /*  8px — 图标与文字间距、行内紧密组合 */
+  --space-inline-sm: var(--space-3);   /* 12px — 导航图标↔文字、行内组件间距 */
+  --space-inline-md: var(--space-4);   /* 16px — 元数据大组间距 */
+  --space-inline-lg: var(--space-5);   /* 20px — 元数据行整体 gap */
+
+  /* stack: 垂直方向的 gap */
+  --space-stack-xs:      var(--space-2);   /*  8px — 标题↔副标题、强相关元素堆叠 */
+  --space-stack-sm:      var(--space-3);   /* 12px — 表单项间距、弹窗内容子项 */
+  --space-stack-md:      var(--space-6);   /* 24px — 卡片内区块间距 */
+  --space-stack-section: var(--space-10);  /* 40px — 页面级区块之间 */
+
+  /* inset: 容器内边距 */
+  --space-inset-sm:    var(--space-3);   /* 12px — 小组件内边距 */
+  --space-inset-md:    var(--space-4);   /* 16px — 标准组件内边距（输入框、AI 解读区等）*/
+  --space-inset-modal: 30px;             /* 30px — 弹窗与卡片内边距（特殊值，勿扩散使用）*/
+
+  /* ─── 圆角 ──────────────────────────────────── */
+  --radius-sm:   4px;   /* inline code、表格标签、小按钮 */
+  --radius-md:   8px;   /* 标准卡片、下拉菜单、按钮 */
+  --radius-lg:   12px;  /* 视觉重心载体、核心容器 */
+  --radius-xl:   16px;  /* 大型模块、模态框 */
+  --radius-2xl:  20px;  /* 特殊强调 */
+  --radius-full: 9999px;
+
+  /* ─── 阴影 ──────────────────────────────────── */
+  /* 基色: #163239 深松石青 */
+  --shadow-s:  0px 2px 2px -1px rgba(22,50,57,0.08), 0px 1px 2px -1px rgba(22,50,57,0.12);
+  --shadow-m:  0px 4px 12px -2px rgba(22,50,57,0.08), 0px 3px 6px -3px rgba(22,50,57,0.12);
+  --shadow-l:  0px 6px 21px -2px rgba(22,50,57,0.12), 0px 4px 9px -3px rgba(22,50,57,0.12);
+  --shadow-xl: 0px 9px 44px -2px rgba(24,39,75,0.14), 0px 4px 14px -3px rgba(22,50,57,0.12);
+
+  /* ─── 语义化别名 (推荐在组件中使用) ────────────
+   * 避免在组件中直接写颜色值，改用以下语义化变量
+   * 方便后续暗黑模式切换
+   */
+  --color-primary:          var(--color-brand-500);
+  --color-primary-hover:    var(--color-brand-600);
+  --color-primary-active:   var(--color-brand-700);
+  --color-primary-subtle:   var(--color-brand-50);
+
+  --color-text-primary:     var(--color-gray-900);   /* 主要文字 */
+  --color-text-secondary:   var(--color-gray-600);   /* 次要文字 */
+  --color-text-tertiary:    var(--color-gray-500);   /* 辅助/占位文字 */
+  --color-text-disabled:    var(--color-gray-400);
+  --color-text-inverse:     var(--color-white);      /* 深底色上的白字 */
+  --color-text-brand:       var(--color-brand-500);
+
+  --color-bg-page:          var(--color-gray-50);    /* 页面背景 */
+  --color-bg-card:          var(--color-white);      /* 卡片背景 */
+  --color-bg-hover:         var(--color-gray-100);   /* Hover 背景 */
+  --color-bg-active:        var(--color-gray-200);
+  --color-bg-overlay:       rgba(33,37,41,0.4);      /* 遮罩 */
+
+  --color-border-default:   var(--color-gray-200);
+  --color-border-strong:    var(--color-gray-300);
+  --color-border-brand:     var(--color-brand-500);
+}

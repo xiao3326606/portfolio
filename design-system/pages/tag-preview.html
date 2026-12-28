@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tag · 标签 · 知本 Design System</title>
+<link rel="stylesheet" href="https://at.alicdn.com/t/c/font_2919353_xydxmi1f2r.css">
+<style>
+  :root {
+    --font-sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+
+    /* Brand */
+    --color-brand-500: #1985A1;
+    --color-brand-50:  #E8FEFF;
+    --color-brand-100: #B3E8EC;
+    --color-teal-500:  #13505B;
+    --color-teal-50:   #F7FBFB;
+    --color-teal-100:  #ABDDDE;
+
+    /* Status */
+    --color-success-500: #4DA852;
+    --color-amber-500:   #FFBE33;
+    --color-warning-500: #F48A29;
+    --color-success-50:  #EBFFE8;
+    --color-success-100: #C6EEC3;
+
+    /* Neutral */
+    --color-gray-900:    #212529;
+    --color-gray-700:    #495057;
+    --color-gray-600:    #6C757D;
+    --color-gray-200:    #E9ECEF;
+    --color-gray-100:    #F8F9FA;
+    --color-special:     #ECF1F2;
+
+    /* Radius */
+    --radius-sm: 4px;
+    --radius-full: 9999px;
+
+    /* Spacing */
+    --space-inline-xs: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background: #FCFCFC;
+    color: #212529;
+  }
+
+  /* ── Page Header ── */
+  .page-header { background: #13505B; padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .content { padding: 48px; max-width: 1020px; margin: 0 auto; }
+
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #8C959D;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E9ECEF;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 24px;
+  }
+
+  .row-label {
+    font-size: 12px;
+    color: #6C757D;
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* ─── Tag 基础结构 ─── */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 var(--space-inline-xs);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    cursor: default;
+    transition: filter 0.15s;
+  }
+
+  /* ─── 尺寸 ─── */
+  .tag-sm { height: 20px; font-size: 12px; }
+  .tag-md { height: 24px; font-size: 13px; }
+  .tag-lg { height: 28px; font-size: 14px; }
+
+  /* ─── Subtle 变体 ─── */
+  .tag-subtle-neutral {
+    background: var(--color-special);
+    color: var(--color-gray-700);
+  }
+  .tag-subtle-teal {
+    background: var(--color-teal-50);
+    color: var(--color-teal-500);
+  }
+  .tag-subtle-success {
+    background: var(--color-success-50);
+    color: var(--color-success-500);
+  }
+
+  /* ─── Outlined 变体 ─── */
+  .tag-outlined-neutral {
+    background: #fff;
+    border-color: var(--color-gray-200);
+    color: var(--color-gray-700);
+  }
+  .tag-outlined-blue {
+    background: #fff;
+    border-color: var(--color-brand-500);
+    color: var(--color-brand-500);
+  }
+  .tag-outlined-teal {
+    background: #fff;
+    border-color: var(--color-teal-500);
+    color: var(--color-teal-500);
+  }
+  .tag-outlined-success {
+    background: #fff;
+    border-color: var(--color-success-500);
+    color: var(--color-success-500);
+  }
+  .tag-outlined-amber {
+    background: #fff;
+    border-color: var(--color-amber-500);
+    color: var(--color-amber-500);
+  }
+  .tag-outlined-warning {
+    background: #fff;
+    border-color: var(--color-warning-500);
+    color: var(--color-warning-500);
+  }
+
+  /* ─── Plain 变体 ─── */
+  .tag-plain {
+    background: var(--color-gray-100);
+    border-color: transparent;
+    padding: 3px 4px;
+    border-radius: 0;
+    font-size: 14px;
+    line-height: 1.2;
+    height: 20px;
+    color: var(--color-teal-500);
+  }
+
+  /* ─── 可点击 ─── */
+  .tag-clickable {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .tag-clickable::before {
+    content: ''; position: absolute; inset: 0;
+    background: transparent; border-radius: inherit;
+    transition: background 0.12s; pointer-events: none;
+  }
+  .tag-clickable:hover::before { background: rgba(0,0,0,0.06); }
+  .tag-clickable.tag-active.tag-subtle-blue {
+    background: var(--color-brand-500);
+    color: #fff;
+  }
+  .tag-clickable.tag-active.tag-subtle-neutral {
+    background: var(--color-gray-700);
+    color: #fff;
+  }
+  .tag-clickable.tag-active.tag-subtle-success {
+    background: var(--color-success-500);
+    color: #fff;
+  }
+
+  /* ─── 可删除按钮 ─── */
+  .tag-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+    font-size: 12px;
+  }
+  .tag-remove:hover { opacity: 1; }
+
+  /* ─── 图标 ─── */
+  .tag-icon {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  /* ─── 分组 ─── */
+  .group-block {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    border: 1px solid #E9ECEF;
+  }
+
+  .group-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 20px;
+  }
+
+  .divider {
+    height: 1px;
+    background: #E9ECEF;
+    margin: 24px 0;
+  }
+
+  .note {
+    font-size: 12px;
+    color: #8C959D;
+    margin-top: 8px;
+  }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Tag · 标签</h1>
+  <p class="ds-page-header__desc">Subtle / Outlined / Plain 三种样式，状态与元数据标注</p>
+</header>
+
+<div class="content">
+
+<!-- ─── Subtle ─── -->
+<div class="section">
+  <div class="section-title">Subtle — 浅底色（主要形式）</div>
+
+  <div class="group-block">
+    <div class="group-title">颜色变体 · Medium 尺寸</div>
+    <div class="tags">
+      <span class="tag tag-md tag-subtle-neutral">综述</span>
+      <span class="tag tag-md tag-subtle-neutral">预印本</span>
+      <span class="tag tag-md tag-subtle-teal">Teal 待定</span>
+      <span class="tag tag-md tag-subtle-success">OA</span>
+    </div>
+  </div>
+
+  <div class="group-block">
+    <div class="group-title">尺寸对比 · Neutral</div>
+    <div class="row">
+      <span class="row-label">Small 20px</span>
+      <div class="tags">
+        <span class="tag tag-sm tag-subtle-neutral">综述</span>
+        <span class="tag tag-sm tag-subtle-success">OA</span>
+      </div>
+    </div>
+    <div class="row">
+      <span class="row-label">Medium 24px</span>
+      <div class="tags">
+        <span class="tag tag-md tag-subtle-neutral">综述</span>
+        <span class="tag tag-md tag-subtle-success">OA</span>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:0">
+      <span class="row-label">Large 28px</span>
+      <div class="tags">
+        <span class="tag tag-lg tag-subtle-neutral">综述</span>
+        <span class="tag tag-lg tag-subtle-success">OA</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Outlined ─── -->
+<div class="section">
+  <div class="section-title">Outlined — 描边（元数据标签）</div>
+
+  <div class="group-block">
+    <div class="group-title">颜色变体 · Medium 尺寸</div>
+    <div class="tags">
+      <span class="tag tag-md tag-outlined-neutral">JCR Q1</span>
+      <span class="tag tag-md tag-outlined-blue">IF 12.3</span>
+      <span class="tag tag-md tag-outlined-teal">Teal 待定</span>
+      <span class="tag tag-md tag-outlined-success">被引 234</span>
+      <span class="tag tag-md tag-outlined-amber">琥珀金</span>
+      <span class="tag tag-md tag-outlined-warning">Warning</span>
+    </div>
+  </div>
+
+  <div class="group-block">
+    <div class="group-title">尺寸对比</div>
+    <div class="row">
+      <span class="row-label">Small 20px</span>
+      <div class="tags">
+        <span class="tag tag-sm tag-outlined-neutral">JCR Q1</span>
+      </div>
+    </div>
+    <div class="row">
+      <span class="row-label">Medium 24px</span>
+      <div class="tags">
+        <span class="tag tag-md tag-outlined-neutral">JCR Q1</span>
+        <span class="tag tag-md tag-outlined-blue">IF 12.3</span>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:0">
+      <span class="row-label">Large 28px</span>
+      <div class="tags">
+        <span class="tag tag-lg tag-outlined-neutral">JCR Q1</span>
+        <span class="tag tag-lg tag-outlined-blue">IF 12.3</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Plain ─── -->
+<div class="section">
+  <div class="section-title">Plain — 纯文字（元数据标签）</div>
+
+  <div class="group-block">
+    <div class="group-title">颜色变体 · 14px / Teal/500</div>
+    <div class="tags">
+      <span class="tag tag-plain">中科院 一区</span>
+      <span class="tag tag-plain">中科院 4区</span>
+      <span class="tag tag-plain">JCR Q1</span>
+      <span class="tag tag-plain">IF 38.5</span>
+      <span class="tag tag-plain">被引 1,204</span>
+    </div>
+    <p class="note">背景 Neutral/100（#F8F9FA）、无描边、无圆角，padding 4px/3px，字号 14px，与周围元数据文字同级</p>
+  </div>
+
+  <div class="group-block" style="max-width: 700px;">
+    <div class="group-title">与普通元数据文字对比</div>
+    <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-size:14px; color:#6C757D;">
+      <span>Nature</span>
+      <span style="color:#CED4DA">·</span>
+      <span class="tag tag-plain" style="margin:0">中科院 一区</span>
+      <span class="tag tag-plain" style="margin:0">JCR Q1</span>
+      <span class="tag tag-plain" style="margin:0">IF 69.5</span>
+      <span style="color:#CED4DA">·</span>
+      <span>2024-03-15</span>
+    </div>
+    <p class="note">Plain 标签嵌入元数据行，与普通文字视觉同级，Teal 色做轻微区分</p>
+  </div>
+</div>
+
+<!-- ─── 交互类型 ─── -->
+<div class="section">
+  <div class="section-title">交互类型</div>
+
+  <div class="group-block">
+    <div class="group-title">可点击（hover 叠 rgba(0,0,0,0.06)，点击后激活）</div>
+    <div class="tags">
+      <span class="tag tag-md tag-subtle-neutral tag-clickable">综述</span>
+      <span class="tag tag-md tag-subtle-neutral tag-clickable tag-active">预印本（已选）</span>
+      <span class="tag tag-md tag-subtle-success tag-clickable tag-active">OA（已选）</span>
+    </div>
+    <p class="note">已选状态：背景升深为实色，文字变白</p>
+  </div>
+
+  <div class="group-block">
+    <div class="group-title">可删除（筛选条件展示）</div>
+    <div class="tags">
+      <span class="tag tag-md tag-subtle-neutral">
+        综述
+        <span class="tag-remove" onclick="this.parentElement.remove()">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 1.5L8.5 8.5M8.5 1.5L1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </span>
+      <span class="tag tag-md tag-subtle-success">
+        OA
+        <span class="tag-remove" onclick="this.parentElement.remove()">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 1.5L8.5 8.5M8.5 1.5L1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </span>
+    </div>
+    <p class="note">× 图标可点击移除，使用内联 SVG（IconPark close 图标备用）</p>
+  </div>
+</div>
+
+<!-- ─── 真实场景模拟 ─── -->
+<div class="section">
+  <div class="section-title">真实场景模拟 · 文献卡片</div>
+
+  <div class="group-block" style="max-width: 700px;">
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:16px; flex-wrap:wrap;">
+      <span class="tag tag-sm tag-subtle-neutral">综述</span>
+      <span class="tag tag-sm tag-subtle-success">OA</span>
+      <span class="tag tag-sm tag-outlined-neutral">JCR Q1</span>
+      <span class="tag tag-sm tag-outlined-neutral">IF 45.2</span>
+    </div>
+    <div style="font-size:16px; font-weight:700; line-height:1.5; color:#212529; margin-bottom:8px;">
+      Large language models in biomedical natural language processing
+    </div>
+    <div style="font-size:13px; color:#6C757D; line-height:1.6;">
+      深度学习技术在生物医学文本挖掘中的应用综述，覆盖命名实体识别、关系抽取等核心任务...
+    </div>
+  </div>
+</div>
+</div><!-- /.content -->
+<script src="ds-shell.js"></script>
+</body>
+</html>

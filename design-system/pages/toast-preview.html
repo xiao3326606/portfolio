@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toast · 通知提示 · 知本 Design System</title>
+  <style>
+    :root {
+      --neutral-900: #212529;
+      --neutral-700: #495057;
+      --neutral-600: #6C757D;
+      --neutral-550: #899197;
+      --neutral-500: #ADB5BD;
+      --neutral-200: #E9ECEF;
+      --neutral-100: #F8F9FA;
+      --neutral-0: #FFFFFF;
+      --brand-blue-400: #379FB4;
+      --brand-blue-300: #5BB8C7;
+      --status-green-500: #4DA852;
+      --status-orange-500: #F48A29;
+      --status-red-600: #C0192A;
+      --shadow-m: 0px 4px 12px -2px rgba(22, 50, 57, 0.14), 0px 3px 6px -3px rgba(22, 50, 57, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--neutral-100);
+      color: var(--neutral-900);
+      min-height: 100vh;
+    }
+
+    .content {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 48px;
+    }
+
+    .section {
+      margin-bottom: 52px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--neutral-600);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+
+    .row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    /* Toast Component */
+    .toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      max-width: 420px;
+      background: rgba(33, 37, 41, 0.9);
+      color: var(--neutral-0);
+      border-radius: 8px;
+      box-shadow: var(--shadow-m);
+    }
+
+    .toast-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .toast-icon.success { color: var(--status-green-500); }
+    .toast-icon.error { color: var(--status-red-600); }
+    .toast-icon.warning { color: var(--status-orange-500); }
+    .toast-icon.info { color: var(--brand-blue-400); }
+
+    .toast-text {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--neutral-0);
+    }
+
+    .toast-action {
+      margin-left: 12px;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--brand-blue-300);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+
+    .toast-action:hover { opacity: 0.75; }
+
+    .toast-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.15);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .toast-close {
+      width: 20px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      border-radius: 4px;
+      color: var(--neutral-500);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .toast-close:hover {
+      color: var(--neutral-0);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Demo Area */
+    .demo-area {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .demo-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-900);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .demo-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 6px;
+      border: 1px solid var(--neutral-200);
+      background: var(--neutral-0);
+      color: var(--neutral-700);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .demo-btn:hover { background: var(--neutral-100); border-color: #CED4DA; }
+    .demo-btn-success { color: #1C7A27; border-color: #C7EBC9; background: #F4FFF3; }
+    .demo-btn-error { color: #C0192A; border-color: #F5C2C7; background: #FFF5F5; }
+    .demo-btn-warning { color: #B85D0E; border-color: #FAD8B4; background: #FFF9F2; }
+    .demo-btn-info { color: #106F8C; border-color: #BEE5EE; background: #F2FCFE; }
+    .demo-btn-action { color: #FFFFFF; background: var(--neutral-900); border-color: var(--neutral-900); }
+    .demo-btn-action:hover { background: #343A40; }
+
+    /* Live Toast Container */
+    #toast-container {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .toast-live {
+      pointer-events: auto;
+      animation: toastIn 200ms ease-out forwards;
+    }
+
+    .toast-live.leaving {
+      animation: toastOut 150ms ease-in forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-8px); }
+    }
+
+    /* Spec Cards */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .spec-card {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .spec-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--neutral-900);
+      margin-bottom: 12px;
+    }
+
+    .spec-card table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .spec-card th,
+    .spec-card td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--neutral-100);
+      color: var(--neutral-700);
+    }
+
+    .spec-card th {
+      font-weight: 500;
+      color: var(--neutral-600);
+      border-bottom-color: var(--neutral-200);
+    }
+
+    .color-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 12px;
+      background: var(--neutral-100);
+      color: var(--neutral-900);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Toast · 通知提示</h1>
+  <p class="ds-page-header__desc">轻量级操作反馈，顶部居中出现，自动消失</p>
+</header>
+
+<div class="content">
+
+  <!-- SECTION 1: 简版 -->
+  <div class="section">
+    <div class="section-title">简版 · 图标 + 文字，自动消失 3s</div>
+    <div class="row">
+
+      <div class="toast">
+        <span class="toast-icon success">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M16 24L22 30L34 18" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="toast-text">文献已成功添加到收藏夹</span>
+      </div>
+
+      <div class="toast">
+        <span class="toast-icon error">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M29.6567 18.3432L18.343 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3433 18.3432L29.657 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="toast-text">上传失败，请检查网络后重试</span>
+      </div>
+
+      <div class="toast">
+        <span class="toast-icon warning">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M24 37C25.3807 37 26.5 35.8807 26.5 34.5C26.5 33.1193 25.3807 32 24 32C22.6193 32 21.5 33.1193 21.5 34.5C21.5 35.8807 22.6193 37 24 37Z" fill="#FFF"/><path d="M24 12V28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="toast-text">免费版每月最多导出 50 篇文献</span>
+      </div>
+
+      <div class="toast">
+        <span class="toast-icon info">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M24 11C25.3807 11 26.5 12.1193 26.5 13.5C26.5 14.8807 25.3807 16 24 16C22.6193 16 21.5 14.8807 21.5 13.5C21.5 12.1193 22.6193 11 24 11Z" fill="#FFF"/><path d="M24.5 34V20H23.5H22.5" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 34H28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="toast-text">该文献已在你的收藏夹中</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: 带操作 -->
+  <div class="section">
+    <div class="section-title">带操作版 · 图标 + 文字 + 操作按钮 + 关闭，自动消失 5s</div>
+    <div class="row">
+
+      <div class="toast">
+        <span class="toast-icon success">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M16 24L22 30L34 18" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="toast-text">已移至回收站</span>
+        <button class="toast-action">撤销</button>
+        <span class="toast-divider"></span>
+        <button class="toast-close">
+          <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 8L40 40" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40L40 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="toast">
+        <span class="toast-icon error">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M29.6567 18.3432L18.343 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3433 18.3432L29.657 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="toast-text">导出失败，请重试</span>
+        <button class="toast-action">重试</button>
+        <span class="toast-divider"></span>
+        <button class="toast-close">
+          <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 8L40 40" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40L40 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="toast">
+        <span class="toast-icon warning">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M24 37C25.3807 37 26.5 35.8807 26.5 34.5C26.5 33.1193 25.3807 32 24 32C22.6193 32 21.5 33.1193 21.5 34.5C21.5 35.8807 22.6193 37 24 37Z" fill="#FFF"/><path d="M24 12V28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="toast-text">配额即将用尽，仅剩 3 次</span>
+        <button class="toast-action">升级</button>
+        <span class="toast-divider"></span>
+        <button class="toast-close">
+          <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 8L40 40" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40L40 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="toast">
+        <span class="toast-icon info">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M24 11C25.3807 11 26.5 12.1193 26.5 13.5C26.5 14.8807 25.3807 16 24 16C22.6193 16 21.5 14.8807 21.5 13.5C21.5 12.1193 22.6193 11 24 11Z" fill="#FFF"/><path d="M24.5 34V20H23.5H22.5" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 34H28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="toast-text">此功能仅限会员使用</span>
+        <button class="toast-action">了解会员</button>
+        <span class="toast-divider"></span>
+        <button class="toast-close">
+          <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 8L40 40" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40L40 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3: 交互演示 -->
+  <div class="section">
+    <div class="section-title">交互演示</div>
+    <div class="demo-area">
+      <div class="demo-title">点击触发 Toast（顶部居中）</div>
+      <div class="btn-group">
+        <button class="demo-btn demo-btn-success" onclick="showToast('success', '文献已成功添加到收藏夹')">Success</button>
+        <button class="demo-btn demo-btn-error"   onclick="showToast('error',   '上传失败，请检查网络后重试')">Error</button>
+        <button class="demo-btn demo-btn-warning" onclick="showToast('warning', '免费版每月最多导出 50 篇文献')">Warning</button>
+        <button class="demo-btn demo-btn-info"    onclick="showToast('info',    '该文献已在你的收藏夹中')">Info</button>
+        <button class="demo-btn demo-btn-action"  onclick="showToast('success', '已移至回收站', '撤销')">带操作</button>
+      </div>
+      <div style="font-size: 13px; color: var(--neutral-550);">
+        简版 3s 自动消失 &nbsp;·&nbsp; 带操作 5s 自动消失，可点 × 提前关闭
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: 规格说明 -->
+  <div class="section">
+    <div class="section-title">规格说明</div>
+    <div class="spec-grid">
+
+      <div class="spec-card">
+        <div class="spec-card-title">结构与尺寸</div>
+        <table>
+          <tr><th>属性</th><th>值</th></tr>
+          <tr><td>位置</td><td>顶部居中，距顶 24px</td></tr>
+          <tr><td>宽度</td><td>内容自适应，最大 420px</td></tr>
+          <tr><td>内边距</td><td>12px 16px <code>--space-inset-sm/md</code></td></tr>
+          <tr><td>文案长度</td><td>控制在单行，不超过 20 个汉字</td></tr>
+          <tr><td>圆角</td><td>8px <code>radius-s</code></td></tr>
+          <tr><td>背景</td><td><code>Neutral/900</code> 90% 不透明</td></tr>
+          <tr><td>阴影</td><td><code>Shadow/M</code></td></tr>
+          <tr><td>图标尺寸</td><td>20px（IconPark · filled）</td></tr>
+          <tr><td>图标与文字间距</td><td>8px <code>--space-inline-xs</code></td></tr>
+          <tr><td>文字字号</td><td>16px / 400 <code>--ui-text-h3</code></td></tr>
+          <tr><td>文字颜色</td><td><code>Neutral/0</code> #FFFFFF</td></tr>
+        </table>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-card-title">语义变体 · 图标颜色</div>
+        <table>
+          <tr><th>变体</th><th>图标色</th></tr>
+          <tr><td>Success</td><td><span class="color-dot" style="background:#4DA852"></span><code>Status/Green/500</code> #4DA852</td></tr>
+          <tr><td>Error</td><td><span class="color-dot" style="background:#C0192A"></span><code>Status/Red/600</code> #C0192A</td></tr>
+          <tr><td>Warning</td><td><span class="color-dot" style="background:#F48A29"></span><code>Status/Orange/500</code> #F48A29</td></tr>
+          <tr><td>Info</td><td><span class="color-dot" style="background:#379FB4"></span><code>Brand/Blue/400</code> #379FB4</td></tr>
+        </table>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-card-title">行为规则</div>
+        <table>
+          <tr><th>规则</th><th>说明</th></tr>
+          <tr><td>简版消失</td><td>自动 3s，无关闭按钮</td></tr>
+          <tr><td>带操作消失</td><td>自动 5s + × 手动关闭</td></tr>
+          <tr><td>多条触发</td><td>替换：始终只显示最新一条</td></tr>
+          <tr><td>入场动效</td><td>fade + translateY(-8px)，200ms</td></tr>
+          <tr><td>离场动效</td><td>fade + translateY(-8px)，150ms</td></tr>
+        </table>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-card-title">带操作版元素规格</div>
+        <table>
+          <tr><th>元素</th><th>规格</th></tr>
+          <tr><td>操作文字颜色</td><td><span class="color-dot" style="background:#5BB8C7"></span><code>Brand/Blue/300</code> #5BB8C7</td></tr>
+          <tr><td>操作字号</td><td>16px / 400，与正文一致</td></tr>
+          <tr><td>操作与正文间距</td><td>20px</td></tr>
+          <tr><td>操作 Hover</td><td>opacity 0.75</td></tr>
+          <tr><td>分割线</td><td>1px / 16px / rgba(255,255,255,0.15)</td></tr>
+          <tr><td>关闭按钮</td><td>20×20px，图标 16px（IconPark · Close）</td></tr>
+          <tr><td>关闭图标色</td><td><code>Neutral/500</code> → Hover <code>Neutral/0</code></td></tr>
+          <tr><td>关闭 Hover 背景</td><td>rgba(255,255,255,0.12)，4px 圆角</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+</div><!-- /.content -->
+<script>
+  var toastTimer = null;
+  var TOAST_ICONS = {
+    success: '<svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M16 24L22 30L34 18" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    error: '<svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M29.6567 18.3432L18.343 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3433 18.3432L29.657 29.6569" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    warning: '<svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M24 37C25.3807 37 26.5 35.8807 26.5 34.5C26.5 33.1193 25.3807 32 24 32C22.6193 32 21.5 33.1193 21.5 34.5C21.5 35.8807 22.6193 37 24 37Z" fill="#FFF"/><path d="M24 12V28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    info: '<svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M24 11C25.3807 11 26.5 12.1193 26.5 13.5C26.5 14.8807 25.3807 16 24 16C22.6193 16 21.5 14.8807 21.5 13.5C21.5 12.1193 22.6193 11 24 11Z" fill="#FFF"/><path d="M24.5 34V20H23.5H22.5" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 34H28" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  function showToast(type, text, actionText) {
+    var container = document.getElementById('toast-container');
+    if (toastTimer) clearTimeout(toastTimer);
+    container.innerHTML = '';
+
+    var el = document.createElement('div');
+    el.className = 'toast toast-live';
+    var html = '<span class="toast-icon ' + type + '">' + (TOAST_ICONS[type] || TOAST_ICONS.info) + '</span>'
+      + '<span class="toast-text">' + text + '</span>';
+    if (actionText) {
+      html += '<button class="toast-action" onclick="dismissToast()">' + actionText + '</button>'
+        + '<span class="toast-divider"></span>'
+        + '<button class="toast-close" onclick="dismissToast()"><svg width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M8 8L40 40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 40L40 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>';
+    }
+    el.innerHTML = html;
+    container.appendChild(el);
+    toastTimer = setTimeout(dismissToast, actionText ? 5000 : 3000);
+  }
+
+  function dismissToast() {
+    var container = document.getElementById('toast-container');
+    var el = container.querySelector('.toast');
+    if (!el) return;
+    el.classList.add('leaving');
+    setTimeout(function () { container.innerHTML = ''; }, 150);
+  }
+</script>
+<script src="ds-shell.js"></script>
+</body>
+</html>

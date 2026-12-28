@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spacing · 间距 · 知本 Design System</title>
+<style>
+  :root {
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --color-gray-900: #212529;
+    --color-gray-700: #495057;
+    --color-gray-600: #6C757D;
+    --color-gray-200: #E9ECEF;
+    --color-gray-100: #F8F9FA;
+    --color-teal-700: #13505B;
+    --color-teal-600: #2B727C;
+    --color-teal-50: #F7FBFB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--color-gray-100); color: var(--color-gray-900); }
+
+  /* ── Page Header ── */
+  .page-header { background: var(--color-teal-700); padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+  .main { max-width: 1000px; margin: 0 auto; padding: 48px 48px 80px; }
+
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--color-gray-600);
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+
+  /* Base scale */
+  .scale-list { display: flex; flex-direction: column; gap: 0; background: #fff; border: 1px solid var(--color-gray-200); border-radius: 8px; overflow: hidden; }
+  .scale-item { display: flex; align-items: center; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--color-gray-200); }
+  .scale-item:last-child { border-bottom: none; }
+  .scale-item__token { font-size: 12px; font-family: monospace; color: var(--color-teal-700); min-width: 100px; }
+  .scale-item__px { font-size: 12px; color: var(--color-gray-600); min-width: 40px; }
+  .scale-item__bar-wrap { flex: 1; }
+  .scale-item__bar { height: 16px; background: var(--color-teal-600); border-radius: 3px; opacity: 0.75; }
+  .scale-item__note { font-size: 11px; color: var(--color-gray-600); min-width: 180px; text-align: right; }
+
+  /* Semantic */
+  .semantic-section { margin-bottom: 28px; }
+  .semantic-section__title { font-size: 13px; font-weight: 500; color: var(--color-gray-700); margin-bottom: 10px; }
+  .semantic-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-gray-200); }
+  .semantic-table th { background: var(--color-gray-100); padding: 9px 16px; text-align: left; font-size: 11px; font-weight: 600; color: var(--color-gray-600); letter-spacing: 0.05em; border-bottom: 1px solid var(--color-gray-200); }
+  .semantic-table td { padding: 11px 16px; font-size: 13px; border-bottom: 1px solid var(--color-gray-200); color: var(--color-gray-700); vertical-align: middle; }
+  .semantic-table tr:last-child td { border-bottom: none; }
+  .semantic-table td:first-child { font-family: monospace; font-size: 12px; color: var(--color-teal-700); }
+  .dot { display: inline-block; border-radius: 2px; background: var(--color-teal-600); opacity: 0.7; height: 12px; vertical-align: middle; margin-right: 8px; }
+
+  /* Demo boxes */
+  .demo-wrap { background: #fff; border: 1px solid var(--color-gray-200); border-radius: 8px; padding: 24px; }
+  .demo-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 0; }
+  .demo-inline__item { display: flex; align-items: center; }
+  .demo-inline__box { width: 32px; height: 32px; background: var(--color-gray-200); border-radius: 4px; flex-shrink: 0; }
+  .demo-inline__gap { background: rgba(43,114,124,0.2); height: 32px; display: flex; align-items: center; justify-content: center; }
+  .demo-inline__label { font-size: 10px; color: var(--color-teal-700); white-space: nowrap; }
+  .demo-stack { display: flex; flex-direction: column; gap: 0; }
+  .demo-stack__box { height: 24px; background: var(--color-gray-200); border-radius: 4px; width: 200px; }
+  .demo-stack__gap { background: rgba(43,114,124,0.2); width: 200px; display: flex; align-items: center; justify-content: center; }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Foundation · 基础规范</div>
+  <h1 class="ds-page-header__title">Spacing · 间距</h1>
+  <p class="ds-page-header__desc">4px 基准 Scale 与语义别名（inline / stack / inset）</p>
+</header>
+
+<div class="main">
+
+  <div class="section">
+    <div class="section-title">Base Scale · 基础刻度</div>
+    <div class="scale-list">
+      <div class="scale-item">
+        <div class="scale-item__token">--space-1</div>
+        <div class="scale-item__px">4px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:4px;"></div></div>
+        <div class="scale-item__note">极小间隙，谨慎使用</div>
+      </div>
+      <div class="scale-item" style="background:var(--color-teal-50);">
+        <div class="scale-item__token">--space-2</div>
+        <div class="scale-item__px">8px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:8px;"></div></div>
+        <div class="scale-item__note">图标↔文字，行内紧密组合</div>
+      </div>
+      <div class="scale-item">
+        <div class="scale-item__token">--space-3</div>
+        <div class="scale-item__px">12px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:12px;"></div></div>
+        <div class="scale-item__note">导航图标↔文字，行内组件间距</div>
+      </div>
+      <div class="scale-item" style="background:var(--color-teal-50);">
+        <div class="scale-item__token">--space-4</div>
+        <div class="scale-item__px">16px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:16px;"></div></div>
+        <div class="scale-item__note">元数据大组间距，标准内边距</div>
+      </div>
+      <div class="scale-item">
+        <div class="scale-item__token">--space-5</div>
+        <div class="scale-item__px">20px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:20px;"></div></div>
+        <div class="scale-item__note">元数据行整体 gap</div>
+      </div>
+      <div class="scale-item" style="background:var(--color-teal-50);">
+        <div class="scale-item__token">--space-6</div>
+        <div class="scale-item__px">24px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:24px;"></div></div>
+        <div class="scale-item__note">卡片内区块间距</div>
+      </div>
+      <div class="scale-item">
+        <div class="scale-item__token">--space-8</div>
+        <div class="scale-item__px">32px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:32px;"></div></div>
+        <div class="scale-item__note"></div>
+      </div>
+      <div class="scale-item" style="background:var(--color-teal-50);">
+        <div class="scale-item__token">--space-10</div>
+        <div class="scale-item__px">40px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:40px;"></div></div>
+        <div class="scale-item__note">页面级区块之间</div>
+      </div>
+      <div class="scale-item">
+        <div class="scale-item__token">--space-12</div>
+        <div class="scale-item__px">48px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:48px;"></div></div>
+        <div class="scale-item__note"></div>
+      </div>
+      <div class="scale-item" style="background:var(--color-teal-50);">
+        <div class="scale-item__token">--space-16</div>
+        <div class="scale-item__px">64px</div>
+        <div class="scale-item__bar-wrap"><div class="scale-item__bar" style="width:64px;"></div></div>
+        <div class="scale-item__note"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">语义别名 · Semantic Aliases</div>
+
+    <div class="semantic-section">
+      <div class="semantic-section__title">inline — 同行元素之间的水平 gap</div>
+      <table class="semantic-table">
+        <thead><tr><th>Token</th><th>值</th><th>视觉</th><th>使用场景</th></tr></thead>
+        <tbody>
+          <tr><td>--space-inline-xs</td><td>8px</td><td><span class="dot" style="width:8px;"></span></td><td>图标与文字间距、行内紧密组合</td></tr>
+          <tr><td>--space-inline-sm</td><td>12px</td><td><span class="dot" style="width:12px;"></span></td><td>导航图标↔文字、行内组件间距</td></tr>
+          <tr><td>--space-inline-md</td><td>16px</td><td><span class="dot" style="width:16px;"></span></td><td>元数据大组间距</td></tr>
+          <tr><td>--space-inline-lg</td><td>20px</td><td><span class="dot" style="width:20px;"></span></td><td>元数据行整体 gap</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="semantic-section">
+      <div class="semantic-section__title">stack — 垂直方向的 gap</div>
+      <table class="semantic-table">
+        <thead><tr><th>Token</th><th>值</th><th>视觉</th><th>使用场景</th></tr></thead>
+        <tbody>
+          <tr><td>--space-stack-xs</td><td>8px</td><td><span class="dot" style="width:8px;"></span></td><td>标题↔副标题、强相关元素堆叠</td></tr>
+          <tr><td>--space-stack-sm</td><td>12px</td><td><span class="dot" style="width:12px;"></span></td><td>弹窗内容子项</td></tr>
+          <tr><td>--space-stack-md</td><td>16px</td><td><span class="dot" style="width:16px;"></span></td><td>表单项间距</td></tr>
+          <tr><td>--space-stack-lg</td><td>24px</td><td><span class="dot" style="width:24px;"></span></td><td>卡片内区块间距</td></tr>
+          <tr><td>--space-stack-xl</td><td>40px</td><td><span class="dot" style="width:40px;"></span></td><td>页面级区块之间</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="semantic-section">
+      <div class="semantic-section__title">inset — 容器内边距（padding）</div>
+      <table class="semantic-table">
+        <thead><tr><th>Token</th><th>值</th><th>使用场景</th></tr></thead>
+        <tbody>
+          <tr><td>--space-inset-sm</td><td>12px</td><td>小组件内边距（标签、小按钮等）</td></tr>
+          <tr><td>--space-inset-md</td><td>16px</td><td>标准组件内边距（输入框、AI 解读区等）</td></tr>
+          <tr><td>--space-inset-modal</td><td>30px</td><td>弹窗与卡片内边距（特殊值，勿扩散使用）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">使用规则</div>
+    <div style="background:#fff; border:1px solid var(--color-gray-200); border-radius:8px; padding:20px 24px; display:flex; flex-direction:column; gap:10px;">
+      <div style="font-size:13px; color:var(--color-gray-700); line-height:1.7; padding-left:16px; border-left:3px solid #2B727C;">组件内部优先使用语义别名，不直接写像素值或原始 Scale Token。</div>
+      <div style="font-size:13px; color:var(--color-gray-700); line-height:1.7; padding-left:16px; border-left:3px solid #2B727C;">页面布局的左右边距不在此系统内定义，属于布局规则（待补充）。</div>
+      <div style="font-size:13px; color:var(--color-gray-700); line-height:1.7; padding-left:16px; border-left:3px solid #2B727C;">inset-modal（30px）为特殊值，仅用于弹窗和卡片，不作为通用间距扩散使用。</div>
+    </div>
+  </div>
+
+</div>
+<script src="ds-shell.js"></script>
+</body>
+</html>

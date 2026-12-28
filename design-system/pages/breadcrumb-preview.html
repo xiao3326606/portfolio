@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breadcrumb · 面包屑 · 知本 Design System</title>
+<style>
+  :root {
+    --color-brand-500:  #1985A1;
+    --color-gray-900:   #212529;
+    --color-gray-600:   #6C757D;
+    --color-gray-400:   #CED4DA;
+    --color-gray-200:   #E9ECEF;
+    --color-gray-100:   #F8F9FA;
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: #FCFCFC; color: var(--color-gray-900); }
+
+  /* ── Page Header ── */
+  .page-header { background: #13505B; padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .content { padding: 48px; max-width: 1020px; margin: 0 auto; }
+
+  .section { margin-bottom: 52px; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-gray-600);
+    margin-bottom: 24px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+
+  .group { margin-bottom: 32px; }
+  .group-label { font-size: 12px; color: var(--color-gray-600); margin-bottom: 16px; font-weight: 500; }
+
+  /* ── 面包屑基础 ── */
+  .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    list-style: none;
+  }
+
+  .breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .breadcrumb__link {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-gray-600);
+    text-decoration: none;
+    transition: color 0.12s;
+    cursor: pointer;
+  }
+  .breadcrumb__link:hover { color: var(--color-gray-900); }
+
+  .breadcrumb__sep {
+    margin: 0 8px;
+    color: var(--color-gray-400);
+    font-size: 14px;
+    user-select: none;
+  }
+
+  .breadcrumb__current {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-gray-900);
+    cursor: default;
+  }
+
+  /* 尺寸变体 */
+  .breadcrumb--sm .breadcrumb__link,
+  .breadcrumb--sm .breadcrumb__sep,
+  .breadcrumb--sm .breadcrumb__current { font-size: 12px; }
+
+  .breadcrumb--lg .breadcrumb__link,
+  .breadcrumb--lg .breadcrumb__sep,
+  .breadcrumb--lg .breadcrumb__current { font-size: 16px; }
+
+  /* 场景示例框 */
+  .scene-box {
+    background: var(--color-gray-100);
+    border-radius: 8px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .scene-label {
+    font-size: 11px;
+    color: var(--color-gray-600);
+    margin-bottom: 8px;
+  }
+
+  /* 页面框架模拟 */
+  .page-frame {
+    border: 1px solid var(--color-gray-200);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 680px;
+  }
+  .page-frame__topbar {
+    background: #13505B;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 8px;
+  }
+  .page-frame__dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+  }
+  .page-frame__body {
+    padding: 20px 24px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .page-frame__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-gray-900);
+  }
+  .page-frame__line {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-gray-200);
+  }
+
+  /* 规则 */
+  .rule-list { display: flex; flex-direction: column; gap: 10px; }
+  .rule {
+    font-size: 13px; color: var(--color-gray-900);
+    line-height: 1.7; padding-left: 16px;
+    border-left: 3px solid var(--color-brand-500);
+  }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Breadcrumb · 面包屑</h1>
+  <p class="ds-page-header__desc">路径等级导航，3 种尺寸，明确当前位置与层级</p>
+</header>
+
+<div class="content">
+
+<!-- ─── 基础结构 ─── -->
+<div class="section">
+  <div class="section-title">Structure · 基础结构</div>
+
+  <div class="group">
+    <div class="group-label">两级路径</div>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb__item">
+          <a class="breadcrumb__link">文献库</a>
+        </li>
+        <li class="breadcrumb__item">
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">文献详情</span>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="group">
+    <div class="group-label">三级路径</div>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb__item">
+          <a class="breadcrumb__link">工作台</a>
+        </li>
+        <li class="breadcrumb__item">
+          <span class="breadcrumb__sep">/</span>
+          <a class="breadcrumb__link">文献集</a>
+        </li>
+        <li class="breadcrumb__item">
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">大语言模型综述</span>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="group">
+    <div class="group-label">四级路径</div>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb__item">
+          <a class="breadcrumb__link">工作台</a>
+        </li>
+        <li class="breadcrumb__item">
+          <span class="breadcrumb__sep">/</span>
+          <a class="breadcrumb__link">项目</a>
+        </li>
+        <li class="breadcrumb__item">
+          <span class="breadcrumb__sep">/</span>
+          <a class="breadcrumb__link">文献集</a>
+        </li>
+        <li class="breadcrumb__item">
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">大语言模型综述</span>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- ─── 尺寸 ─── -->
+<div class="section">
+  <div class="section-title">Size · 尺寸</div>
+
+  <div class="group">
+    <div class="group-label">Small · 12px</div>
+    <nav>
+      <ol class="breadcrumb breadcrumb--sm">
+        <li class="breadcrumb__item"><a class="breadcrumb__link">工作台</a></li>
+        <li class="breadcrumb__item"><span class="breadcrumb__sep">/</span><a class="breadcrumb__link">文献集</a></li>
+        <li class="breadcrumb__item"><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">文献详情</span></li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Medium · 14px（默认）</div>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb__item"><a class="breadcrumb__link">工作台</a></li>
+        <li class="breadcrumb__item"><span class="breadcrumb__sep">/</span><a class="breadcrumb__link">文献集</a></li>
+        <li class="breadcrumb__item"><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">文献详情</span></li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Large · 16px</div>
+    <nav>
+      <ol class="breadcrumb breadcrumb--lg">
+        <li class="breadcrumb__item"><a class="breadcrumb__link">工作台</a></li>
+        <li class="breadcrumb__item"><span class="breadcrumb__sep">/</span><a class="breadcrumb__link">文献集</a></li>
+        <li class="breadcrumb__item"><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">文献详情</span></li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- ─── 真实场景 ─── -->
+<div class="section">
+  <div class="section-title">Usage · 真实场景</div>
+
+  <div class="group">
+    <div class="group-label">页面顶部，页面标题上方</div>
+    <div class="page-frame">
+      <div class="page-frame__topbar">
+        <div class="page-frame__dot"></div>
+        <div class="page-frame__dot"></div>
+        <div class="page-frame__dot"></div>
+      </div>
+      <div class="page-frame__body">
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb__item"><a class="breadcrumb__link">工作台</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__sep">/</span><a class="breadcrumb__link">AI 文献集</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Large language models in biomedical NLP</span></li>
+          </ol>
+        </nav>
+        <div class="page-frame__title">Large language models in biomedical NLP</div>
+        <div class="page-frame__line" style="width:100%;"></div>
+        <div class="page-frame__line" style="width:80%;"></div>
+        <div class="page-frame__line" style="width:90%;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 规则 ─── -->
+<div class="section">
+  <div class="section-title">Rules · 使用规则</div>
+  <div class="rule-list">
+    <div class="rule">当前页（最后一级）不可点击，字重 600，颜色 <code>Semantic/Text/Primary</code>（Neutral/900 · #212529），明确标示用户位置。</div>
+    <div class="rule">可点击层级颜色 <code>Semantic/Text/Quaternary</code>（Neutral/600 · #6C757D），悬停变 <code>Semantic/Text/Primary</code>，不使用品牌色，避免与正文链接混淆。</div>
+    <div class="rule">分隔符 / 使用 <code>Neutral/400</code>（#CED4DA），左右各 8px 间距，纯装饰无对应语义文字 token。</div>
+    <div class="rule">面包屑放置在页面标题上方，与标题保持 8px 间距。</div>
+    <div class="rule">路径层级不超过 4 级；层级过深时优先考虑重新规划信息架构。</div>
+  </div>
+</div>
+</div><!-- /.content -->
+<script src="ds-shell.js"></script>
+</body>
+</html>

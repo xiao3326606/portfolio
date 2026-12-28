@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress · 进度条 · 知本 Design System</title>
+  <style>
+    :root {
+      --brand-blue-500: #1985A1;
+      --brand-teal-500: #13505B;
+      --neutral-900: #212529;
+      --neutral-700: #495057;
+      --neutral-600: #6C757D;
+      --neutral-550: #899197;
+      --neutral-200: #E9ECEF;
+      --neutral-100: #F8F9FA;
+      --neutral-50:  #FCFCFC;
+      --neutral-0:   #FFFFFF;
+      --space-stack-xs: 8px;
+      --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--neutral-50); color: var(--neutral-900); min-height: 100vh; }
+
+    /* ── Header ── */
+    .page-header { background: var(--brand-teal-500); padding: 40px 48px 32px; color: #fff; }
+    .header__back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: rgba(255,255,255,0.45); text-decoration: none;
+      margin-bottom: 20px; transition: color 0.15s;
+    }
+    .header__back:hover { color: rgba(255,255,255,0.8); }
+    .page-header__label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+    .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+    .page-header__desc  { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* ── Layout ── */
+    .content { padding: 48px; max-width: 960px; margin: 0 auto; }
+    .section { margin-bottom: 64px; }
+    .section__header {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 32px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .section__title    { font-size: 18px; font-weight: 600; }
+    .section__subtitle { font-size: 13px; color: var(--neutral-600); }
+    .subsection { margin-bottom: 40px; }
+    .subsection__label { font-size: 12px; font-weight: 500; letter-spacing: 0.05em; color: var(--neutral-600); margin-bottom: 16px; }
+
+    .demo-canvas {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 32px;
+    }
+
+    /* ── Spec table ── */
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .spec-table th { text-align: left; padding: 8px 12px; font-weight: 500; color: var(--neutral-600); background: var(--neutral-100); border-bottom: 1px solid var(--neutral-200); }
+    .spec-table td { padding: 10px 12px; border-bottom: 1px solid var(--neutral-200); color: var(--neutral-900); vertical-align: top; }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .token { font-family: "SF Mono","Menlo",monospace; font-size: 11px; background: var(--neutral-100); color: var(--brand-blue-500); padding: 1px 5px; border-radius: 3px; }
+
+    /* Rules */
+    .rule-list { display: flex; flex-direction: column; gap: 8px; }
+    .rule-item { display: flex; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--neutral-700); }
+    .rule-icon { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px; font-size: 10px; font-weight: 700; }
+    .rule-icon--do   { background: #EBFFE8; color: #1C7A27; }
+    .rule-icon--dont { background: #FFEAE8; color: #C0192A; }
+
+    /* ══════════════════════════════════
+       PROGRESS COMPONENT
+    ══════════════════════════════════ */
+
+    /* 容器（可选带标签） */
+    .pg-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+    .pg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .pg-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--neutral-600);
+    }
+    .pg-pct {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--neutral-600);
+      flex-shrink: 0;
+    }
+
+    /* 轨道 */
+    .pg-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 9999px;
+      background: var(--neutral-200);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 填充（Determinate） */
+    .pg-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--brand-blue-500);
+      transition: width 400ms ease-out;
+    }
+
+    /* Teal 主题 */
+    .pg-fill--teal { background: var(--brand-teal-500); }
+
+    /* Indeterminate 动效 */
+    .pg-fill--indeterminate {
+      width: 40%;
+      border-radius: 9999px;
+      background: var(--brand-blue-500);
+      animation: pg-slide 1.4s ease-in-out infinite;
+    }
+    .pg-fill--indeterminate-teal {
+      width: 40%;
+      border-radius: 9999px;
+      background: var(--brand-teal-500);
+      animation: pg-slide 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pg-slide {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+
+    /* 对话气泡模拟（场景示例用） */
+    .chat-bubble {
+      background: var(--neutral-100);
+      border-radius: 12px;
+      padding: 14px 16px;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-bubble__text {
+      font-size: 13px;
+      color: var(--neutral-700);
+      line-height: 1.6;
+    }
+    .chat-bubble__meta {
+      font-size: 11px;
+      color: var(--neutral-550);
+    }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Progress · 进度条</h1>
+  <p class="ds-page-header__desc">Linear 水平进度条；两种状态：Determinate 已知进度 / Indeterminate 未知进度滑动动效</p>
+</header>
+
+<div class="content">
+
+  <!-- Determinate -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Determinate · 已知进度</div>
+      <div class="section__subtitle">能获取到进度数值时使用，如批量处理多篇论文</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">无标签</div>
+      <div class="demo-canvas" style="display:flex; flex-direction:column; gap:20px;">
+        <div class="pg-track"><div class="pg-fill" style="width:0%"></div></div>
+        <div class="pg-track"><div class="pg-fill" style="width:25%"></div></div>
+        <div class="pg-track"><div class="pg-fill" style="width:50%"></div></div>
+        <div class="pg-track"><div class="pg-fill" style="width:75%"></div></div>
+        <div class="pg-track"><div class="pg-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">带标签（描述文字 + 百分比）</div>
+      <div class="demo-canvas" style="display:flex; flex-direction:column; gap:20px;">
+        <div class="pg-wrap">
+          <div class="pg-header">
+            <span class="pg-label">正在分析论文</span>
+            <span class="pg-pct">25%</span>
+          </div>
+          <div class="pg-track"><div class="pg-fill" style="width:25%"></div></div>
+        </div>
+        <div class="pg-wrap">
+          <div class="pg-header">
+            <span class="pg-label">正在分析论文</span>
+            <span class="pg-pct">60%</span>
+          </div>
+          <div class="pg-track"><div class="pg-fill" style="width:60%"></div></div>
+        </div>
+        <div class="pg-wrap">
+          <div class="pg-header">
+            <span class="pg-label">分析完成</span>
+            <span class="pg-pct">100%</span>
+          </div>
+          <div class="pg-track"><div class="pg-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">可交互示例（点击按钮模拟进度推进）</div>
+      <div class="demo-canvas">
+        <div class="pg-wrap" style="margin-bottom:16px;">
+          <div class="pg-header">
+            <span class="pg-label" id="det-label">正在检索相关文献</span>
+            <span class="pg-pct" id="det-pct">0%</span>
+          </div>
+          <div class="pg-track"><div class="pg-fill" id="det-fill" style="width:0%"></div></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button onclick="setProgress(0)"  style="font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid var(--neutral-200);background:var(--neutral-100);cursor:pointer;color:var(--neutral-700);">重置</button>
+          <button onclick="setProgress(25)" style="font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid var(--neutral-200);background:var(--neutral-100);cursor:pointer;color:var(--neutral-700);">25%</button>
+          <button onclick="setProgress(50)" style="font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid var(--neutral-200);background:var(--neutral-100);cursor:pointer;color:var(--neutral-700);">50%</button>
+          <button onclick="setProgress(75)" style="font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid var(--neutral-200);background:var(--neutral-100);cursor:pointer;color:var(--neutral-700);">75%</button>
+          <button onclick="setProgress(100)" style="font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid var(--neutral-200);background:var(--neutral-100);cursor:pointer;color:var(--neutral-700);">100%</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indeterminate -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Indeterminate · 未知进度</div>
+      <div class="section__subtitle">进度无法量化时使用；一段亮色块持续滑动，表示系统正在工作</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">Blue 主题</div>
+      <div class="demo-canvas" style="display:flex; flex-direction:column; gap:20px;">
+        <div class="pg-track">
+          <div class="pg-fill--indeterminate"></div>
+        </div>
+        <div class="pg-wrap">
+          <div class="pg-header">
+            <span class="pg-label">正在思考</span>
+          </div>
+          <div class="pg-track">
+            <div class="pg-fill--indeterminate"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">Teal 主题</div>
+      <div class="demo-canvas">
+        <div class="pg-wrap">
+          <div class="pg-header">
+            <span class="pg-label">正在检索全景数据库</span>
+          </div>
+          <div class="pg-track">
+            <div class="pg-fill--indeterminate-teal"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">对话场景示例</div>
+      <div class="demo-canvas" style="display:flex; flex-direction:column; gap:16px; align-items:flex-start;">
+
+        <!-- 思考中 -->
+        <div class="chat-bubble">
+          <div class="chat-bubble__text">正在分析你上传的 5 篇文献，提取关键方法论差异…</div>
+          <div class="pg-track"><div class="pg-fill--indeterminate"></div></div>
+          <div class="chat-bubble__meta">预计需要十几秒，请稍候</div>
+        </div>
+
+        <!-- 完成后 -->
+        <div class="chat-bubble" style="background:var(--neutral-0); border:1px solid var(--neutral-200);">
+          <div class="chat-bubble__text">分析完成。以下是 5 篇文献的方法论对比摘要：</div>
+          <div class="pg-wrap">
+            <div class="pg-header">
+              <span class="pg-label">分析完成</span>
+              <span class="pg-pct">100%</span>
+            </div>
+            <div class="pg-track"><div class="pg-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 主题色对比 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">主题色对比</div>
+      <div class="section__subtitle">Blue（今日速递）vs Teal（全景）</div>
+    </div>
+    <div class="demo-canvas" style="display:flex; gap:48px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px; display:flex; flex-direction:column; gap:12px;">
+        <div class="subsection__label" style="margin:0;">Brand/Blue/500 · #1985A1</div>
+        <div class="pg-wrap">
+          <div class="pg-header"><span class="pg-label">Determinate 60%</span><span class="pg-pct">60%</span></div>
+          <div class="pg-track"><div class="pg-fill" style="width:60%"></div></div>
+        </div>
+        <div class="pg-wrap">
+          <div class="pg-header"><span class="pg-label">Indeterminate</span></div>
+          <div class="pg-track"><div class="pg-fill--indeterminate"></div></div>
+        </div>
+      </div>
+
+      <div style="width:1px; background:var(--neutral-200); align-self:stretch;"></div>
+
+      <div style="flex:1; min-width:200px; display:flex; flex-direction:column; gap:12px;">
+        <div class="subsection__label" style="margin:0;">Brand/Teal/500 · #13505B</div>
+        <div class="pg-wrap">
+          <div class="pg-header"><span class="pg-label">Determinate 60%</span><span class="pg-pct">60%</span></div>
+          <div class="pg-track"><div class="pg-fill pg-fill--teal" style="width:60%"></div></div>
+        </div>
+        <div class="pg-wrap">
+          <div class="pg-header"><span class="pg-label">Indeterminate</span></div>
+          <div class="pg-track"><div class="pg-fill--indeterminate-teal"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 规格速查 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">规格速查</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">尺寸与颜色</div>
+      <table class="spec-table">
+        <thead><tr><th>属性</th><th>值</th><th>Token</th></tr></thead>
+        <tbody>
+          <tr><td>轨道高度</td><td>4px</td><td>—</td></tr>
+          <tr><td>圆角</td><td>9999px</td><td>—</td></tr>
+          <tr><td>轨道颜色</td><td>#E9ECEF</td><td><span class="token">Neutral/200</span></td></tr>
+          <tr><td>填充颜色</td><td>主题色（跟随产品线）</td><td><span class="token">Brand/Blue/500</span> / <span class="token">Brand/Teal/500</span></td></tr>
+          <tr><td>标签字号</td><td>12px / 500</td><td><span class="token">--ui-text-label</span></td></tr>
+          <tr><td>标签颜色</td><td>#6C757D</td><td><span class="token">Neutral/600</span></td></tr>
+          <tr><td>标签 ↔ 轨道间距</td><td>6px</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">动效</div>
+      <table class="spec-table">
+        <thead><tr><th>状态</th><th>动效</th><th>时长 / 缓动</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Determinate 填充变化</td>
+            <td>width transition</td>
+            <td>400ms / ease-out</td>
+          </tr>
+          <tr>
+            <td>Indeterminate 滑块</td>
+            <td>translateX(-100%) → translateX(300%)</td>
+            <td>1.4s / ease-in-out infinite</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 使用规则 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">使用规则</div>
+    </div>
+    <div class="rule-list">
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>能获取到具体进度数值时用 Determinate，配合百分比标签；进度无法量化（如 AI 推理）时用 Indeterminate</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>填充颜色跟随当前产品线主题色，不在组件层单独硬编码</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>进度完成（100%）后应及时更换为结果状态的 UI，不长时间停留在满格进度条</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>不用 Indeterminate 代替 Spinner；Spinner 用于按钮内或极小空间，进度条用于有明确宽度的容器区域</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>Indeterminate 状态下不显示百分比数字，两者信息矛盾</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function setProgress(pct) {
+    document.getElementById('det-fill').style.width = pct + '%';
+    document.getElementById('det-pct').textContent = pct + '%';
+    document.getElementById('det-label').textContent = pct === 100 ? '分析完成' : pct === 0 ? '等待开始' : '正在检索相关文献';
+  }
+</script>
+
+<script src="ds-shell.js"></script>
+</body>
+</html>

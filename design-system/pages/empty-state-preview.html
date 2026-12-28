@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empty State · 空状态 · 知本 Design System</title>
+<style>
+  :root {
+    --color-neutral-0:   #FFFFFF;
+    --color-neutral-100: #F8F9FA;
+    --color-neutral-200: #E9ECEF;
+    --color-neutral-500: #ADB5BD;
+    --color-neutral-600: #6C757D;
+    --color-neutral-700: #495057;
+    --color-neutral-900: #212529;
+    --font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --font-weight-medium: 500;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-family);
+    background: #FCFCFC;
+    color: var(--color-neutral-900);
+  }
+
+  /* ── Page Header ── */
+  .page-header { background: #13505B; padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+  .content { padding: 48px; max-width: 1120px; margin: 0 auto; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-neutral-600);
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-neutral-200);
+  }
+
+  /* ── Empty State Component ── */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    text-align: center;
+    background: var(--color-neutral-100);
+    gap: 0;
+  }
+
+  .empty-state--page {
+    padding: 64px 24px;
+    background: var(--color-neutral-0);
+    width: 100%;
+    height: 100%;
+  }
+
+  .empty-state__illustration {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .empty-state__illustration img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .empty-state__title {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-neutral-700);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .empty-state__desc {
+    font-size: var(--text-sm);
+    color: var(--color-neutral-600);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 24ch;
+  }
+
+  .empty-state__desc:last-child { margin-bottom: 0; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 16px;
+    font-size: 14px; font-family: var(--font-family); font-weight: 500;
+    color: #fff; background: var(--color-neutral-700);
+    border: none; border-radius: var(--radius-sm); cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--color-neutral-900); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 16px;
+    font-size: 14px; font-family: var(--font-family); font-weight: 500;
+    color: var(--color-neutral-700); background: transparent;
+    border: 1px solid var(--color-neutral-600);
+    border-radius: var(--radius-sm); cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--color-neutral-700); color: var(--color-neutral-900); }
+
+  /* 区块级空状态 */
+  .empty-state--section .empty-state__title { font-size: var(--text-sm); }
+  .empty-state--section .empty-state__desc { font-size: 13px; }
+
+  /* 行内空状态 */
+  .empty-state--inline {
+    padding: 32px 16px;
+    background: transparent;
+  }
+  .empty-state--inline .empty-state__illustration img { width: 80px; }
+  .empty-state--inline .empty-state__title { font-size: var(--text-sm); }
+  .empty-state--inline .empty-state__desc { font-size: 13px; }
+
+  /* ── App Shell（页面级模拟框架）── */
+  .shell-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+
+  .shell-wrap { display: flex; flex-direction: column; }
+
+  .app-shell {
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(19,80,91,0.08);
+    flex: 1;
+  }
+
+  .app-nav {
+    background: #13505B;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .app-nav__menu { width: 18px; height: 12px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
+  .app-nav__menu span { display: block; height: 2px; background: rgba(255,255,255,0.7); border-radius: 1px; }
+  .app-nav__logo { color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+  .app-nav__spacer { flex: 1; }
+  .app-nav__avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.2); flex-shrink: 0; }
+  .app-nav__bell { width: 20px; height: 20px; opacity: 0.5; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  .app-body {
+    display: flex;
+    height: 400px;
+  }
+
+  .app-sidebar {
+    width: 168px;
+    flex-shrink: 0;
+    background: var(--color-neutral-0);
+    border-right: 1px solid var(--color-neutral-200);
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .app-sidebar__item {
+    padding: 7px 16px;
+    font-size: 13px;
+    color: var(--color-neutral-600);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 0;
+  }
+  .app-sidebar__item--active {
+    color: #13505B;
+    background: rgba(19,80,91,0.07);
+    font-weight: 500;
+  }
+  .app-sidebar__dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor; flex-shrink: 0; opacity: 0.6;
+  }
+  .app-sidebar__divider {
+    height: 1px; background: var(--color-neutral-200);
+    margin: 8px 16px;
+  }
+
+  .app-main {
+    flex: 1;
+    background: var(--color-neutral-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .preview-label {
+    font-size: 11px;
+    color: var(--color-neutral-600);
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* ── Section-level 模拟框架 ── */
+  .page-mock {
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(19,80,91,0.08);
+    margin-bottom: 56px;
+  }
+
+  .page-mock__topbar {
+    background: #13505B;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 12px;
+  }
+  .page-mock__topbar-logo { color: #fff; font-size: 13px; font-weight: 600; }
+  .page-mock__topbar-spacer { flex: 1; }
+  .page-mock__topbar-avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+
+  .page-mock__body { display: flex; }
+
+  .page-mock__sidebar {
+    width: 168px;
+    flex-shrink: 0;
+    background: var(--color-neutral-0);
+    border-right: 1px solid var(--color-neutral-200);
+    padding: 12px 0;
+  }
+
+  .page-mock__content {
+    flex: 1;
+    background: var(--color-neutral-100);
+    padding: 20px 24px;
+  }
+
+  .page-mock__content-header {
+    margin-bottom: 16px;
+  }
+  .page-mock__paper-title {
+    font-size: 15px; font-weight: 600; color: var(--color-neutral-900);
+    margin-bottom: 6px; line-height: 1.4;
+  }
+  .page-mock__paper-meta {
+    font-size: 12px; color: var(--color-neutral-600);
+    display: flex; gap: 12px;
+  }
+
+  .panel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .panel {
+    background: var(--color-neutral-0);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .panel__header {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-neutral-200);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-neutral-700);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel__header-action {
+    font-size: 11px;
+    color: var(--color-neutral-500);
+    font-weight: 400;
+  }
+
+  /* ── 行内模拟表格 ── */
+  .table-mock {
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 56px;
+  }
+  .table-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    background: var(--color-neutral-100);
+    border-bottom: 1px solid var(--color-neutral-200);
+    padding: 10px 16px;
+    gap: 16px;
+  }
+  .table-header span { font-size: 12px; font-weight: 500; color: var(--color-neutral-600); }
+
+  /* ── 插图分类参考 ── */
+  .illus-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+  .illus-card {
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .illus-card__img {
+    background: var(--color-neutral-100);
+    padding: 24px 16px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100px;
+  }
+  .illus-card__body { padding: 12px 14px; }
+  .illus-card__name { font-size: 13px; font-weight: 500; color: var(--color-neutral-700); margin-bottom: 8px; }
+  .illus-card__scenes { font-size: 12px; color: var(--color-neutral-600); line-height: 1.7; }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Empty State · 空状态</h1>
+  <p class="ds-page-header__desc">6 张插图，页面级 / 区块级 / 行内三种层级类型</p>
+</header>
+
+<div class="content">
+
+<!-- ── 场景一：页面级 ── -->
+<div class="section-title">页面级空状态（Page-level）</div>
+
+<div class="shell-wrap" style="margin-bottom: 56px;">
+  <div class="app-shell">
+    <div class="app-nav">
+      <div class="app-nav__menu"><span></span><span></span><span></span></div>
+      <div class="app-nav__logo">AcaFlow</div>
+      <div class="app-nav__spacer"></div>
+      <div class="app-nav__bell">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 1 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="app-nav__avatar"></div>
+    </div>
+    <div class="app-body">
+      <div class="app-sidebar">
+        <div class="app-sidebar__item"><span class="app-sidebar__dot"></span>文献库</div>
+        <div class="app-sidebar__item app-sidebar__item--active"><span class="app-sidebar__dot"></span>全景</div>
+        <div class="app-sidebar__item"><span class="app-sidebar__dot"></span>速递</div>
+        <div class="app-sidebar__divider"></div>
+        <div class="app-sidebar__item"><span class="app-sidebar__dot"></span>收藏</div>
+        <div class="app-sidebar__item"><span class="app-sidebar__dot"></span>笔记</div>
+      </div>
+      <div class="app-main">
+        <div class="empty-state empty-state--page">
+          <div class="empty-state__illustration">
+            <img src="../缺省svg/放大镜.svg" width="92" alt="">
+          </div>
+          <div class="empty-state__title">未找到相关结果</div>
+          <div class="empty-state__desc">尝试更换关键词或调整筛选条件</div>
+          <button class="btn-outline">清除筛选</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="preview-label">整页内容为空时居中展示，撑满主内容区 · 适用：搜索无结果、列表为空、404、加载失败等</div>
+</div>
+
+<!-- ── 场景二：区块级 ── -->
+<div class="section-title">内容区块级空状态（Section-level）</div>
+<div class="page-mock">
+  <div class="page-mock__topbar">
+    <div class="page-mock__topbar-logo">AcaFlow</div>
+    <div class="page-mock__topbar-spacer"></div>
+    <div class="page-mock__topbar-avatar"></div>
+  </div>
+  <div class="page-mock__body">
+    <div class="page-mock__sidebar">
+      <div class="app-sidebar__item"><span class="app-sidebar__dot"></span>文献库</div>
+      <div class="app-sidebar__item app-sidebar__item--active"><span class="app-sidebar__dot"></span>全景</div>
+      <div class="app-sidebar__item"><span class="app-sidebar__dot"></span>速递</div>
+      <div class="app-sidebar__divider"></div>
+      <div class="app-sidebar__item"><span class="app-sidebar__dot"></span>收藏</div>
+    </div>
+    <div class="page-mock__content">
+      <div class="page-mock__content-header">
+        <div class="page-mock__paper-title">大语言模型在学术文献自动摘要中的应用研究</div>
+        <div class="page-mock__paper-meta">
+          <span>Nature · 2024</span>
+          <span>IF 64.8</span>
+          <span>被引 128 次</span>
+        </div>
+      </div>
+      <div class="panel-grid" style="grid-template-columns: 1fr 2fr;">
+        <!-- 笔记面板 -->
+        <div class="panel">
+          <div class="panel__header">
+            笔记
+            <span class="panel__header-action">新建</span>
+          </div>
+          <div class="empty-state empty-state--section">
+            <div class="empty-state__illustration">
+              <img src="../缺省svg/文本.svg" width="80" alt="">
+            </div>
+            <div class="empty-state__title">暂无笔记</div>
+            <div class="empty-state__desc">记录你对这篇文献的想法和摘录</div>
+            <button class="btn-primary">新建笔记</button>
+          </div>
+        </div>
+        <!-- 右侧占位内容区，模拟页面其余部分有内容 -->
+        <div style="background: var(--color-neutral-0); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 20px 24px;">
+          <div style="height: 14px; width: 60%; background: var(--color-neutral-200); border-radius: 4px; margin-bottom: 12px;"></div>
+          <div style="height: 10px; width: 90%; background: var(--color-neutral-100); border-radius: 4px; margin-bottom: 8px;"></div>
+          <div style="height: 10px; width: 80%; background: var(--color-neutral-100); border-radius: 4px; margin-bottom: 8px;"></div>
+          <div style="height: 10px; width: 85%; background: var(--color-neutral-100); border-radius: 4px; margin-bottom: 8px;"></div>
+          <div style="height: 10px; width: 70%; background: var(--color-neutral-100); border-radius: 4px; margin-bottom: 20px;"></div>
+          <div style="height: 14px; width: 40%; background: var(--color-neutral-200); border-radius: 4px; margin-bottom: 12px;"></div>
+          <div style="height: 10px; width: 88%; background: var(--color-neutral-100); border-radius: 4px; margin-bottom: 8px;"></div>
+          <div style="height: 10px; width: 75%; background: var(--color-neutral-100); border-radius: 4px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 场景三：行内嵌入 ── -->
+<div class="section-title">行内嵌入空状态（Inline · 如表格体）</div>
+<div class="table-mock" style="margin-bottom: 56px;">
+  <div class="table-header">
+    <span>文献标题</span>
+    <span>来源期刊</span>
+    <span>发表时间</span>
+    <span>引用次数</span>
+  </div>
+  <div class="empty-state empty-state--inline">
+    <div class="empty-state__illustration">
+      <img src="../缺省svg/文件夹.svg" alt="">
+    </div>
+    <div class="empty-state__title">暂无文献</div>
+    <div class="empty-state__desc">该文献集还没有内容，试试导入或搜索添加</div>
+  </div>
+</div>
+
+<!-- ── 插图使用分类参考 ── -->
+<div class="section-title">插图使用分类参考</div>
+<div class="illus-grid">
+  <div class="illus-card">
+    <div class="illus-card__img"><img src="../缺省svg/放大镜.svg" width="52" alt=""></div>
+    <div class="illus-card__body">
+      <div class="illus-card__name">放大镜 · 搜索类</div>
+      <div class="illus-card__scenes">搜索无结果<br>筛选无结果<br>暂无检索历史</div>
+    </div>
+  </div>
+  <div class="illus-card">
+    <div class="illus-card__img"><img src="../缺省svg/文件夹.svg" width="68" alt=""></div>
+    <div class="illus-card__body">
+      <div class="illus-card__name">文件夹 · 集合类</div>
+      <div class="illus-card__scenes">文献集为空<br>列表暂无数据<br>暂无收藏<br>暂无订阅</div>
+    </div>
+  </div>
+  <div class="illus-card">
+    <div class="illus-card__img"><img src="../缺省svg/文本.svg" width="55" alt=""></div>
+    <div class="illus-card__body">
+      <div class="illus-card__name">文本 · 内容类</div>
+      <div class="illus-card__scenes">暂无笔记<br>暂无报告<br>AI 内容未生成<br>暂无摘要/批注</div>
+    </div>
+  </div>
+  <div class="illus-card">
+    <div class="illus-card__img"><img src="../缺省svg/图片.svg" width="58" alt=""></div>
+    <div class="illus-card__body">
+      <div class="illus-card__name">图片 · 媒体类</div>
+      <div class="illus-card__scenes">暂无图片/图表<br>附件预览不可用<br>封面图未设置</div>
+    </div>
+  </div>
+  <div class="illus-card">
+    <div class="illus-card__img"><img src="../缺省svg/404.svg" width="70" alt=""></div>
+    <div class="illus-card__body">
+      <div class="illus-card__name">404 · 未找到类</div>
+      <div class="illus-card__scenes">页面不存在<br>链接已失效</div>
+    </div>
+  </div>
+  <div class="illus-card">
+    <div class="illus-card__img"><img src="../缺省svg/网络出错了.svg" width="50" alt=""></div>
+    <div class="illus-card__body">
+      <div class="illus-card__name">出错 · 系统异常类</div>
+      <div class="illus-card__scenes">网络连接失败<br>服务暂时不可用<br>权限不足<br>加载失败</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.content -->
+<script src="ds-shell.js"></script>
+</body>
+</html>

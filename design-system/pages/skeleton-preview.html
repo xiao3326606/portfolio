@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skeleton · 骨架屏 · 知本 Design System</title>
+  <style>
+    :root {
+      --neutral-0:   #FFFFFF;
+      --neutral-100: #F8F9FA;
+      --neutral-200: #E9ECEF;
+      --neutral-300: #DEE2E6;
+      --neutral-600: #6C757D;
+      --neutral-700: #495057;
+      --neutral-900: #212529;
+      --brand-teal-500: #13505B;
+      --brand-blue-500: #1985A1;
+      --radius-xxs: 4px;
+      --radius-xs:  6px;
+      --radius-s:   8px;
+      --radius-sm:  10px;
+      --radius-m:   12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--neutral-100);
+      color: var(--neutral-900);
+    }
+
+    /* ── Page Header ── */
+    .page-header { background: #13505B; padding: 40px 48px 32px; color: #fff; }
+    .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+    .header__back:hover { color: rgba(255,255,255,0.8); }
+    .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+    .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+    .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+    .content { padding: 48px; max-width: 1020px; margin: 0 auto; }
+
+    .section { margin-bottom: 52px; }
+    .section-title {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--neutral-600);
+      margin-bottom: 24px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .group { margin-bottom: 32px; }
+    .group-label { font-size: 12px; color: var(--neutral-600); margin-bottom: 14px; font-weight: 500; }
+
+    /* ── Skeleton base ── */
+    @keyframes skArco {
+      0%   { background-position: 100% 50%; }
+      100% { background-position:   0% 50%; }
+    }
+    .sk {
+      display: block;
+      background: var(--neutral-200);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .sk--shimmer {
+      background: linear-gradient(
+        90deg,
+        var(--neutral-200) 25%,
+        var(--neutral-100) 37%,
+        var(--neutral-200) 63%
+      );
+      background-size: 400% 100%;
+      animation: skArco 1.4s ease infinite;
+    }
+    .sk--circle  { border-radius: 50%; }
+    .sk--image   { border-radius: var(--radius-s); }
+    .sk--card    { border-radius: var(--radius-xxs); }
+    .sk--btn     { border-radius: 2px; }
+
+    /* ── Demo card ── */
+    .demo-card {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+    }
+
+    /* ── Grid layout ── */
+    .col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .col-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    /* ── Basic shapes showcase ── */
+    .shapes-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 32px;
+      padding: 32px 40px;
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-sm);
+      flex-wrap: wrap;
+    }
+    .shape-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .shape-label {
+      font-size: 11px;
+      color: var(--neutral-600);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ── Rule list ── */
+    .rule-list { display: flex; flex-direction: column; gap: 10px; }
+    .rule {
+      font-size: 13px; color: var(--neutral-900);
+      line-height: 1.7; padding-left: 16px;
+      border-left: 3px solid var(--brand-blue-500);
+    }
+    .rule em { font-style: normal; color: var(--neutral-600); font-size: 12px; }
+
+    /* ── Comparison table ── */
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .compare-table th {
+      text-align: left; font-size: 11px; font-weight: 600;
+      color: var(--neutral-600); padding: 0 0 10px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .compare-table td {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--neutral-100);
+      vertical-align: top;
+      color: var(--neutral-700);
+    }
+    .compare-table td:first-child { font-weight: 500; color: var(--neutral-900); width: 160px; }
+
+    /* ── TOC ── */
+    .ds-toc { position: fixed; left: 0; top: 50%; transform: translateY(-50%); width: 136px; background: #fff; border: 1px solid #E9ECEF; border-radius: 0 8px 8px 0; padding: 10px 0; box-shadow: 2px 0 12px rgba(22,50,57,0.08); z-index: 100; max-height: 80vh; overflow-y: auto; }
+    .ds-toc__label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: #ADB5BD; text-transform: uppercase; padding: 0 12px 8px; display: block; border-bottom: 1px solid #E9ECEF; margin-bottom: 4px; }
+    .ds-toc__item { display: block; padding: 5px 12px 5px 14px; font-size: 11px; color: #6C757D; text-decoration: none; line-height: 1.5; transition: color 0.12s; border-left: 2px solid transparent; cursor: pointer; }
+    .ds-toc__item:hover { color: #212529; }
+    .ds-toc__item--active { color: #1985A1; border-left-color: #1985A1; }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Skeleton · 骨架屏</h1>
+  <p class="ds-page-header__desc">内容加载前的占位结构，让用户感知页面布局而非空白等待</p>
+</header>
+
+<div class="content">
+
+<!-- ─── 基础形态 ─── -->
+<div class="section">
+  <div class="section-title">Shape · 基础形态</div>
+
+  <div class="shapes-row">
+
+    <div class="shape-item">
+      <div class="sk" style="width:200px; height:10px;"></div>
+      <div class="sk" style="width:160px; height:10px;"></div>
+      <div class="sk" style="width:120px; height:10px;"></div>
+      <div class="shape-label">文字行<br>h:10px · r:4px</div>
+    </div>
+
+    <div class="shape-item">
+      <div class="sk" style="width:200px; height:16px;"></div>
+      <div class="shape-label">标题行<br>h:16px · r:4px</div>
+    </div>
+
+    <div class="shape-item">
+      <div class="sk sk--circle" style="width:40px; height:40px;"></div>
+      <div class="shape-label">头像<br>40px · 50%</div>
+    </div>
+
+    <div class="shape-item">
+      <div class="sk sk--circle" style="width:32px; height:32px;"></div>
+      <div class="shape-label">头像（小）<br>32px · 50%</div>
+    </div>
+
+    <div class="shape-item">
+      <div class="sk sk--image" style="width:120px; height:80px;"></div>
+      <div class="shape-label">图片块<br>r:12px</div>
+    </div>
+
+    <div class="shape-item">
+      <div class="sk sk--btn" style="width:80px; height:32px;"></div>
+      <div class="shape-label">按钮形<br>h:32px · r:6px</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─── 动效 ─── -->
+<div class="section">
+  <div class="section-title">Animation · 动效</div>
+
+  <div class="col-2">
+
+    <div class="demo-card">
+      <div class="group-label" style="margin-bottom:20px;">Static · 无动效</div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="sk" style="width:60%; height:16px;"></div>
+        <div class="sk" style="width:100%; height:10px;"></div>
+        <div class="sk" style="width:90%; height:10px;"></div>
+        <div class="sk" style="width:75%; height:10px;"></div>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <div class="group-label" style="margin-bottom:20px;">Shimmer · 扫光动效（默认）</div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="sk sk--shimmer" style="width:60%; height:16px;"></div>
+        <div class="sk sk--shimmer" style="width:100%; height:10px;"></div>
+        <div class="sk sk--shimmer" style="width:90%; height:10px;"></div>
+        <div class="sk sk--shimmer" style="width:75%; height:10px;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─── 场景示例 ─── -->
+<div class="section">
+  <div class="section-title">Example · 场景示例</div>
+
+  <!-- 今日速递 论文卡片 -->
+  <div class="group">
+    <div class="group-label">今日速递 · 论文卡片</div>
+    <div class="demo-card" style="display:flex; flex-direction:column; gap:0; padding:0;">
+
+      <div style="padding:28px; border-bottom:1px solid var(--neutral-200); display:flex; flex-direction:column; gap:14px;">
+        <div class="sk sk--shimmer" style="width:60%; height:10px;"></div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="sk sk--shimmer" style="width:100%; height:20px;"></div>
+          <div class="sk sk--shimmer" style="width:100%; height:20px;"></div>
+        </div>
+        <div class="sk sk--shimmer" style="width:60%; height:10px;"></div>
+        <div class="sk sk--shimmer" style="width:100%; height:64px;"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <div class="sk sk--shimmer" style="width:25%; height:30px;"></div>
+        </div>
+      </div>
+
+      <div style="padding:28px; display:flex; flex-direction:column; gap:14px;">
+        <div class="sk sk--shimmer" style="width:60%; height:10px;"></div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="sk sk--shimmer" style="width:100%; height:20px;"></div>
+          <div class="sk sk--shimmer" style="width:100%; height:20px;"></div>
+        </div>
+        <div class="sk sk--shimmer" style="width:60%; height:10px;"></div>
+        <div class="sk sk--shimmer" style="width:100%; height:64px;"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <div class="sk sk--shimmer" style="width:25%; height:30px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 全景结构 右侧面板 -->
+  <div class="group">
+    <div class="group-label">全景结构 · 右侧详情面板</div>
+    <div class="demo-card" style="width:320px; display:flex; flex-direction:column; gap:0; padding:0;">
+
+      <div style="padding:20px; border-bottom:1px solid var(--neutral-200); display:flex; flex-direction:column; gap:10px;">
+        <div class="sk sk--shimmer" style="width:55%; height:13px;"></div>
+        <div class="sk sk--shimmer" style="width:100%; height:10px;"></div>
+        <div class="sk sk--shimmer" style="width:65%; height:10px;"></div>
+      </div>
+
+      <div style="padding:16px 20px; border-bottom:1px solid var(--neutral-200); display:flex; flex-direction:column; gap:12px;">
+        <div class="sk sk--shimmer" style="width:30%; height:13px;"></div>
+        <div style="display:flex; gap:12px;">
+          <div class="sk sk--shimmer" style="flex:1; height:28px;"></div>
+          <div class="sk sk--shimmer" style="flex:1; height:28px;"></div>
+        </div>
+        <div class="sk sk--shimmer" style="width:100%; height:60px;"></div>
+      </div>
+
+      <div style="padding:16px 20px; border-bottom:1px solid var(--neutral-200); display:flex; flex-direction:column; gap:14px;">
+        <div class="sk sk--shimmer" style="width:30%; height:13px;"></div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="sk sk--shimmer" style="width:100%; height:13px;"></div>
+          <div class="sk sk--shimmer" style="width:65%; height:10px;"></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="sk sk--shimmer" style="width:100%; height:13px;"></div>
+          <div class="sk sk--shimmer" style="width:65%; height:10px;"></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="sk sk--shimmer" style="width:100%; height:13px;"></div>
+          <div class="sk sk--shimmer" style="width:65%; height:10px;"></div>
+        </div>
+      </div>
+
+      <div style="padding:16px 20px; display:flex; flex-direction:column; gap:14px;">
+        <div class="sk sk--shimmer" style="width:30%; height:13px;"></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="sk sk--shimmer sk--circle" style="width:36px; height:36px; flex-shrink:0;"></div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:7px;">
+            <div class="sk sk--shimmer" style="width:58%; height:13px;"></div>
+            <div class="sk sk--shimmer" style="width:90%; height:10px;"></div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="sk sk--shimmer sk--circle" style="width:36px; height:36px; flex-shrink:0;"></div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:7px;">
+            <div class="sk sk--shimmer" style="width:58%; height:13px;"></div>
+            <div class="sk sk--shimmer" style="width:90%; height:10px;"></div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="sk sk--shimmer sk--circle" style="width:36px; height:36px; flex-shrink:0;"></div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:7px;">
+            <div class="sk sk--shimmer" style="width:58%; height:13px;"></div>
+            <div class="sk sk--shimmer" style="width:90%; height:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+</div>
+
+<!-- ─── Skeleton vs Spinner ─── -->
+<div class="section">
+  <div class="section-title">Skeleton vs Spinner · 选择依据</div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>维度</th>
+        <th>Skeleton</th>
+        <th>Spinner</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>用在何处</td>
+        <td>页面/区块初次加载，结构已知</td>
+        <td>用户触发的操作等待，结构未知或正在改变</td>
+      </tr>
+      <tr>
+        <td>典型场景</td>
+        <td>列表、卡片、详情页首次进入</td>
+        <td>点击按钮、提交表单、刷新数据</td>
+      </tr>
+      <tr>
+        <td>结构感知</td>
+        <td>告诉用户"这里有什么"</td>
+        <td>只告诉用户"在处理中"</td>
+      </tr>
+      <tr>
+        <td>不适用场景</td>
+        <td>动作反馈（如点击保存）；结构完全未知的场景</td>
+        <td>有明确页面框架结构需要呈现时</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ─── 使用规则 ─── -->
+<div class="section">
+  <div class="section-title">Rules · 使用规则</div>
+
+  <div class="rule-list">
+    <div class="rule">骨架色块只需模拟布局节奏，不需精确还原内容比例。<em>（宽度用大约值，让用户感知层级即可）</em></div>
+    <div class="rule">文字行高度固定 10px，标题行 16px，圆角统一 4px（radius-xxs）。</div>
+    <div class="rule">图片/缩略图区块圆角跟随被替换内容的 radius token，不单独定义。</div>
+    <div class="rule">头像等圆形元素用 50%，不用 radius token。</div>
+    <div class="rule">默认使用 Shimmer 扫光动效；对运动敏感用户（prefers-reduced-motion）降级为 Static 无动效。</div>
+    <div class="rule">骨架屏不加边框、不加阴影，保持纯色块形态，避免视觉噪声。</div>
+    <div class="rule">不在骨架块内嵌套图标或文字；骨架消失后，真实内容直接替换，无过渡动效。</div>
+  </div>
+</div>
+
+</div><!-- /.content -->
+<script src="ds-shell.js"></script>
+</body>
+</html>

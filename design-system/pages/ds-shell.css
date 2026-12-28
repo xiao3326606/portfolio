@@ -1,0 +1,180 @@
+/* 知本 Design System — 统一页面头部与左侧悬浮目录 (方案 A) */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+/* ── 统一页面头部介绍区 ── */
+.ds-page-header {
+  background: #13505B;
+  padding: 36px 48px 32px;
+  color: #ffffff;
+  font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  box-sizing: border-box;
+}
+
+.ds-page-header *,
+.ds-page-header *::before,
+.ds-page-header *::after {
+  box-sizing: border-box;
+}
+
+.ds-page-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.58);
+  text-decoration: none;
+  margin-bottom: 16px;
+  transition: color 0.15s ease;
+}
+
+.ds-page-header__back:hover {
+  color: #ffffff;
+}
+
+.ds-page-header__back svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.ds-page-header__label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.ds-page-header__title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+}
+
+.ds-page-header__desc {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.68);
+  max-width: 720px;
+  margin: 0;
+}
+
+/* ── 左侧轻量悬浮目录 (方案 A) ── */
+.ds-floating-toc {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 136px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #E9ECEF;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 0 8px;
+  box-shadow: 0 4px 16px rgba(22, 50, 57, 0.08);
+  z-index: 100;
+  max-height: 72vh;
+  overflow-y: auto;
+  font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  box-sizing: border-box;
+}
+
+.ds-floating-toc *,
+.ds-floating-toc *::before,
+.ds-floating-toc *::after {
+  box-sizing: border-box;
+}
+
+.ds-floating-toc::-webkit-scrollbar {
+  width: 3px;
+}
+
+.ds-floating-toc::-webkit-scrollbar-thumb {
+  background: #DEE2E6;
+  border-radius: 2px;
+}
+
+.ds-floating-toc__label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #899197;
+  padding: 0 12px 7px 14px;
+  border-bottom: 1px solid #E9ECEF;
+  margin-bottom: 4px;
+}
+
+.ds-floating-toc__link {
+  display: block;
+  padding: 5px 12px 5px 14px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #6C757D;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  word-break: break-word;
+}
+
+.ds-floating-toc__link:hover {
+  color: #212529;
+  background: #F8F9FA;
+}
+
+.ds-floating-toc__link--active {
+  color: #1985A1;
+  font-weight: 500;
+  background: #F2F8FA;
+  border-left-color: #1985A1;
+}
+
+.ds-floating-toc__link--sub {
+  padding: 4px 12px 4px 22px;
+  font-size: 11px;
+  color: #899197;
+}
+
+.ds-floating-toc__link--sub.ds-floating-toc__link--active {
+  color: #1985A1;
+}
+
+/* 锚点跳转顶部留白 */
+[data-ds-anchor] {
+  scroll-margin-top: 24px;
+}
+
+/* 兜底屏蔽旧版目录 */
+.ds-toc {
+  display: none !important;
+}
+
+/* 窄屏隐藏悬浮目录，避免遮挡内容 */
+@media (max-width: 1200px) {
+  .ds-floating-toc {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .ds-page-header {
+    padding: 28px 24px 24px;
+  }
+}

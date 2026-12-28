@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabs · 标签页 · 知本 Design System</title>
+<style>
+  :root {
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+
+    --color-brand-500:  #1985A1;
+    --color-teal-500:   #13505B;
+    --color-gray-900:   #212529;
+    --color-gray-700:   #495057;
+    --color-gray-600:   #6C757D;
+    --color-gray-550:   #899197;
+    --color-gray-500:   #ADB5BD;
+    --color-gray-400:   #CED4DA;
+    --color-gray-300:   #DEE2E6;
+    --color-gray-200:   #E9ECEF;
+    --color-gray-100:   #F8F9FA;
+    --color-gray-special: #ECF1F2;
+    --color-white:      #FFFFFF;
+
+    --shadow-s: 0 2px 2px -1px rgba(22,50,57,.04), 0 1px 2px -1px rgba(22,50,57,.04);
+    --radius-xs: 6px;
+    --radius-xxs: 4px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: #FCFCFC; color: var(--color-gray-900); }
+
+  /* ── Page Header ── */
+  .page-header { background: var(--color-teal-500); padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; line-height: 1.5; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  .content { padding: 48px; max-width: 1020px; margin: 0 auto; }
+
+  .section { margin-bottom: 56px; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-gray-600);
+    margin-bottom: 24px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+
+  .group { margin-bottom: 32px; }
+  .group-label { font-size: 12px; font-weight: 500; color: var(--color-gray-600); margin-bottom: 16px; }
+
+  .card {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+
+  .note {
+    font-size: 12px; color: var(--color-gray-550); margin-top: 12px; line-height: 1.6;
+  }
+
+  /* ─── 图标 ─── */
+  .tab-icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* ─── 状态标注 chip ─── */
+  .state-chip {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 3px;
+    background: var(--color-gray-100); color: var(--color-gray-600);
+    font-family: monospace; vertical-align: middle;
+  }
+
+  /* ════════════════════════
+     LINE TABS
+  ════════════════════════ */
+
+  .tabs-line {
+    display: flex;
+    border-bottom: 1px solid var(--color-gray-200);
+    gap: 0;
+  }
+
+  /* Medium */
+  .tab-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-gray-550);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s;
+    user-select: none;
+  }
+
+  .tab-item:hover { color: var(--color-gray-900); }
+
+  /* Teal 主题（默认，全景） */
+  .tab-item.is-active {
+    color: var(--color-teal-500);
+    font-weight: 500;
+    border-bottom-color: var(--color-teal-500);
+  }
+
+  /* Blue 主题（今日速递） */
+  .tabs-line--blue .tab-item.is-active {
+    color: var(--color-brand-500);
+    border-bottom-color: var(--color-brand-500);
+  }
+
+  .tab-item.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Small */
+  .tab-item--sm {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  /* Count */
+  .tab-count {
+    font-size: 12px;
+    color: var(--color-gray-500);
+    font-weight: 400;
+  }
+  /* Active 时继承主题色，降低透明度 */
+  .tab-item.is-active .tab-count {
+    color: inherit;
+    opacity: 0.7;
+  }
+
+  /* ════════════════════════
+     SEGMENT CONTROL
+  ════════════════════════ */
+
+  .segment {
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-gray-200);
+    border-radius: var(--radius-xs);
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .segment-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-gray-600);
+    border-radius: var(--radius-xxs);
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .segment-item:hover { color: var(--color-gray-900); }
+
+  .segment-item.is-active {
+    background: var(--color-white);
+    color: var(--color-gray-900);
+    font-weight: 500;
+    box-shadow: var(--shadow-s);
+  }
+
+  .segment-item.is-disabled {
+    color: var(--color-gray-400);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* icon-only segment */
+  .segment-item--icon {
+    width: 32px;
+    padding: 0;
+  }
+
+  /* ─── 状态对照行 ─── */
+  .states-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+    padding: 20px 24px;
+    background: var(--color-gray-100);
+    border-radius: 8px;
+  }
+
+  .state-col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .state-label { font-size: 11px; color: var(--color-gray-500); }
+
+  /* ─── 真实场景模拟 ─── */
+  .mockup-panel {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .mockup-body { padding: 20px 24px; }
+
+  /* placeholder 元素 */
+  .ph {
+    background: var(--color-gray-200);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .ph--line  { height: 10px; }
+  .ph--title { height: 14px; }
+  .ph--block { border-radius: 4px; }
+  .ph--chip  { height: 20px; border-radius: 10px; }
+  .ph--dot   { width: 4px; height: 4px; border-radius: 50%; }
+
+  .mockup-section-label {
+    font-size: 11px; color: var(--color-gray-500);
+    font-weight: 500; letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .mockup-divider {
+    height: 1px; background: var(--color-gray-200); margin: 16px 0;
+  }
+  .mockup-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mockup-paper-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-gray-100);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .mockup-paper-item:last-child { border-bottom: none; }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Tabs · 标签页</h1>
+  <p class="ds-page-header__desc">Line Tabs 导航切换 · Segment Control 视图控制</p>
+</header>
+
+<div class="content">
+
+<!-- ─── LINE TABS ─── -->
+<div class="section">
+  <div class="section-title">Line Tabs · 导航型</div>
+
+  <!-- Medium -->
+  <div class="group">
+    <div class="group-label">Medium · 40px · 默认尺寸</div>
+    <div class="card">
+      <div class="tabs-line" id="tabs-md">
+        <div class="tab-item is-active" onclick="switchTab('tabs-md', this)">概览</div>
+        <div class="tab-item" onclick="switchTab('tabs-md', this)">文献</div>
+        <div class="tab-item" onclick="switchTab('tabs-md', this)">笔记</div>
+        <div class="tab-item" onclick="switchTab('tabs-md', this)">报告</div>
+        <div class="tab-item is-disabled">设置</div>
+      </div>
+      <p class="note">高度 40px · 字号 14px · 左右内边距 16px · 指示器 2px</p>
+    </div>
+  </div>
+
+  <!-- Medium with icon -->
+  <div class="group">
+    <div class="group-label">Medium · 带图标（图标在文字左侧）</div>
+    <div class="card">
+      <div class="tabs-line" id="tabs-icon">
+        <div class="tab-item is-active" onclick="switchTab('tabs-icon', this)">
+          <span class="tab-icon">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V42H39V18L24 6L9 18Z"/><path d="M19 29V42H29V29H19Z"/>
+            </svg>
+          </span>
+          概览
+        </div>
+        <div class="tab-item" onclick="switchTab('tabs-icon', this)">
+          <span class="tab-icon">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 44H38C39.1046 44 40 43.1046 40 42V14H30V4H10C8.89543 4 8 4.89543 8 6V42C8 43.1046 8.89543 44 10 44Z"/>
+              <path d="M30 4L40 14"/><path d="M24 22V36"/><path d="M18 22H24L30 22"/>
+            </svg>
+          </span>
+          文献
+        </div>
+        <div class="tab-item" onclick="switchTab('tabs-icon', this)">
+          <span class="tab-icon">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 6C10 4.89543 10.8954 4 12 4H40C41.1046 4 42 4.89543 42 6V42C42 43.1046 41.1046 44 40 44H12C10.8954 44 10 43.1046 10 42V6Z"/>
+              <path d="M34 6V42"/><path d="M6 14H14"/><path d="M6 24H14"/><path d="M6 34H14"/>
+            </svg>
+          </span>
+          笔记
+        </div>
+        <div class="tab-item" onclick="switchTab('tabs-icon', this)">
+          <span class="tab-icon">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 6V42H42"/><path d="M14 30V34"/><path d="M22 22V34"/><path d="M30 6V34"/><path d="M38 14V34"/>
+            </svg>
+          </span>
+          报告
+        </div>
+        <div class="tab-item is-disabled">
+          <span class="tab-icon">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V42H39V18L24 6L9 18Z"/><path d="M19 29V42H29V29H19Z"/>
+            </svg>
+          </span>
+          设置
+        </div>
+      </div>
+      <p class="note">图标尺寸 16px，与文字间距 6px（gap），颜色随 Tab 状态同步变色</p>
+    </div>
+  </div>
+
+  <!-- Medium with count -->
+  <div class="group">
+    <div class="group-label">Medium · 带数字角标</div>
+    <div class="card">
+      <div class="tabs-line" id="tabs-count">
+        <div class="tab-item is-active" onclick="switchTab('tabs-count', this)">
+          摘要
+        </div>
+        <div class="tab-item" onclick="switchTab('tabs-count', this)">
+          参考文献 <span class="tab-count">(24)</span>
+        </div>
+        <div class="tab-item" onclick="switchTab('tabs-count', this)">
+          引用 <span class="tab-count">(312)</span>
+        </div>
+        <div class="tab-item" onclick="switchTab('tabs-count', this)">
+          相关文献 <span class="tab-count">(8)</span>
+        </div>
+      </div>
+      <p class="note">数字跟在文字后，用括号包裹，颜色同 Tab 文字色但透明度降低</p>
+    </div>
+  </div>
+
+  <!-- Small -->
+  <div class="group">
+    <div class="group-label">Small · 32px · 嵌套在卡片或面板内</div>
+    <div class="card">
+      <div class="tabs-line" id="tabs-sm">
+        <div class="tab-item tab-item--sm is-active" onclick="switchTab('tabs-sm', this)">全部</div>
+        <div class="tab-item tab-item--sm" onclick="switchTab('tabs-sm', this)">未读 <span class="tab-count">(3)</span></div>
+        <div class="tab-item tab-item--sm" onclick="switchTab('tabs-sm', this)">已收藏</div>
+        <div class="tab-item tab-item--sm is-disabled">已归档</div>
+      </div>
+      <p class="note">高度 32px · 字号 13px · 左右内边距 12px · 指示器 2px</p>
+    </div>
+  </div>
+
+  <!-- 状态对照 -->
+  <div class="group">
+    <div class="group-label">状态对照</div>
+    <div class="states-row">
+      <div class="state-col">
+        <span class="state-chip">Default</span>
+        <div class="tab-item" style="pointer-events:none;">文献</div>
+      </div>
+      <div class="state-col">
+        <span class="state-chip">Hover</span>
+        <div class="tab-item" style="color:var(--color-gray-900); pointer-events:none;">文献</div>
+      </div>
+      <div class="state-col">
+        <span class="state-chip">Active</span>
+        <div class="tab-item is-active" style="pointer-events:none;">文献</div>
+      </div>
+      <div class="state-col">
+        <span class="state-chip">Disabled</span>
+        <div class="tab-item is-disabled" style="pointer-events:none;">文献</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 颜色主题 -->
+  <div class="group">
+    <div class="group-label">颜色主题 · 双主色</div>
+    <div class="col-2">
+      <div class="card">
+        <div style="font-size:11px; color:var(--color-teal-500); font-weight:600; letter-spacing:0.04em; margin-bottom:14px;">Teal 主题 · 全景</div>
+        <div class="tabs-line" id="tabs-theme-teal">
+          <div class="tab-item is-active" onclick="switchTab('tabs-theme-teal', this)">概览</div>
+          <div class="tab-item" onclick="switchTab('tabs-theme-teal', this)">趋势</div>
+          <div class="tab-item" onclick="switchTab('tabs-theme-teal', this)">文献</div>
+          <div class="tab-item" onclick="switchTab('tabs-theme-teal', this)">团队</div>
+        </div>
+        <p class="note">Active 色：Brand/Teal/500 · #13505B</p>
+      </div>
+      <div class="card">
+        <div style="font-size:11px; color:var(--color-brand-500); font-weight:600; letter-spacing:0.04em; margin-bottom:14px;">Blue 主题 · 今日速递</div>
+        <div class="tabs-line tabs-line--blue" id="tabs-theme-blue">
+          <div class="tab-item is-active" onclick="switchTab('tabs-theme-blue', this)">摘要</div>
+          <div class="tab-item" onclick="switchTab('tabs-theme-blue', this)">全文</div>
+          <div class="tab-item" onclick="switchTab('tabs-theme-blue', this)">参考文献 <span class="tab-count">(47)</span></div>
+          <div class="tab-item" onclick="switchTab('tabs-theme-blue', this)">引用 <span class="tab-count">(203)</span></div>
+        </div>
+        <p class="note">Active 色：Brand/Blue/500 · #1985A1</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SEGMENT CONTROL ─── -->
+<div class="section">
+  <div class="section-title">Segment Control · 控制型</div>
+
+  <!-- 文字 -->
+  <div class="group">
+    <div class="group-label">文字型 · 视图切换</div>
+    <div class="card" style="display:flex; flex-direction:column; gap:20px;">
+      <div>
+        <div style="font-size:12px; color:var(--color-gray-550); margin-bottom:12px;">2 选项</div>
+        <div class="segment" id="seg-2">
+          <div class="segment-item is-active" onclick="switchSeg('seg-2', this)">列表</div>
+          <div class="segment-item" onclick="switchSeg('seg-2', this)">卡片</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--color-gray-550); margin-bottom:12px;">3 选项</div>
+        <div class="segment" id="seg-3">
+          <div class="segment-item is-active" onclick="switchSeg('seg-3', this)">相关度</div>
+          <div class="segment-item" onclick="switchSeg('seg-3', this)">时间</div>
+          <div class="segment-item" onclick="switchSeg('seg-3', this)">引用量</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--color-gray-550); margin-bottom:12px;">含禁用项</div>
+        <div class="segment" id="seg-dis">
+          <div class="segment-item is-active" onclick="switchSeg('seg-dis', this)">全部</div>
+          <div class="segment-item" onclick="switchSeg('seg-dis', this)">精读</div>
+          <div class="segment-item is-disabled">收藏</div>
+        </div>
+      </div>
+      <p class="note">容器高度 34px（3px 内边距 + 28px 选项）· 字号 13px · 选项左右内边距 12px · 背景 Neutral/200 · 激活项白底 + Shadow/S</p>
+    </div>
+  </div>
+
+  <!-- 图标 + 文字 -->
+  <div class="group">
+    <div class="group-label">图标 + 文字型</div>
+    <div class="card">
+      <div class="segment" id="seg-icon">
+        <div class="segment-item is-active" onclick="switchSeg('seg-icon', this)">
+          <!-- IconPark · ViewGridList -->
+          <svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="36" height="36" rx="3"/>
+            <rect x="13" y="13" width="8" height="8"/>
+            <rect x="13" y="27" width="8" height="8"/>
+            <path d="M27 13H35"/><path d="M27 20H35"/>
+            <path d="M27 28H35"/><path d="M27 35H35"/>
+          </svg>
+          列表
+        </div>
+        <div class="segment-item" onclick="switchSeg('seg-icon', this)">
+          <!-- IconPark · ViewGridCard -->
+          <svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="36" height="36" rx="3"/>
+            <rect x="13" y="13" width="8" height="8"/>
+            <rect x="27" y="13" width="8" height="8"/>
+            <rect x="13" y="27" width="8" height="8"/>
+            <rect x="27" y="27" width="8" height="8"/>
+          </svg>
+          卡片
+        </div>
+      </div>
+      <p class="note">图标尺寸 14px，与文字间距 6px · 图标：IconPark · ViewGridList / ViewGridCard</p>
+    </div>
+  </div>
+
+  <!-- 纯图标 -->
+  <div class="group">
+    <div class="group-label">纯图标型 · 空间紧凑时使用，需配合 Tooltip 说明含义</div>
+    <div class="card">
+      <div class="segment" id="seg-icononly">
+        <div class="segment-item segment-item--icon is-active" onclick="switchSeg('seg-icononly', this)" title="列表视图">
+          <!-- IconPark · ViewGridList -->
+          <svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="36" height="36" rx="3"/>
+            <rect x="13" y="13" width="8" height="8"/>
+            <rect x="13" y="27" width="8" height="8"/>
+            <path d="M27 13H35"/><path d="M27 20H35"/>
+            <path d="M27 28H35"/><path d="M27 35H35"/>
+          </svg>
+        </div>
+        <div class="segment-item segment-item--icon" onclick="switchSeg('seg-icononly', this)" title="卡片视图">
+          <!-- IconPark · ViewGridCard -->
+          <svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="36" height="36" rx="3"/>
+            <rect x="13" y="13" width="8" height="8"/>
+            <rect x="27" y="13" width="8" height="8"/>
+            <rect x="13" y="27" width="8" height="8"/>
+            <rect x="27" y="27" width="8" height="8"/>
+          </svg>
+        </div>
+      </div>
+      <p class="note">选项宽度 32px，hover 时通过 Tooltip 显示含义；仅用于含义明确的视图切换类场景</p>
+    </div>
+  </div>
+
+  <!-- 状态对照 -->
+  <div class="group">
+    <div class="group-label">状态对照</div>
+    <div class="states-row">
+      <div class="state-col">
+        <span class="state-chip">Default</span>
+        <div class="segment" style="pointer-events:none;">
+          <div class="segment-item">列表</div>
+        </div>
+      </div>
+      <div class="state-col">
+        <span class="state-chip">Hover</span>
+        <div class="segment" style="pointer-events:none;">
+          <div class="segment-item" style="color:var(--color-gray-900);">列表</div>
+        </div>
+      </div>
+      <div class="state-col">
+        <span class="state-chip">Active</span>
+        <div class="segment" style="pointer-events:none;">
+          <div class="segment-item is-active">列表</div>
+        </div>
+      </div>
+      <div class="state-col">
+        <span class="state-chip">Disabled</span>
+        <div class="segment" style="pointer-events:none;">
+          <div class="segment-item is-disabled">列表</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 真实场景模拟 ─── -->
+<div class="section">
+  <div class="section-title">真实场景模拟</div>
+
+  <!-- 场景 1：文献详情面板（速递 · Blue） -->
+  <div class="group">
+    <div class="group-label">今日速递 · 文献详情面板 <span style="font-weight:400; color:var(--color-brand-500);">Brand/Blue</span></div>
+    <div class="mockup-panel">
+      <div style="padding: 0 24px;">
+        <div class="tabs-line tabs-line--blue" id="tabs-detail">
+          <div class="tab-item is-active" onclick="switchTab('tabs-detail', this)">摘要</div>
+          <div class="tab-item" onclick="switchTab('tabs-detail', this)">全文</div>
+          <div class="tab-item" onclick="switchTab('tabs-detail', this)">参考文献 <span class="tab-count">(47)</span></div>
+          <div class="tab-item" onclick="switchTab('tabs-detail', this)">引用 <span class="tab-count">(203)</span></div>
+        </div>
+      </div>
+      <div class="mockup-body">
+        <!-- 标题 + 元信息 -->
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+          <div class="ph ph--title" style="width:88%;"></div>
+          <div class="ph ph--title" style="width:62%;"></div>
+        </div>
+        <div class="mockup-row" style="margin-bottom:14px;">
+          <div class="ph ph--line" style="width:96px;"></div>
+          <div class="ph ph--dot"></div>
+          <div class="ph ph--line" style="width:72px;"></div>
+          <div class="ph ph--dot"></div>
+          <div class="ph ph--line" style="width:56px;"></div>
+        </div>
+        <!-- 关键词 -->
+        <div class="mockup-row" style="margin-bottom:16px; flex-wrap:wrap; gap:6px;">
+          <div class="ph ph--chip" style="width:64px;"></div>
+          <div class="ph ph--chip" style="width:52px;"></div>
+          <div class="ph ph--chip" style="width:76px;"></div>
+          <div class="ph ph--chip" style="width:48px;"></div>
+        </div>
+        <div class="mockup-divider"></div>
+        <!-- 摘要正文 -->
+        <div class="mockup-section-label">摘要</div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <div class="ph ph--line" style="width:100%;"></div>
+          <div class="ph ph--line" style="width:100%;"></div>
+          <div class="ph ph--line" style="width:95%;"></div>
+          <div class="ph ph--line" style="width:100%;"></div>
+          <div class="ph ph--line" style="width:72%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 场景 2：文献列表（速递 · Blue） -->
+  <div class="group">
+    <div class="group-label">今日速递 · 文献列表 <span style="font-weight:400; color:var(--color-brand-500);">Brand/Blue</span></div>
+    <div class="mockup-panel">
+      <div style="padding: 10px 24px 0 0; border-bottom: 1px solid var(--color-gray-200); display:flex; align-items:center; justify-content:space-between; margin: 0 -1px;">
+        <div class="tabs-line tabs-line--blue" id="tabs-list" style="border-bottom:none; padding-left:24px;">
+          <div class="tab-item tab-item--sm is-active" onclick="switchTab('tabs-list', this)">全部</div>
+          <div class="tab-item tab-item--sm" onclick="switchTab('tabs-list', this)">未读 <span class="tab-count">(3)</span></div>
+          <div class="tab-item tab-item--sm" onclick="switchTab('tabs-list', this)">已收藏</div>
+        </div>
+        <div class="segment" id="seg-view">
+          <div class="segment-item is-active" onclick="switchSeg('seg-view', this)">
+            <!-- IconPark · ViewGridList -->
+            <svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="36" height="36" rx="3"/>
+              <rect x="13" y="13" width="8" height="8"/>
+              <rect x="13" y="27" width="8" height="8"/>
+              <path d="M27 13H35"/><path d="M27 20H35"/>
+              <path d="M27 28H35"/><path d="M27 35H35"/>
+            </svg>
+            列表
+          </div>
+          <div class="segment-item" onclick="switchSeg('seg-view', this)">
+            <!-- IconPark · ViewGridCard -->
+            <svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="36" height="36" rx="3"/>
+              <rect x="13" y="13" width="8" height="8"/>
+              <rect x="27" y="13" width="8" height="8"/>
+              <rect x="13" y="27" width="8" height="8"/>
+              <rect x="27" y="27" width="8" height="8"/>
+            </svg>
+            卡片
+          </div>
+        </div>
+      </div>
+      <div class="mockup-body" style="padding-top:4px;">
+        <!-- 3 篇文献条目 -->
+        <div class="mockup-paper-item">
+          <div class="ph ph--title" style="width:86%;"></div>
+          <div class="ph ph--line" style="width:58%;"></div>
+          <div class="mockup-row">
+            <div class="ph ph--chip" style="width:52px;"></div>
+            <div class="ph ph--chip" style="width:44px;"></div>
+          </div>
+        </div>
+        <div class="mockup-paper-item">
+          <div class="ph ph--title" style="width:74%;"></div>
+          <div class="ph ph--line" style="width:63%;"></div>
+          <div class="mockup-row">
+            <div class="ph ph--chip" style="width:60px;"></div>
+            <div class="ph ph--chip" style="width:48px;"></div>
+            <div class="ph ph--chip" style="width:40px;"></div>
+          </div>
+        </div>
+        <div class="mockup-paper-item">
+          <div class="ph ph--title" style="width:80%;"></div>
+          <div class="ph ph--line" style="width:50%;"></div>
+          <div class="mockup-row">
+            <div class="ph ph--chip" style="width:56px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">左侧 Line Tabs Small 做内容筛选，右侧 Segment Control 控制视图切换，两者职责独立不混用</p>
+  </div>
+
+  <!-- 场景 3：全景结构右侧面板（全景 · Teal） -->
+  <div class="group">
+    <div class="group-label">全景结构 · 右侧详情面板 <span style="font-weight:400; color:var(--color-teal-500);">Brand/Teal</span></div>
+    <div class="mockup-panel" style="width:320px;">
+      <div style="padding: 0 20px;">
+        <div class="tabs-line" id="tabs-panorama">
+          <div class="tab-item tab-item--sm is-active" onclick="switchTab('tabs-panorama', this)">概览</div>
+          <div class="tab-item tab-item--sm" onclick="switchTab('tabs-panorama', this)">趋势</div>
+          <div class="tab-item tab-item--sm" onclick="switchTab('tabs-panorama', this)">文献</div>
+          <div class="tab-item tab-item--sm" onclick="switchTab('tabs-panorama', this)">团队</div>
+        </div>
+      </div>
+      <div class="mockup-body">
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+          <div class="ph ph--title" style="width:72%;"></div>
+          <div class="ph ph--line" style="width:100%;"></div>
+          <div class="ph ph--line" style="width:85%;"></div>
+        </div>
+        <div class="mockup-divider"></div>
+        <div class="mockup-section-label">核心指标</div>
+        <div style="display:flex; gap:10px; margin-bottom:14px;">
+          <div class="ph ph--block" style="flex:1; height:52px;"></div>
+          <div class="ph ph--block" style="flex:1; height:52px;"></div>
+        </div>
+        <div class="mockup-divider"></div>
+        <div class="mockup-section-label">相关文献</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div class="ph ph--line" style="width:100%;"></div>
+            <div class="ph ph--line" style="width:65%;"></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div class="ph ph--line" style="width:100%;"></div>
+            <div class="ph ph--line" style="width:55%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">全景产品以 Brand/Teal 为主色，Line Tabs Small 嵌入右侧详情面板</p>
+  </div>
+</div>
+
+</div><!-- /.content -->
+
+<script>
+function switchTab(groupId, el) {
+  var group = document.getElementById(groupId);
+  group.querySelectorAll('.tab-item').forEach(function(t) {
+    t.classList.remove('is-active');
+  });
+  el.classList.add('is-active');
+}
+
+function switchSeg(groupId, el) {
+  var group = document.getElementById(groupId);
+  group.querySelectorAll('.segment-item').forEach(function(t) {
+    t.classList.remove('is-active');
+  });
+  el.classList.add('is-active');
+}
+</script>
+<script src="ds-shell.js"></script>
+</body>
+</html>

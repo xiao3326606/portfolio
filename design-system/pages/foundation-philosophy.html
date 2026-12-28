@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philosophy · 设计理念 · 知本 Design System</title>
+<style>
+:root {
+  --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --Neutral-900: #212529;
+  --Neutral-800: #383E46;
+  --Neutral-700: #495057;
+  --Neutral-600: #6C757D;
+  --Neutral-550: #899197;
+  --Neutral-500: #ADB5BD;
+  --Neutral-400: #CED4DA;
+  --Neutral-300: #DEE2E6;
+  --Neutral-200: #E9ECEF;
+  --Neutral-100: #F8F9FA;
+  --Neutral-50:  #FCFCFC;
+  --Neutral-0:   #FFFFFF;
+  --Neutral-Special: #ECF1F2;
+  --Brand-Teal-700: #163239;
+  --Brand-Teal-600: #0F3F48;
+  --Brand-Teal-500: #13505B;
+  --Brand-Teal-400: #2B727C;
+  --Brand-Teal-300: #4D969D;
+  --Brand-Teal-100: #ABDDDE;
+  --Brand-Teal-50:  #F7FBFB;
+  --Brand-Blue-500: #1985A1;
+  --Brand-Blue-400: #379FB4;
+  --Brand-Blue-50:  #E8FEFF;
+  --shadow-s: 0px 2px 2px -1px rgba(22,50,57,0.04), 0px 1px 2px -1px rgba(22,50,57,0.04);
+  --shadow-m: 0px 4px 12px -2px rgba(22,50,57,0.08), 0px 3px 6px -3px rgba(22,50,57,0.12);
+  --radius-s: 8px;
+  --radius-m: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--Neutral-50);
+  color: var(--Neutral-900);
+  min-height: 100vh;
+}
+
+/* ── Page header ── */
+.page-header {
+  background: var(--Brand-Teal-700);
+  padding: 32px 48px 28px;
+  color: #fff;
+}
+
+.header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: color 0.15s;
+}
+.header__back:hover { color: rgba(255,255,255,0.75); }
+
+.page-header__label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 6px;
+}
+
+.page-header__title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.page-header__desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+}
+
+/* ── Main ── */
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 48px 80px;
+}
+
+/* ── Intro ── */
+.intro {
+  margin-bottom: 52px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--Neutral-200);
+}
+
+.intro__statement {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--Neutral-900);
+  line-height: 1.55;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.intro__statement em {
+  font-style: normal;
+  color: var(--Brand-Blue-500);
+}
+
+.intro__body {
+  font-size: 14px;
+  color: var(--Neutral-600);
+  line-height: 1.8;
+  max-width: 680px;
+}
+
+/* ── Principle cards ── */
+.principles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.principle {
+  background: var(--Neutral-0);
+  border: 1px solid var(--Neutral-200);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+/* header band */
+.principle__band {
+  height: 4px;
+}
+
+.principle--rational .principle__band  { background: var(--Brand-Teal-500); }
+.principle--clear    .principle__band  { background: var(--Brand-Blue-500); }
+.principle--rigorous .principle__band  { background: var(--Brand-Teal-400); }
+.principle--consistent .principle__band { background: var(--Brand-Blue-400); }
+
+.principle__inner {
+  padding: 24px 28px 28px;
+}
+
+/* index number */
+.principle__index {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--Neutral-400);
+  margin-bottom: 10px;
+}
+
+/* title row */
+.principle__title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.principle__cn {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--Neutral-900);
+  letter-spacing: 0.02em;
+}
+
+.principle__en {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--Neutral-500);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* keywords */
+.principle__keywords {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.keyword {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--Neutral-Special);
+  color: var(--Brand-Teal-500);
+}
+
+/* purpose */
+.principle__purpose {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--Neutral-700);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.principle__desc {
+  font-size: 13px;
+  color: var(--Neutral-600);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+/* sub-points */
+.principle__divider {
+  height: 1px;
+  background: var(--Neutral-200);
+  margin-bottom: 18px;
+}
+
+.subpoints {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subpoint__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--Neutral-800);
+  margin-bottom: 3px;
+}
+
+.subpoint__body {
+  font-size: 12px;
+  color: var(--Neutral-600);
+  line-height: 1.7;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  padding: 32px;
+  font-size: 12px;
+  color: var(--Neutral-400);
+  border-top: 1px solid var(--Neutral-200);
+}
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Foundation · 基础规范</div>
+  <h1 class="ds-page-header__title">Philosophy · 设计理念</h1>
+  <p class="ds-page-header__desc">知本产品的设计价值观，指导一切视觉与交互决策</p>
+</header>
+
+<div class="main">
+
+  <div class="intro">
+    <div class="intro__statement">理性、清晰、严谨、一致<br>是知本产品设计的<em>核心价值观</em></div>
+    <div class="intro__body">科研工具面对的是高密度的信息环境与严肃的认知任务。知本的设计目标不是创造视觉惊喜，而是通过克制的设计语言，让工具本身消失在背景里——让用户的注意力完全集中在科研内容本身。</div>
+  </div>
+
+  <div class="principles">
+
+    <!-- 理性 -->
+    <div class="principle principle--rational">
+      <div class="principle__band"></div>
+      <div class="principle__inner">
+        <div class="principle__index">01</div>
+        <div class="principle__title-row">
+          <span class="principle__cn">理性</span>
+          <span class="principle__en">Rational</span>
+        </div>
+        <div class="principle__keywords">
+          <span class="keyword">去装饰化</span>
+          <span class="keyword">逻辑至上</span>
+          <span class="keyword">客观中立</span>
+        </div>
+        <div class="principle__purpose">建立专业感，减少视觉干扰</div>
+        <div class="principle__desc">科研工具不应带有过多的情感引导或冗余的视觉特效。每一个设计决策都需要有功能依据，没有目的的装饰是噪音。</div>
+        <div class="principle__divider"></div>
+        <div class="subpoints">
+          <div>
+            <div class="subpoint__title">视觉降噪</div>
+            <div class="subpoint__body">使用冷色调作为主色，避免过度圆角或花哨渐变，采用更工业化感的硬朗线条</div>
+          </div>
+          <div>
+            <div class="subpoint__title">功能布局</div>
+            <div class="subpoint__body">布局遵循科研工作流，左侧历史检索、中间核心对话、右侧参考文献，支持多任务并行</div>
+          </div>
+          <div>
+            <div class="subpoint__title">数据可视化</div>
+            <div class="subpoint__body">AI 输出含数据时自动生成图表，优先考虑可读性而非视觉冲击力</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 清晰 -->
+    <div class="principle principle--clear">
+      <div class="principle__band"></div>
+      <div class="principle__inner">
+        <div class="principle__index">02</div>
+        <div class="principle__title-row">
+          <span class="principle__cn">清晰</span>
+          <span class="principle__en">Clear</span>
+        </div>
+        <div class="principle__keywords">
+          <span class="keyword">直观</span>
+          <span class="keyword">易读</span>
+          <span class="keyword">信息分层</span>
+        </div>
+        <div class="principle__purpose">提高复杂长文本的阅读效率</div>
+        <div class="principle__desc">科研文献通常复杂度高，UI 的任务是让混乱的信息变得井然有序，而不是让用户自己整理信息层级。</div>
+        <div class="principle__divider"></div>
+        <div class="subpoints">
+          <div>
+            <div class="subpoint__title">Markdown 增强渲染</div>
+            <div class="subpoint__body">对标题、正文、列表、代码块、引用等层级优化，行间距、段间距符合长文本阅读习惯</div>
+          </div>
+          <div>
+            <div class="subpoint__title">重点标注</div>
+            <div class="subpoint__body">提供关键词或重要结论的强调突出，让用户扫读一秒即可捕捉核心观点</div>
+          </div>
+          <div>
+            <div class="subpoint__title">状态反馈</div>
+            <div class="subpoint__body">AI 在检索、阅读、思考、撰写各阶段均有明确的进度指示，消除"黑盒"感</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 严谨 -->
+    <div class="principle principle--rigorous">
+      <div class="principle__band"></div>
+      <div class="principle__inner">
+        <div class="principle__index">03</div>
+        <div class="principle__title-row">
+          <span class="principle__cn">严谨</span>
+          <span class="principle__en">Rigorous</span>
+        </div>
+        <div class="principle__keywords">
+          <span class="keyword">准确</span>
+          <span class="keyword">透明</span>
+          <span class="keyword">可校验</span>
+        </div>
+        <div class="principle__purpose">建立工具的权威性和可信度</div>
+        <div class="principle__desc">在 AI 领域，严谨意味着对抗"幻觉"，展示 AI 得出结论的过程。结论需要有可追溯的依据，而不是黑盒输出。</div>
+        <div class="principle__divider"></div>
+        <div class="subpoints">
+          <div>
+            <div class="subpoint__title">思维链路透明化</div>
+            <div class="subpoint__body">提供查看思考过程的开关，让用户看到 AI 如何检索文献、筛选观点并合成最终答案</div>
+          </div>
+          <div>
+            <div class="subpoint__title">文献溯源</div>
+            <div class="subpoint__body">AI 生成的结论后均附有脚注，可查看支撑此观点的原始文献来源</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 一致 -->
+    <div class="principle principle--consistent">
+      <div class="principle__band"></div>
+      <div class="principle__inner">
+        <div class="principle__index">04</div>
+        <div class="principle__title-row">
+          <span class="principle__cn">一致</span>
+          <span class="principle__en">Consistent</span>
+        </div>
+        <div class="principle__keywords">
+          <span class="keyword">标准</span>
+          <span class="keyword">直觉</span>
+          <span class="keyword">系统化</span>
+        </div>
+        <div class="principle__purpose">降低学习成本，提升长期使用粘性</div>
+        <div class="principle__desc">确保用户在长期的科研工作中操作成本最低。这种秩序感是科研工具建立信赖感的最短路径。</div>
+        <div class="principle__divider"></div>
+        <div class="subpoints">
+          <div>
+            <div class="subpoint__title">原子化组件库</div>
+            <div class="subpoint__body">无论在对话框、文献库还是设置面板，所有按钮、输入框、下拉菜单均遵循同一套 Design System</div>
+          </div>
+          <div>
+            <div class="subpoint__title">交互模式统一</div>
+            <div class="subpoint__body">操作确认按钮统一居右，培养用户肌肉记忆，让用户在复杂科研任务中无需停下思考操作方式</div>
+          </div>
+          <div>
+            <div class="subpoint__title">反馈语言一致</div>
+            <div class="subpoint__body">数据状态的视觉反馈语言在产品全局保持统一，同类操作产生同类反馈</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="ds-shell.js"></script>
+</body>
+</html>

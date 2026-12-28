@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radio · 单选按钮 · 知本 Design System</title>
+  <style>
+    :root {
+      --brand-blue-500: #1985A1;
+      --brand-teal-500: #13505B;
+      --neutral-900: #212529;
+      --neutral-700: #495057;
+      --neutral-600: #6C757D;
+      --neutral-550: #899197;
+      --neutral-200: #E9ECEF;
+      --neutral-100: #F8F9FA;
+      --neutral-50:  #FCFCFC;
+      --neutral-0:   #FFFFFF;
+      --space-inline-xs: 8px;
+      --space-inline-md: 16px;
+      --space-stack-xs:  8px;
+      --duration-fast: 150ms;
+      --easing-enter: ease-out;
+      --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--neutral-50); color: var(--neutral-900); min-height: 100vh; }
+
+    /* ── Header ── */
+    .page-header { background: var(--brand-teal-500); padding: 40px 48px 32px; color: #fff; }
+    .header__back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: rgba(255,255,255,0.45); text-decoration: none;
+      margin-bottom: 20px; transition: color 0.15s;
+    }
+    .header__back:hover { color: rgba(255,255,255,0.8); }
+    .page-header__label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+    .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+    .page-header__desc  { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* ── Layout ── */
+    .content { padding: 48px; max-width: 960px; margin: 0 auto; }
+
+    .section { margin-bottom: 64px; }
+    .section__header {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 32px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .section__title    { font-size: 18px; font-weight: 600; }
+    .section__subtitle { font-size: 13px; color: var(--neutral-600); }
+
+    .subsection { margin-bottom: 40px; }
+    .subsection__label { font-size: 12px; font-weight: 500; letter-spacing: 0.05em; color: var(--neutral-600); margin-bottom: 16px; }
+
+    .state-row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+    .state-item { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .state-tag  { font-size: 11px; font-weight: 500; color: var(--neutral-550); }
+
+    .demo-canvas {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 32px;
+    }
+
+    /* ══════════════════════════════════
+       RADIO COMPONENT
+    ══════════════════════════════════ */
+
+    .rb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-inline-xs);
+      cursor: pointer;
+      user-select: none;
+    }
+    .rb-item--top-align { align-items: flex-start; }
+
+    .rb-item input[type="radio"] {
+      position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+    }
+
+    /* Outer circle */
+    .rb-circle {
+      position: relative;
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--neutral-200);
+      background: var(--neutral-0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        border-color var(--duration-fast) var(--easing-enter),
+        background   var(--duration-fast) var(--easing-enter),
+        box-shadow   var(--duration-fast) var(--easing-enter);
+    }
+
+    /* Inner white circle (only visible in selected state) */
+    .rb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: transparent;
+      flex-shrink: 0;
+      transition: background var(--duration-fast) var(--easing-enter);
+    }
+
+    /* ── Hover：border 变主题色 + 外部 halo 圆环 ── */
+    .rb-item:hover .rb-circle {
+      border-color: var(--brand-blue-500);
+      box-shadow: 0 0 0 5px rgba(25, 133, 161, 0.12);
+    }
+
+    /* ── Selected ── */
+    .rb-circle--selected {
+      background: var(--brand-blue-500);
+      border-color: var(--brand-blue-500);
+    }
+    .rb-circle--selected .rb-dot {
+      background: var(--neutral-0);
+    }
+
+    /* Selected hover：保持主题色，halo 同 */
+    .rb-item:hover .rb-circle--selected {
+      background: var(--brand-blue-500);
+      border-color: var(--brand-blue-500);
+      box-shadow: 0 0 0 5px rgba(25, 133, 161, 0.12);
+    }
+
+    /* ── Disabled ── */
+    .rb-item--disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .rb-item--disabled:hover .rb-circle {
+      border-color: var(--neutral-200);
+      box-shadow: none;
+    }
+    .rb-item--disabled:hover .rb-circle--selected {
+      border-color: var(--brand-blue-500);
+      box-shadow: none;
+    }
+
+
+    /* ── Label ── */
+    .rb-label { font-size: 14px; line-height: 1.5; color: var(--neutral-900); }
+
+    /* ── Groups ── */
+    .rb-group--vertical   { display: flex; flex-direction: column; gap: var(--space-stack-xs); }
+    .rb-group--horizontal { display: flex; flex-direction: row; gap: var(--space-inline-md); flex-wrap: wrap; }
+
+    /* ── Spec table ── */
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .spec-table th { text-align: left; padding: 8px 12px; font-weight: 500; color: var(--neutral-600); background: var(--neutral-100); border-bottom: 1px solid var(--neutral-200); }
+    .spec-table td { padding: 10px 12px; border-bottom: 1px solid var(--neutral-200); color: var(--neutral-900); vertical-align: top; }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .token { font-family: "SF Mono","Menlo",monospace; font-size: 11px; background: var(--neutral-100); color: var(--brand-blue-500); padding: 1px 5px; border-radius: 3px; }
+
+    /* ── Rules ── */
+    .rule-list { display: flex; flex-direction: column; gap: 8px; }
+    .rule-item { display: flex; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--neutral-700); }
+    .rule-icon { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px; font-size: 10px; font-weight: 700; }
+    .rule-icon--do   { background: #EBFFE8; color: #1C7A27; }
+    .rule-icon--dont { background: #FFEAE8; color: #C0192A; }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Radio · 单选按钮</h1>
+  <p class="ds-page-header__desc">同组内单选，圆形控件，填充主题色 + 白色内圆，悬停时外部显示浅色 halo 圆环</p>
+</header>
+
+<div class="content">
+
+  <!-- 状态总览 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">状态总览</div>
+      <div class="section__subtitle">所有视觉状态（静态展示）</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div class="state-row">
+
+        <div class="state-item">
+          <div class="state-tag">Unselected · Default</div>
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle"><div class="rb-dot"></div></div>
+            <span class="rb-label">选项文字</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">Unselected · Hover</div>
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle" style="border-color:var(--brand-blue-500); box-shadow:0 0 0 5px rgba(25,133,161,0.12);"><div class="rb-dot"></div></div>
+            <span class="rb-label">选项文字</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">Selected · Default</div>
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle rb-circle--selected"><div class="rb-dot"></div></div>
+            <span class="rb-label">选项文字</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">Selected · Hover</div>
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle rb-circle--selected" style="box-shadow:0 0 0 5px rgba(25,133,161,0.12);"><div class="rb-dot"></div></div>
+            <span class="rb-label">选项文字</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">Disabled · Unselected</div>
+          <label class="rb-item rb-item--disabled">
+            <div class="rb-circle"><div class="rb-dot"></div></div>
+            <span class="rb-label">选项文字</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">Disabled · Selected</div>
+          <label class="rb-item rb-item--disabled">
+            <div class="rb-circle rb-circle--selected"><div class="rb-dot"></div></div>
+            <span class="rb-label">选项文字</span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 主题色对比 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">主题色对比</div>
+      <div class="section__subtitle">Blue（今日速递）vs Teal（全景）</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div style="display:flex; gap:48px; flex-wrap:wrap;">
+
+        <!-- Blue -->
+        <div>
+          <div class="subsection__label" style="margin-bottom:16px;">Brand/Blue/500 · #1985A1</div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <label class="rb-item" style="pointer-events:none;">
+              <div class="rb-circle"><div class="rb-dot"></div></div>
+              <span class="rb-label">Unselected</span>
+            </label>
+            <label class="rb-item" style="pointer-events:none;">
+              <div class="rb-circle" style="border-color:#1985A1; box-shadow:0 0 0 5px rgba(25,133,161,0.12);"><div class="rb-dot"></div></div>
+              <span class="rb-label">Unselected · Hover</span>
+            </label>
+            <label class="rb-item" style="pointer-events:none;">
+              <div class="rb-circle" style="background:#1985A1; border-color:#1985A1;"><div class="rb-dot" style="background:#fff;"></div></div>
+              <span class="rb-label">Selected</span>
+            </label>
+            <label class="rb-item" style="pointer-events:none;">
+              <div class="rb-circle" style="background:#1985A1; border-color:#1985A1; box-shadow:0 0 0 5px rgba(25,133,161,0.12);"><div class="rb-dot" style="background:#fff;"></div></div>
+              <span class="rb-label">Selected · Hover</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="width:1px; background:var(--neutral-200); align-self:stretch;"></div>
+
+        <!-- Teal -->
+        <div>
+          <div class="subsection__label" style="margin-bottom:16px;">Brand/Teal/500 · #13505B</div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <label class="rb-item" style="pointer-events:none;">
+              <div class="rb-circle"><div class="rb-dot"></div></div>
+              <span class="rb-label">Unselected</span>
+            </label>
+            <label class="rb-item" style="pointer-events:none;">
+              <div class="rb-circle" style="border-color:#13505B; box-shadow:0 0 0 5px rgba(19,80,91,0.12);"><div class="rb-dot"></div></div>
+              <span class="rb-label">Unselected · Hover</span>
+            </label>
+            <label class="rb-item" style="pointer-events:none;">
+              <div class="rb-circle" style="background:#13505B; border-color:#13505B;"><div class="rb-dot" style="background:#fff;"></div></div>
+              <span class="rb-label">Selected</span>
+            </label>
+            <label class="rb-item" style="pointer-events:none;">
+              <div class="rb-circle" style="background:#13505B; border-color:#13505B; box-shadow:0 0 0 5px rgba(19,80,91,0.12);"><div class="rb-dot" style="background:#fff;"></div></div>
+              <span class="rb-label">Selected · Hover</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 可交互示例 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">可交互示例</div>
+      <div class="section__subtitle">同组内单选，可点击切换；鼠标悬停查看 halo 效果</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div class="rb-group--vertical" id="radioGroup">
+        <label class="rb-item" onclick="selectRadio(this)">
+          <input type="radio" name="demo" value="1">
+          <div class="rb-circle"><div class="rb-dot"></div></div>
+          <span class="rb-label">生命科学</span>
+        </label>
+        <label class="rb-item" onclick="selectRadio(this)">
+          <input type="radio" name="demo" value="2" checked>
+          <div class="rb-circle rb-circle--selected"><div class="rb-dot"></div></div>
+          <span class="rb-label">材料科学</span>
+        </label>
+        <label class="rb-item" onclick="selectRadio(this)">
+          <input type="radio" name="demo" value="3">
+          <div class="rb-circle"><div class="rb-dot"></div></div>
+          <span class="rb-label">人工智能</span>
+        </label>
+        <label class="rb-item rb-item--disabled">
+          <input type="radio" name="demo" value="4" disabled>
+          <div class="rb-circle"><div class="rb-dot"></div></div>
+          <span class="rb-label">量子计算（禁用）</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 组合排列 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Radio Group · 组合排列</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">垂直排列 · gap 8px（--space-stack-xs）</div>
+      <div class="demo-canvas">
+        <div class="rb-group--vertical">
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle rb-circle--selected"><div class="rb-dot"></div></div>
+            <span class="rb-label">每日推送</span>
+          </label>
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle"><div class="rb-dot"></div></div>
+            <span class="rb-label">每周推送</span>
+          </label>
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle"><div class="rb-dot"></div></div>
+            <span class="rb-label">关闭推送</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">水平排列 · gap 16px（--space-inline-md）</div>
+      <div class="demo-canvas">
+        <div class="rb-group--horizontal">
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle rb-circle--selected"><div class="rb-dot"></div></div>
+            <span class="rb-label">列表视图</span>
+          </label>
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle"><div class="rb-dot"></div></div>
+            <span class="rb-label">卡片视图</span>
+          </label>
+          <label class="rb-item" style="pointer-events:none;">
+            <div class="rb-circle"><div class="rb-dot"></div></div>
+            <span class="rb-label">表格视图</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">多行标签 · 控件顶部对齐</div>
+      <div class="demo-canvas">
+        <div class="rb-group--vertical">
+          <label class="rb-item rb-item--top-align" style="pointer-events:none;">
+            <div class="rb-circle rb-circle--selected" style="margin-top:1px;"><div class="rb-dot"></div></div>
+            <span class="rb-label" style="max-width:280px;">每日推送最新文献，包括所有关注领域的新发表论文和预印本</span>
+          </label>
+          <label class="rb-item rb-item--top-align" style="pointer-events:none;">
+            <div class="rb-circle" style="margin-top:1px;"><div class="rb-dot"></div></div>
+            <span class="rb-label" style="max-width:280px;">仅在有高相关度文献时推送，减少打扰</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 规格速查 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">规格速查</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">尺寸与间距 · 仅 Medium 一个尺寸</div>
+      <table class="spec-table">
+        <thead><tr><th>属性</th><th>值</th><th>Token</th></tr></thead>
+        <tbody>
+          <tr><td>控件尺寸（Medium）</td><td>16 × 16px，border-radius: 50%</td><td>—</td></tr>
+          <tr><td>内圆直径</td><td>7px</td><td>—</td></tr>
+          <tr><td>描边宽度</td><td>1.5px</td><td>—</td></tr>
+          <tr><td>Hover halo 扩散半径</td><td>5px（box-shadow spread）</td><td>—</td></tr>
+          <tr><td>控件 ↔ 标签间距</td><td>8px</td><td><span class="token">--space-inline-xs</span></td></tr>
+          <tr><td>Group 垂直间距</td><td>8px</td><td><span class="token">--space-stack-xs</span></td></tr>
+          <tr><td>Group 水平间距</td><td>16px</td><td><span class="token">--space-inline-md</span></td></tr>
+          <tr><td>标签字号</td><td>14px / 行高 1.5</td><td><span class="token">--ui-text-body</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">状态颜色 · Active 色跟随当前产品主题色（Blue / Teal）</div>
+      <table class="spec-table">
+        <thead><tr><th>状态</th><th>外圈描边</th><th>外圈背景</th><th>内圆</th><th>Halo</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Unselected · Default</td>
+            <td><span class="token">Neutral/200</span></td>
+            <td><span class="token">Neutral/0</span></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Unselected · Hover</td>
+            <td>主题色</td>
+            <td><span class="token">Neutral/0</span></td>
+            <td>—</td>
+            <td>主题色 12% opacity · 5px</td>
+          </tr>
+          <tr>
+            <td>Selected · Default</td>
+            <td>主题色</td>
+            <td>主题色</td>
+            <td><span class="token">Neutral/0</span> · 7px</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Selected · Hover</td>
+            <td>主题色</td>
+            <td>主题色</td>
+            <td><span class="token">Neutral/0</span> · 7px</td>
+            <td>主题色 12% opacity · 5px</td>
+          </tr>
+          <tr>
+            <td>Disabled（任意态）</td>
+            <td colspan="4">整体 <span class="token">opacity: 0.5</span>，不响应 hover，无 halo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">动效</div>
+      <table class="spec-table">
+        <thead><tr><th>动作</th><th>时长</th><th>缓动</th><th>内圆动效</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>选中 / 取消</td>
+            <td><span class="token">--duration-fast</span> 150ms</td>
+            <td><span class="token">--easing-enter</span> ease-out</td>
+            <td>内圆 scale 0→1 入场 / scale 1→0 离场</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 使用规则 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">使用规则</div>
+    </div>
+    <div class="rule-list">
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>Radio 必须成组使用，同组内选项互斥</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>同组选项数量建议 2–5 个；超过 5 个时考虑改用 Select</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>标签文字超出一行时，控件与标签顶部对齐（<code style="font-size:12px;background:#F8F9FA;padding:1px 4px;border-radius:3px;">align-items: flex-start</code>）</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>禁止单独使用一个 Radio，无意义且用户无法取消选中</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>选项之间不是互斥关系时，用 Checkbox 而非 Radio</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function selectRadio(clicked) {
+    const group = document.getElementById('radioGroup');
+    group.querySelectorAll('.rb-item:not(.rb-item--disabled)').forEach(item => {
+      item.querySelector('.rb-circle').classList.remove('rb-circle--selected');
+    });
+    clicked.querySelector('.rb-circle').classList.add('rb-circle--selected');
+  }
+</script>
+
+<script src="ds-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Design System · 知本策研</title>
+<style>
+  :root {
+    --brand-teal-500: #13505B;
+    --brand-teal-400: #2B727C;
+    --brand-teal-50:  #F7FBFB;
+    --brand-blue-500: #1985A1;
+    --neutral-900: #212529;
+    --neutral-700: #495057;
+    --neutral-600: #6C757D;
+    --neutral-550: #899197;
+    --neutral-400: #CED4DA;
+    --neutral-300: #DEE2E6;
+    --neutral-200: #E9ECEF;
+    --neutral-100: #F8F9FA;
+    --neutral-50:  #FCFCFC;
+    --neutral-special: #ECF1F2;
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --radius-s: 8px;
+    --shadow-m: 0px 4px 12px -2px rgba(22,50,57,0.08), 0px 3px 6px -3px rgba(22,50,57,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--neutral-50);
+    color: var(--neutral-900);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--brand-teal-500);
+    padding: 48px 64px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header__brand {
+    font-size: 72px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.06);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .header__label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+  }
+  .header__title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .header__desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+  .header__meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .header__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+  }
+  .header__badge span { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    padding: 14px 64px;
+    border-bottom: 1px solid var(--neutral-200);
+    background: var(--neutral-0, #fff);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--neutral-600);
+  }
+  .breadcrumb a {
+    color: var(--brand-blue-500);
+    text-decoration: none;
+  }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb__sep { color: var(--neutral-400); }
+
+  /* Main */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 64px 80px;
+  }
+
+  .section { margin-bottom: 56px; }
+  .section__header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section__title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--neutral-600);
+    white-space: nowrap;
+  }
+  .section__line { flex: 1; height: 1px; background: var(--neutral-200); }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  /* Component card */
+  .card {
+    background: #fff;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-m);
+    border-color: var(--neutral-300);
+  }
+  .card--disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  /* Preview area */
+  .card__preview {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--neutral-100);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Card body */
+  .card__body { padding: 14px 16px; flex: 1; }
+  .card__name { font-size: 15px; font-weight: 600; color: var(--neutral-900); margin-bottom: 2px; }
+  .card__desc { font-size: 12px; color: var(--neutral-550); line-height: 1.5; }
+  .card__status {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .card__status--done { background: #EBFFE8; color: #1C7A27; }
+  .card__status--wip  { background: #FFF4C4; color: #A66D11; }
+  .card__status--todo { background: var(--neutral-100); color: var(--neutral-600); }
+
+  /* =====================
+     各组件缩略预览
+     ===================== */
+
+  /* NavBar 预览 */
+  .prev-navbar {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 12px 0;
+  }
+  .prev-navbar__bar {
+    height: 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--neutral-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px 4px 0 0;
+  }
+  .prev-navbar__title { font-size: 7px; font-weight: 600; color: var(--neutral-900); }
+  .prev-navbar__tabs {
+    display: flex;
+    align-items: flex-end;
+    height: 22px;
+    background: #fff;
+    padding: 0 8px;
+    gap: 8px;
+    border-bottom: 1px solid var(--neutral-200);
+  }
+  .prev-navbar__tab { font-size: 6px; font-weight: 400; color: var(--neutral-600); padding-bottom: 4px; }
+  .prev-navbar__tab--active { font-weight: 600; color: var(--neutral-900); border-bottom: 1.5px solid var(--brand-blue-500); padding-bottom: 3px; }
+
+  /* TabBar 预览 */
+  .prev-tabbar {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+  }
+  .prev-tabbar__bg {
+    background: #fff;
+    border-top: 1px solid var(--neutral-200);
+    display: flex;
+  }
+  .prev-tabbar__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 5px 0 8px;
+  }
+  .prev-tabbar__dot { width: 14px; height: 14px; border-radius: 3px; background: var(--neutral-200); }
+  .prev-tabbar__dot--active { background: var(--brand-blue-500); }
+  .prev-tabbar__label { font-size: 5px; color: var(--neutral-600); }
+  .prev-tabbar__label--active { color: var(--brand-blue-500); }
+
+  /* Divider 预览 */
+  .prev-divider {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .prev-divider__line { height: 1px; background: var(--neutral-200); }
+  .prev-divider__text-row { display: flex; align-items: center; gap: 6px; }
+  .prev-divider__bar { height: 4px; border-radius: 2px; background: var(--neutral-300); }
+
+  /* List Cell 预览 */
+  .prev-cell {
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px 0;
+  }
+  .prev-cell__meta { display: flex; gap: 4px; align-items: center; }
+  .prev-cell__badge { background: var(--neutral-special); border-radius: 2px; padding: 1px 3px; font-size: 4px; font-weight: 600; color: var(--neutral-900); }
+  .prev-cell__jbadge { background: var(--neutral-special); padding: 1px 2px; font-size: 4px; color: var(--brand-blue-500); }
+  .prev-cell__title { height: 5px; border-radius: 2px; background: var(--neutral-900); opacity: 0.85; width: 95%; }
+  .prev-cell__title2 { height: 5px; border-radius: 2px; background: var(--neutral-900); opacity: 0.85; width: 75%; }
+  .prev-cell__sub { height: 4px; border-radius: 2px; background: var(--neutral-400); width: 80%; }
+  .prev-cell__chips { display: flex; gap: 3px; justify-content: flex-end; }
+  .prev-cell__chip { height: 8px; border-radius: 10px; background: var(--neutral-special); padding: 0 4px; font-size: 3.5px; color: var(--neutral-900); display: flex; align-items: center; }
+  .prev-cell__chip--active { background: var(--brand-blue-500); color: #fff; }
+
+  /* 手机端响应式 */
+  @media (max-width: 600px) {
+    .header { padding: 32px 20px 28px; }
+    .header__brand { display: none; }
+    .header__title { font-size: 20px; }
+    .header__desc { font-size: 13px; }
+    .header__meta { flex-wrap: wrap; gap: 12px; }
+    .breadcrumb { padding: 12px 20px; }
+    .main { padding: 28px 20px 60px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card__preview { height: 90px; }
+    .card__name { font-size: 13px; }
+    .card__desc { font-size: 11px; }
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 32px;
+    font-size: 12px;
+    color: var(--neutral-400);
+    border-top: 1px solid var(--neutral-200);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header__label">知本策研 · AcaFlow 速递</div>
+    <div class="header__title">Mobile Design System</div>
+    <div class="header__desc">AcaFlow 速递手机端组件规范，基于实际产品代码提取，非估算值</div>
+    <div class="header__meta">
+      <div class="header__badge">平台 <span>iOS / Android</span></div>
+      <div class="header__badge">最后更新 <span>2026-06</span></div>
+      <div class="header__badge">数据来源 <span>zb-push.zhibenai.com JS bundle</span></div>
+    </div>
+  </div>
+  <div class="header__brand">Mobile</div>
+</div>
+
+<div class="breadcrumb">
+  <a href="../index.html">知本 Design System</a>
+  <span class="breadcrumb__sep">/</span>
+  <span>Mobile</span>
+</div>
+
+<div class="main">
+
+  <!-- 导航与布局 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Navigation &amp; Layout · 导航与布局</div>
+      <div class="section__line"></div>
+    </div>
+    <div class="grid">
+
+      <!-- NavBar -->
+      <a class="card" href="pages/mobile-layout.html#navbar">
+        <div class="card__preview">
+          <div class="prev-navbar">
+            <!-- 标准 navbar -->
+            <div class="prev-navbar__bar">
+              <span class="prev-navbar__title">页面标题</span>
+            </div>
+            <!-- 首页 tab navbar -->
+            <div class="prev-navbar__tabs" style="margin-top:6px;">
+              <span class="prev-navbar__tab prev-navbar__tab--active">今日</span>
+              <span class="prev-navbar__tab">历史</span>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__name">NavBar</div>
+          <div class="card__desc">顶部导航栏，含标准标题型与首页分页型两种变体</div>
+          <div class="card__status card__status--done">已完成</div>
+        </div>
+      </a>
+
+      <!-- TabBar -->
+      <a class="card" href="pages/mobile-layout.html#tabbar">
+        <div class="card__preview" style="position:relative;">
+          <div style="width:85%;height:70%;background:var(--neutral-200);border-radius:4px;opacity:0.3;"></div>
+          <div class="prev-tabbar">
+            <div class="prev-tabbar__bg">
+              <div class="prev-tabbar__item">
+                <div class="prev-tabbar__dot prev-tabbar__dot--active"></div>
+                <span class="prev-tabbar__label prev-tabbar__label--active">速递</span>
+              </div>
+              <div class="prev-tabbar__item">
+                <div class="prev-tabbar__dot"></div>
+                <span class="prev-tabbar__label">我的</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__name">TabBar</div>
+          <div class="card__desc">底部标签栏，适配 iOS safe-area，高度 60px + safe area</div>
+          <div class="card__status card__status--done">已完成</div>
+        </div>
+      </a>
+
+      <!-- Divider -->
+      <a class="card" href="pages/mobile-layout.html#divider">
+        <div class="card__preview">
+          <div class="prev-divider">
+            <div class="prev-divider__line"></div>
+            <div class="prev-divider__text-row">
+              <div class="prev-divider__bar" style="width:30%;"></div>
+              <div class="prev-divider__bar" style="width:55%;"></div>
+            </div>
+            <div class="prev-divider__line"></div>
+            <div class="prev-divider__text-row">
+              <div class="prev-divider__bar" style="width:45%;"></div>
+              <div class="prev-divider__bar" style="width:40%;"></div>
+            </div>
+            <div class="prev-divider__line"></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__name">Divider</div>
+          <div class="card__desc">列表条目分割线，1px solid Neutral/200</div>
+          <div class="card__status card__status--done">已完成</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 内容组件 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Content · 内容组件</div>
+      <div class="section__line"></div>
+    </div>
+    <div class="grid">
+
+      <!-- List Cell -->
+      <a class="card" href="pages/mobile-list-cell.html">
+        <div class="card__preview">
+          <div class="prev-cell">
+            <div class="prev-cell__meta">
+              <span class="prev-cell__badge">竞争工作</span>
+              <span class="prev-cell__jbadge">中科院 1区</span>
+              <span style="font-size:4px;color:var(--neutral-600);">M. Patel · 2026-06-20</span>
+            </div>
+            <div class="prev-cell__title"></div>
+            <div class="prev-cell__title2"></div>
+            <div class="prev-cell__sub"></div>
+            <div class="prev-cell__chips">
+              <span class="prev-cell__chip prev-cell__chip--active">很有价值</span>
+              <span class="prev-cell__chip">不适合</span>
+              <span class="prev-cell__chip">收藏</span>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__name">List Cell</div>
+          <div class="card__desc">速递首页文献列表条目，含元信息、标题、译文、AI 解读、操作芯片</div>
+          <div class="card__status card__status--done">已完成</div>
+        </div>
+      </a>
+
+      <!-- 待定：Empty State -->
+      <div class="card card--disabled">
+        <div class="card__preview">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="width:32px;height:24px;background:var(--neutral-300);border-radius:4px;opacity:0.6;"></div>
+            <div style="width:48px;height:3px;background:var(--neutral-400);border-radius:2px;opacity:0.5;"></div>
+            <div style="width:36px;height:3px;background:var(--neutral-400);border-radius:2px;opacity:0.4;"></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__name">Empty State</div>
+          <div class="card__desc">列表为空时的占位状态</div>
+          <div class="card__status card__status--todo">待定</div>
+        </div>
+      </div>
+
+      <!-- 待定：Toast / Feedback -->
+      <div class="card card--disabled">
+        <div class="card__preview">
+          <div style="background:rgba(33,37,41,0.8);border-radius:8px;padding:6px 12px;">
+            <span style="font-size:7px;color:#fff;font-weight:500;">操作成功</span>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__name">Toast</div>
+          <div class="card__desc">轻量反馈提示，底部居中浮现</div>
+          <div class="card__status card__status--todo">待定</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">知本 Design System · Mobile · 2026</div>
+
+</body>
+</html>

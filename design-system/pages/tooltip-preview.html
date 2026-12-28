@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tooltip · 文字提示 · 知本 Design System</title>
+<style>
+  :root {
+    --teal-700: #13505B;
+    --brand-500: #1985A1;
+    --gray-900: #212529;
+    --gray-800: #383E46;
+    --gray-700: #495057;
+    --gray-600: #6C757D;
+    --gray-500: #ADB5BD;
+    --gray-400: #CED4DA;
+    --gray-300: #DEE2E6;
+    --gray-200: #E9ECEF;
+    --gray-100: #F8F9FA;
+    --gray-50:  #FCFCFC;
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--gray-50); color: var(--gray-900); min-height: 100vh; }
+
+  /* ── 页头 ── */
+  .header { background: var(--teal-700); padding: 40px 64px 36px; }
+  .header__back {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    text-decoration: none; margin-bottom: 16px; transition: color .15s;
+  }
+  .header__back:hover { color: rgba(255,255,255,0.85); }
+  .header__label { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .header__title { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .header__desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ── 主区 ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 48px 64px 80px; }
+  .section { margin-bottom: 56px; }
+  .section__header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  .section__title { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-600); white-space: nowrap; }
+  .section__line { flex: 1; height: 1px; background: var(--gray-200); }
+
+  /* ── spec-block ── */
+  .spec-block { background: #fff; border: 1px solid var(--gray-200); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .spec-block__preview {
+    background: var(--gray-100);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; overflow: hidden;
+  }
+  .spec-block__body { padding: 24px 28px; }
+  .spec-block__name { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 16px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 500; color: var(--gray-600); padding: 6px 12px 6px 0; border-bottom: 1px solid var(--gray-200); font-size: 12px; }
+  td { padding: 8px 12px 8px 0; color: var(--gray-800); border-bottom: 1px solid var(--gray-100); vertical-align: top; line-height: 1.5; }
+  tr:last-child td { border-bottom: none; }
+  td code { background: var(--gray-100); padding: 1px 5px; border-radius: 3px; font-size: 12px; font-family: "SF Mono","Menlo",monospace; color: var(--teal-700); }
+
+  /* ── Tooltip ── */
+  .tooltip-demo-wrap { display: flex; gap: 40px; align-items: flex-end; flex-wrap: wrap; }
+  .tooltip-group { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .tooltip-box {
+    background: rgba(33,37,41,0.9); color: #fff;
+    font-size: 14px; padding: 8px 12px; border-radius: 8px; /* radius-s */
+    white-space: nowrap; line-height: 1.5;
+  }
+  .tooltip-target {
+    width: 32px; height: 32px; background: var(--gray-200);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: default;
+  }
+
+  .footer { text-align: center; padding: 32px; font-size: 12px; color: var(--gray-400); border-top: 1px solid var(--gray-200); }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Tooltip · 文字提示</h1>
+  <p class="ds-page-header__desc">Hover 触发，纯文字，无交互。适用于图标说明、截断文字展开。</p>
+</header>
+
+<div class="main">
+
+  <!-- ═══ Tooltip ═══ -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Tooltip · 文字提示</div>
+      <div class="section__line"></div>
+    </div>
+
+    <div class="spec-block">
+      <div class="spec-block__preview" style="gap:48px;">
+        <div class="tooltip-group">
+          <div class="tooltip-box">删除该文献集</div>
+          <div class="tooltip-target">
+            <!-- IconPark: delete -->
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="#495057" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10V44H39V10H9Z"/><path d="M20 20V33"/><path d="M28 20V33"/><path d="M4 10H44"/><path d="M16 10L19.289 4H28.7771L32 10H16Z"/></svg>
+          </div>
+          <div style="font-size:11px;color:var(--gray-500);">Hover 触发</div>
+        </div>
+        <div class="tooltip-group">
+          <div class="tooltip-box" style="max-width:180px;white-space:normal;text-align:center;line-height:1.5;">多行 Tooltip，超出最大宽度后自动换行</div>
+          <div class="tooltip-target">
+            <!-- IconPark: info -->
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="#495057" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="M24 11V25"/><path d="M24 33V35"/></svg>
+          </div>
+          <div style="font-size:11px;color:var(--gray-500);">多行换行</div>
+        </div>
+      </div>
+      <div class="spec-block__body">
+        <div class="spec-block__name">规格</div>
+        <table>
+          <tbody>
+            <tr><td style="width:140px;color:var(--gray-600);">触发方式</td><td>Hover，200ms 延迟</td></tr>
+            <tr><td style="color:var(--gray-600);">背景</td><td><code>Neutral/900</code> opacity 90%，#212529</td></tr>
+            <tr><td style="color:var(--gray-600);">文字</td><td>14px / 400 / #FFFFFF</td></tr>
+            <tr><td style="color:var(--gray-600);">消失时机</td><td>鼠标移开立即消失</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">知本 Design System v1 · Tooltip · 文字提示 · 知本策研</div>
+<script src="ds-shell.js"></script>
+</body>
+</html>

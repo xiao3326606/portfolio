@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>王利民 · AI 产品体验设计师</title>
+  <meta name="description" content="王利民的个人作品集：12 年设计经验，专注 AI 应用产品体验设计、设计系统与 AI 设计工作流。" />
+  <link rel="stylesheet" href="style.css?v=20261228e" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="loader" id="loader">LOADING<span>_</span></div>
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="nav show" id="nav">
+    <nav class="nav-links">
+      <a href="#top" data-jump>王利民</a>
+      <a href="#about" data-jump>介绍</a>
+      <a href="#work" data-jump>作品</a>
+      <a href="#workflow" data-jump>AI 工作流</a>
+      <a href="#skills" data-jump>能力</a>
+      <a href="#experience" data-jump>经历</a>
+      <a href="#contact" data-jump>联系</a>
+    </nav>
+  </header>
+
+  <!-- ============ 首屏：像素肖像 ============ -->
+  <section class="hero" id="hero">
+    <div class="left">
+      <p class="hero-hello">HELLO</p>
+      <h1>王利民</h1>
+      <div class="sub"><span>AI 产品体验设计师</span><span>UI · UE · Visual</span><span>Since 2013</span></div>
+      <div class="edu-info">
+        <p>福建师范大学 · 美术学院雕塑专业 - 学士学位(全日制本科)</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn hero-contact-btn" id="heroContactBtn" type="button" data-open-contact>联系我</button>
+      </div>
+    </div>
+  </section>
+
+  <button class="scroll-guide" id="guide" type="button" aria-label="向下滚动，进入我的作品集">
+    <span class="mouse"><span class="wheel"></span></span>
+    <span class="guide-text">移动鼠标 · 与像素肖像互动<br />向下滚动 · 进入我的作品集</span>
+    <span class="chev"></span>
+  </button>
+
+  <!-- 爆散动画的滚动跑道 -->
+  <div class="runway" id="top"></div>
+
+  <main>
+    <!-- ============ 01 个人介绍 ============ -->
+    <section class="sec about" id="about">
+      <div class="wrap">
+        <div class="about-head">
+          <p class="eyebrow reveal"><span>01</span>About</p>
+          <h2 class="display reveal">让复杂的 AI 能力<br />变得<span class="holo">可信、可用、好看</span></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-main">
+            <p class="lead reveal">
+              Hi，我是一名拥有 12 年经验的产品体验设计师。从品牌视觉、运营设计，到 B 端 SaaS 与设计体系，
+              如今专注于 <strong>AI 应用产品</strong> 的体验设计——制造业场景智能体、科研助手、AI 情报系统。
+            </p>
+            <p class="lead reveal">
+              我也在用 AI 重塑设计工作流：把设计系统封装成 Skill，让 AI 生成的每一个界面都符合规范。
+            </p>
+            <div class="stats-row reveal">
+              <div class="stat-item"><b>12<sup>+</sup></b><span>年设计经验</span></div>
+              <div class="stat-item"><b>4<sup>+</sup></b><span>个 AI 应用产品</span></div>
+              <div class="stat-item"><b>10<sup>+</sup></b><span>个从 0 到 1 项目</span></div>
+              <div class="stat-item"><b>4<sup>+</sup></b><span>套设计体系 / 组件库</span></div>
+            </div>
+          </div>
+
+          <aside class="about-side">
+            <figure class="about-photo reveal">
+              <img src="about-photo.jpg" alt="王利民个人照片" />
+            </figure>
+            <ol class="path reveal">
+              <li><em>2013</em>品牌 / 平面视觉</li>
+              <li><em>2018</em>运营视觉 + C 端 UI</li>
+              <li><em>2022</em>B 端 SaaS · 设计体系</li>
+              <li class="now"><em>2025</em>AI 应用产品设计</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="solid" id="solid">
+      <!-- ============ 02 精选 AI 项目 ============ -->
+      <section class="sec" id="work">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow"><span>02</span>Selected AI Work</p>
+            <h2 class="title">精选 AI 项目</h2>
+            <p class="desc">2025 年至今，我在 AI 应用落地公司主导的三款核心产品。</p>
+          </div>
+
+          <article class="case reveal">
+            <button class="case-visual has-gallery" type="button" data-gallery="agents" aria-label="点击放大查看场景级智能体界面图集（共 5 张）">
+              <img src="assets/agents/02.jpg" alt="知本 Agents · 场景级智能体界面预览" />
+              <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">5 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
+            </button>
+            <div class="case-body">
+              <p class="case-idx">01 / 制造业 · 组织级智能体</p>
+              <h3>场景级智能体</h3>
+              <p class="case-one">基于自研企业级智能体平台「知本 Agents」，为制造企业构建并交付可在组织中自主工作的组织级智能体，像同事一样在组织中自主工作，在业务过程中沉淀专家经验。</p>
+              <ul class="tags"><li>智能任务</li><li>智能体</li><li>资源</li><li>平台管理</li></ul>
+              <dl class="case-meta"><dt>设计重点</dt><dd>智能体协作与任务流设计 · 专家经验沉淀机制 · 企业级多模块平台架构</dd></dl>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <button class="case-visual has-gallery" type="button" data-gallery="zhiyan" aria-label="点击放大查看知本智研界面图集（共 4 张）">
+              <img src="assets/zhiyan/02.jpg" alt="知本智研 · 科研助手界面预览" />
+              <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">4 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
+            </button>
+            <div class="case-body">
+              <p class="case-idx">02 / 科研助手</p>
+              <h3>知本智研</h3>
+              <p class="case-one">基于真实权威文献与可追溯引用，让科研知识的获取、理解、产出与沉淀更高效、更可信。</p>
+              <ul class="tags"><li>知识问答</li><li>知识图谱</li><li>知识库</li><li>论文润色</li></ul>
+              <dl class="case-meta"><dt>设计重点</dt><dd>引用溯源的信任设计 · 知识图谱可视化 · AI 对话与生成状态</dd></dl>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <button class="case-visual has-gallery" type="button" data-gallery="acaflow" aria-label="点击放大查看 AcaFlow 界面图集（共 4 张）">
+              <img src="assets/acaflow/04.jpg" alt="AcaFlow · AI 情报系统界面预览" />
+              <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">4 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
+            </button>
+            <div class="case-body">
+              <p class="case-idx">03 / AI 情报系统</p>
+              <h3>AcaFlow</h3>
+              <p class="case-one">面向高价值决策的 AI 情报系统，把海量论文加工成可用于研究推进的学术情报。</p>
+              <ul class="tags"><li>学术速递</li><li>领域全景</li><li>信息可视化</li></ul>
+              <dl class="case-meta"><dt>设计重点</dt><dd>高密度信息的分层阅读 · 领域结构与前沿分支的可视化 · 订阅推送</dd></dl>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 03 AI 设计工作流 ============ -->
+      <section class="sec" id="workflow">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow"><span>03</span>AI Design Workflow</p>
+            <h2 class="title">把设计规范，变成 AI 的生产力</h2>
+            <p class="desc">AI 直接生成的界面风格不一、难以落地。我先用 AI 定义一套设计系统，封装成 Skill 并托管在 GitHub，此后每一次生成都基于它——一致、可复用、可迭代。</p>
+          </div>
+
+          <ol class="flow reveal">
+            <li><b>01</b><h4>定义设计系统</h4><p>与 AI 协作梳理原则、Token、组件</p></li>
+            <li><b>02</b><h4>三层载体</h4><p>MD 规范 · CSS Token · HTML 组件</p></li>
+            <li><b>03</b><h4>封装为 Skill</h4><p>AI 可读取、可调用的设计说明</p></li>
+            <li><b>04</b><h4>GitHub 托管</h4><p>版本管理，团队共享</p></li>
+            <li><b>05</b><h4>基于 Skill 生成</h4><p>输出符合规范的界面</p></li>
+            <li class="loop"><b>↺</b><h4>走查反馈</h4><p>问题回流，规范持续迭代</p></li>
+          </ol>
+
+          <div class="files reveal">
+            <div class="file"><span>design-system.md</span><p>设计原则、用法说明——写给 AI 读的规范</p></div>
+            <div class="file"><span>tokens.css</span><p>颜色、字号、间距、圆角等 Design Token</p></div>
+            <div class="file"><span>components.html</span><p>组件示例——让 AI 照着“抄”的标准答案</p></div>
+          </div>
+
+          <div class="spec-showcase reveal">
+            <div class="spec-head">
+              <div>
+                <p class="spec-label">Live Design System</p>
+                <h3>知本 Design System · 在线设计规范</h3>
+                <p class="spec-sub">色彩、字阶、间距、基础组件与 AI 场景状态——可直接在下方窗口中点击切换浏览，或新窗口全屏查看。</p>
+              </div>
+            </div>
+            <div class="spec-window">
+              <div class="spec-bar">
+                <div class="spec-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="spec-url">design-system / index.html</span>
+                <a class="spec-open-btn" href="design-system/index.html" target="_blank" rel="noopener">全屏查看 ↗</a>
+              </div>
+              <div class="spec-stage">
+                <iframe class="spec-iframe" src="design-system/index.html" title="知本 Design System 在线规范预览" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 能力 ============ -->
+      <section class="sec" id="skills">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow"><span>04</span>Capabilities</p>
+            <h2 class="title">我能解决的问题</h2>
+          </div>
+          <div class="cards">
+            <div class="card reveal"><i>A</i><h4>AI 交互设计</h4><p>对话流、流式生成、引用溯源、失败与空状态等 AI 特有体验设计。</p></div>
+            <div class="card reveal"><i>B</i><h4>复杂系统设计</h4><p>B 端 SaaS、多角色权限、数据可视化，把复杂业务梳理清楚。</p></div>
+            <div class="card reveal"><i>C</i><h4>设计体系搭建</h4><p>PC / 移动端组件库与视觉规范，从 0 到 1 建立并持续维护。</p></div>
+            <div class="card reveal"><i>D</i><h4>AI 设计工程化</h4><p>设计系统 → Skill → AI 生成，让规范真正被执行。</p></div>
+            <div class="card reveal"><i>E</i><h4>品牌与视觉表现</h4><p>KV、插画、运营活动与发布会物料，懂品牌也懂营销。</p></div>
+            <div class="card reveal tools"><h4>常用工具</h4><p>Figma · MasterGo · Sketch · Photoshop · Illustrator · AI 生成 / 编码工具</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 更多作品 ============ -->
+      <section class="sec" id="archive">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow"><span>05</span>Archive</p>
+            <h2 class="title">更多作品</h2>
+            <p class="desc">2013–2023 年的部分项目，按类型归档。</p>
+          </div>
+          <div class="archive">
+            <div class="arc reveal">
+              <button class="arc-thumb has-gallery" type="button" data-gallery="saas" aria-label="点击放大查看 B 端 SaaS 界面与组件规范图集（共 3 张）">
+                <img src="assets/saas/01.jpg" alt="B 端 SaaS 界面预览 · 爱乐·幼与三味书屋后台" />
+                <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">3 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
+              </button>
+              <h4>B 端 SaaS</h4>
+              <p>爱乐·幼园务后台 · 三味书屋馆长 / 代理商端 · PC 端组件库与空状态规范</p>
+            </div>
+            <div class="arc reveal">
+              <button class="arc-thumb has-gallery" type="button" data-gallery="miniprogram" aria-label="点击放大查看 C 端小程序与运营活动界面图集（共 9 张）">
+                <img src="assets/miniprogram/03.jpg" alt="C 端小程序与运营活动界面预览 · 三味书屋绘本馆" />
+                <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">9 张</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
+              </button>
+              <h4>C 端小程序 · 运营活动</h4>
+              <p>三味书屋绘本馆 · 爱乐·幼 · 德汇好物商城 · 中秋 / 春节互动营销活动</p>
+            </div>
+            <div class="arc reveal">
+              <button class="arc-thumb has-gallery" type="button" data-gallery="branding" aria-label="点击放大查看运营与品牌视觉作品图集（共 22 组）">
+                <img src="assets/branding/02.jpg" alt="运营与品牌视觉作品预览 · 玖茉品牌 VI" />
+                <span class="gallery-badge"><svg class="gb-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M5 4.5V3.1C5 2.49 5.49 2 6.1 2H12.9C13.51 2 14 2.49 14 3.1V9.9C14 10.51 13.51 11 12.9 11H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="gb-count">22 组</span><span class="gb-expand"><span class="gb-expand-inner"><span class="gb-sep" aria-hidden="true">·</span>查看大图<svg class="gb-arrow" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span>
+              </button>
+              <h4>运营 / 品牌视觉</h4>
+              <p>玖茉 VI · 友邦直播间 · 上海农商行 · 逸刻 EGO · 金融海报 · 钛度黑晶发布会 · 麦子公益 · 德汇好物宣发</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 经历 ============ -->
+      <section class="sec" id="experience">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow"><span>06</span>Experience</p>
+            <h2 class="title">工作经历</h2>
+          </div>
+          <ol class="timeline">
+            <li class="reveal now"><time>2025 — 至今</time><div><h4>AI 应用落地公司 · 产品体验设计师</h4><p>知本 Agents 场景级智能体、知本智研、AcaFlow 等 AI 产品设计；搭建 AI 设计工作流。</p></div></li>
+            <li class="reveal"><time>2022.04 — 2024.12</time><div><h4>御人智能 · 高级 UI 设计师</h4><p>教育、工程、供应链等多条业务线从 0 到 1 的 UI 设计，制定 PC 与移动端组件库。</p></div></li>
+            <li class="reveal"><time>2019.12 — 2022.03</time><div><h4>德汇好物 · 高级 UI 设计师 / 运营视觉</h4><p>生鲜商城小程序 B / C 端从 0 到 1 设计，建立商城运营视觉规范。</p></div></li>
+            <li class="reveal"><time>2018.06 — 2019.12</time><div><h4>麦子金服 · UI 设计师 / 运营视觉</h4><p>财富 App 运营活动、互动小游戏与公益品牌视觉。</p></div></li>
+            <li class="reveal"><time>2016.06 — 2018.06</time><div><h4>钛度智能科技 · 资深视觉设计师</h4><p>新品发布会主视觉、电竞馆手册、VI 更新与官网商城 UI。</p></div></li>
+            <li class="reveal"><time>2013.06 — 2016.06</time><div><h4>上海硕人广告企划 · 平面视觉设计师</h4><p>地产项目品牌推广与活动主视觉。</p></div></li>
+            <li class="reveal edu"><time>2009 — 2013</time><div><h4>福建师范大学 · 美术学院</h4><p>美术学（雕塑方向）· 学士学位</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 07 联系 ============ -->
+      <section class="sec contact" id="contact">
+        <div class="wrap">
+          <p class="eyebrow reveal"><span>07</span>Contact</p>
+          <h2 class="display reveal">热爱设计，<span class="holo">更爱人。</span></h2>
+          <p class="lead reveal">如果你正在做 AI 产品，或需要一位懂设计体系、也懂 AI 的设计师，欢迎联系我。</p>
+          <div class="contact-list reveal">
+            <a href="mailto:wlm17612188131@gmail.com"><span>Email</span>wlm17612188131@gmail.com</a>
+            <a href="tel:17612188131"><span>Phone</span>176 1218 8131</a>
+          </div>
+          <footer class="foot">
+            <span>© 2026 王利民</span>
+            <a href="#about" data-jump>回到顶部 ↑</a>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ 联系弹窗（微信二维码 + 手机号 + 邮箱） ============ -->
+  <div class="modal" id="contactModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="联系方式">
+    <div class="modal-backdrop" data-close-contact></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="关闭" data-close-contact>×</button>
+      <div class="qr-box">
+        <img src="wechat-qr.jpg" alt="王利民微信二维码" />
+      </div>
+      <p class="qr-tip">微信扫一扫，添加好友</p>
+      <div class="modal-rows">
+        <div class="modal-row">
+          <a href="tel:17612188131" class="modal-val">176 1218 8131</a>
+          <button class="copy-icon-btn" type="button" data-copy="17612188131" aria-label="复制手机号" title="复制手机号">
+            <svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg>
+            <svg class="icon-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>
+          </button>
+        </div>
+        <div class="modal-row">
+          <a href="mailto:wlm17612188131@gmail.com" class="modal-val">wlm17612188131@gmail.com</a>
+          <button class="copy-icon-btn" type="button" data-copy="wlm17612188131@gmail.com" aria-label="复制邮箱" title="复制邮箱">
+            <svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg>
+            <svg class="icon-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 大图画廊弹窗（左右切换多张） ============ -->
+  <div class="lightbox" id="galleryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="界面大图预览">
+    <div class="lightbox-backdrop" data-close-gallery></div>
+    <button class="lightbox-close" type="button" aria-label="关闭大图" data-close-gallery>×</button>
+    <button class="lightbox-nav prev" id="galleryPrev" type="button" aria-label="上一张">‹</button>
+    <figure class="lightbox-stage">
+      <img id="galleryImg" src="" alt="" />
+      <div class="lightbox-long" id="galleryLong" hidden></div>
+      <figcaption class="lightbox-bar">
+        <span class="lightbox-caption" id="galleryCaption"></span>
+        <span class="lightbox-count" id="galleryCount"></span>
+      </figcaption>
+      <div class="lightbox-dots" id="galleryDots"></div>
+    </figure>
+    <button class="lightbox-nav next" id="galleryNext" type="button" aria-label="下一张">›</button>
+  </div>
+
+  <script type="module" src="main.js?v=20261228"></script>
+</body>
+</html>

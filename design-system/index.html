@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知本 Design System</title>
+<style>
+  :root {
+    --brand-teal-500: #13505B;
+    --brand-teal-400: #2B727C;
+    --brand-teal-50:  #F7FBFB;
+    --brand-blue-500: #1985A1;
+    --neutral-900: #212529;
+    --neutral-700: #495057;
+    --neutral-600: #6C757D;
+    --neutral-550: #899197;
+    --neutral-400: #CED4DA;
+    --neutral-300: #DEE2E6;
+    --neutral-200: #E9ECEF;
+    --neutral-100: #F8F9FA;
+    --neutral-50:  #FCFCFC;
+    --preview-bg:  #F4F7F8;
+    --font: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius-card: 10px;
+    --shadow-s: 0px 2px 4px -1px rgba(22,50,57,0.05), 0px 1px 2px -1px rgba(22,50,57,0.04);
+    --shadow-m: 0px 8px 20px -4px rgba(22,50,57,0.10), 0px 3px 8px -3px rgba(22,50,57,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--neutral-50);
+    color: var(--neutral-900);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .header {
+    background: var(--brand-teal-500);
+  }
+
+  .header__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 48px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .header__brand {
+    font-size: 68px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.08);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .header__label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.52);
+    margin-bottom: 10px;
+  }
+
+  .header__title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .header__desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.68);
+    line-height: 1.6;
+  }
+
+  .header__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 22px;
+  }
+
+  .header__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .header__badge span {
+    color: rgba(255,255,255,0.88);
+    font-weight: 500;
+  }
+
+  /* Main */
+  .main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 48px 80px;
+  }
+
+  .section {
+    margin-bottom: 56px;
+  }
+
+  .section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section__title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--neutral-600);
+    white-space: nowrap;
+  }
+
+  .section__count {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--neutral-550);
+    background: var(--neutral-200);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .section__line {
+    flex: 1;
+    height: 1px;
+    background: var(--neutral-200);
+  }
+
+  /* Component Subgroups */
+  .subgroup {
+    margin-bottom: 36px;
+  }
+
+  .subgroup:last-child {
+    margin-bottom: 0;
+  }
+
+  .subgroup__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .subgroup__title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--neutral-700);
+  }
+
+  .subgroup__count {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--neutral-550);
+    background: var(--neutral-200);
+    padding: 0 6px;
+    height: 18px;
+    line-height: 18px;
+    border-radius: 999px;
+  }
+
+  /* Cards grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-m);
+    border-color: #BDD4DA;
+  }
+
+  .card__preview {
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--preview-bg);
+    border-bottom: 1px solid var(--neutral-200);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* Card body */
+  .card__body {
+    padding: 15px 16px 17px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .card__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card__name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--neutral-900);
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card__arrow {
+    width: 14px;
+    height: 14px;
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+
+  .card:hover .card__arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .card__desc {
+    font-size: 12px;
+    color: var(--neutral-600);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 37px;
+  }
+
+  /* ── Preview Thumbnails ── */
+  .preview-colors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 20px 26px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .preview-swatch {
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+  }
+
+  .preview-type {
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .preview-type__line {
+    background: var(--neutral-700);
+    border-radius: 2px;
+    height: 3px;
+  }
+
+  .preview-spacing {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 7px;
+    padding: 20px;
+  }
+
+  .preview-spacing__bar {
+    background: var(--brand-teal-400);
+    border-radius: 3px;
+    width: 12px;
+    opacity: 0.78;
+  }
+
+  .preview-shadows {
+    display: flex;
+    gap: 14px;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .preview-shadow__box {
+    width: 36px;
+    height: 36px;
+    background: #fff;
+    border-radius: 7px;
+    border: 1px solid rgba(22,50,57,0.05);
+  }
+
+  /* Layout mini-window */
+  .preview-layout {
+    display: flex;
+    width: 82%;
+    height: 78%;
+    border-radius: 6px;
+    border: 1px solid #DEE2E6;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(22,50,57,0.06);
+  }
+
+  .preview-layout__sidebar {
+    width: 28%;
+    background: #fff;
+    border-right: 1px solid #E9ECEF;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 6px;
+    gap: 5px;
+  }
+  .preview-layout__sb-logo { height: 5px; background: #CED4DA; border-radius: 2px; margin: 2px 3px 5px; }
+  .preview-layout__sb-switcher { height: 9px; background: #E9ECEF; border-radius: 3px; margin: 0 2px; }
+  .preview-layout__sb-nav { height: 6px; border-radius: 3px; margin: 0 3px; background: #E9ECEF; }
+  .preview-layout__sb-nav.active { background: #D9EDF1; }
+  .preview-layout__main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+  .preview-layout__tabbar {
+    height: 15px;
+    background: #fff;
+    border-bottom: 1px solid #E9ECEF;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 7px;
+    gap: 5px;
+  }
+  .preview-layout__tab { height: 5px; border-radius: 2px; background: #E9ECEF; }
+  .preview-layout__tab.active { background: #1985A1; opacity: 0.75; }
+  .preview-layout__body { flex: 1; display: flex; overflow: hidden; }
+  .preview-layout__map { flex: 1; background: #F8F9FA; }
+  .preview-layout__detail { width: 38%; background: #fff; border-left: 1px solid #E9ECEF; flex-shrink: 0; }
+
+  /* Tag preview */
+  .preview-tags {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 20px 24px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .preview-tag {
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font);
+  }
+
+  /* Empty state preview */
+  .preview-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 20px;
+  }
+
+  .preview-empty__line {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--neutral-400);
+    opacity: 0.6;
+  }
+
+  /* Animations for Spinner / Progress / Skeleton thumbnails */
+  @keyframes _spin { to { transform: rotate(360deg); } }
+  @keyframes _pg { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @keyframes _sk { 0% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  .sk-demo {
+    background: linear-gradient(90deg, #E2E7EB 25%, #F4F7F8 37%, #E2E7EB 63%);
+    background-size: 400% 100%;
+    animation: _sk 1.4s ease infinite;
+    border-radius: 3px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 12px;
+    color: var(--neutral-550);
+    border-top: 1px solid var(--neutral-200);
+    background: #fff;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .header__brand { display: none; }
+  }
+
+  @media (max-width: 720px) {
+    .header__inner { padding: 36px 24px 32px; }
+    .main { padding: 32px 24px 64px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  }
+
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header__inner">
+    <div>
+      <div class="header__label">知本策研 · AcaFlow</div>
+      <div class="header__title">知本 Design System</div>
+      <div class="header__desc">面向科研人员的科研情报产品设计规范，供设计师、产品与前端协同使用</div>
+      <div class="header__meta">
+        <div class="header__badge">版本 <span>v1.0</span></div>
+        <div class="header__badge">最后更新 <span>2026-05</span></div>
+        <div class="header__badge">Figma <span>LKS0VB3nbDu6s98eD90dDW</span></div>
+      </div>
+    </div>
+    <div class="header__brand">知本策研</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ════════ Foundation ════════ -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Foundation · 基础规范</div>
+      <span class="section__count">8</span>
+      <div class="section__line"></div>
+    </div>
+    <div class="grid">
+
+      <!-- Philosophy -->
+      <a class="card" href="pages/foundation-philosophy.html">
+        <div class="card__preview">
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; gap:8px;">
+              <div style="width:52px; height:34px; background:var(--brand-teal-500); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; color:rgba(255,255,255,0.92);">理性</div>
+              <div style="width:52px; height:34px; background:var(--brand-blue-500); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; color:rgba(255,255,255,0.92);">清晰</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <div style="width:52px; height:34px; background:var(--brand-teal-400); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; color:rgba(255,255,255,0.92);">严谨</div>
+              <div style="width:52px; height:34px; background:var(--neutral-700); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; color:rgba(255,255,255,0.92);">一致</div>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__title-row">
+            <div class="card__name">Philosophy · 设计理念</div>
+            <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="card__desc">理性、清晰、严谨、一致，知本产品的核心设计价值观</div>
+        </div>
+      </a>
+
+      <!-- Layout -->
+      <a class="card" href="pages/foundation-layout.html">
+        <div class="card__preview">
+          <div class="preview-layout">
+            <div class="preview-layout__sidebar">
+              <div class="preview-layout__sb-logo"></div>
+              <div class="preview-layout__sb-switcher"></div>
+              <div class="preview-layout__sb-nav active"></div>
+              <div class="preview-layout__sb-nav"></div>
+              <div class="preview-layout__sb-nav"></div>
+            </div>
+            <div class="preview-layout__main">
+              <div class="preview-layout__tabbar">
+                <div class="preview-layout__tab active" style="width:28px;"></div>
+                <div class="preview-layout__tab" style="width:16px;"></div>
+                <div class="preview-layout__tab" style="width:16px;"></div>
+              </div>
+              <div class="preview-layout__body">
+                <div class="preview-layout__map"></div>
+                <div class="preview-layout__detail"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__title-row">
+            <div class="card__name">Layout · 布局</div>
+            <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="card__desc">页面骨架、断点规则、侧边栏规范</div>
+        </div>
+      </a>
+
+      <!-- Colors -->
+      <a class="card" href="pages/foundation-colors.html">
+        <div class="card__preview">
+          <div class="preview-colors">
+            <div class="preview-swatch" style="background:#1985A1;"></div>
+            <div class="preview-swatch" style="background:#ADB5BD;"></div>
+            <div class="preview-swatch" style="background:#FFBE33;"></div>
+            <div class="preview-swatch" style="background:#13505B;"></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__title-row">
+            <div class="card__name">Colors · 色彩</div>
+            <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="card__desc">品牌色、功能色、中性色完整色阶</div>
+        </div>
+      </a>
+
+      <!-- Typography -->
+      <a class="card" href="pages/foundation-typography.html">
+        <div class="card__preview">
+          <div class="preview-type">
+            <div class="preview-type__line" style="width:74%; height:5px;"></div>
+            <div class="preview-type__line" style="width:56%; height:4px; opacity:0.7;"></div>
+            <div class="preview-type__line" style="width:86%; height:3px; opacity:0.5;"></div>
+            <div class="preview-type__line" style="width:68%; height:3px; opacity:0.5;"></div>
+            <div class="preview-type__line" style="width:76%; height:2px; opacity:0.35;"></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__title-row">
+            <div class="card__name">Typography · 字体</div>
+            <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="card__desc">字号 Scale、字重、行高规则</div>
+        </div>
+      </a>
+
+      <!-- Spacing -->
+      <a class="card" href="pages/foundation-spacing.html">
+        <div class="card__preview">
+          <div class="preview-spacing">
+            <div class="preview-spacing__bar" style="height:10px;"></div>
+            <div class="preview-spacing__bar" style="height:18px;"></div>
+            <div class="preview-spacing__bar" style="height:28px;"></div>
+            <div class="preview-spacing__bar" style="height:40px;"></div>
+            <div class="preview-spacing__bar" style="height:54px;"></div>
+            <div class="preview-spacing__bar" style="height:68px; opacity:0.95;"></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__title-row">
+            <div class="card__name">Spacing · 间距</div>
+            <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="card__desc">4px 基准 Scale 与语义别名</div>
+        </div>
+      </a>
+
+      <!-- Radius -->
+      <a class="card" href="pages/radius-preview.html">
+        <div class="card__preview">
+          <div style="display:flex; align-items:center; gap:9px; padding:24px;">
+            <div style="width:30px;height:30px;background:#fff;border:1.8px solid #1985A1;border-radius:4px;"></div>
+            <div style="width:30px;height:30px;background:#fff;border:1.8px solid #1985A1;border-radius:8px;"></div>
+            <div style="width:30px;height:30px;background:#fff;border:1.8px solid #1985A1;border-radius:11px;"></div>
+            <div style="width:30px;height:30px;background:#fff;border:1.8px solid #1985A1;border-radius:14px;"></div>
+            <div style="width:30px;height:30px;background:#fff;border:1.8px solid #1985A1;border-radius:18px;"></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__title-row">
+            <div class="card__name">Radius · 圆角</div>
+            <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="card__desc">7 个 token，从 4px 到 20px，含应用场景映射</div>
+        </div>
+      </a>
+
+      <!-- Shadows -->
+      <a class="card" href="pages/foundation-shadows.html">
+        <div class="card__preview">
+          <div class="preview-shadows">
+            <div class="preview-shadow__box" style="box-shadow:0px 2px 3px -1px rgba(22,50,57,0.12),0px 1px 2px -1px rgba(22,50,57,0.12);"></div>
+            <div class="preview-shadow__box" style="box-shadow:0px 4px 12px -2px rgba(22,50,57,0.12),0px 3px 6px -3px rgba(22,50,57,0.14);"></div>
+            <div class="preview-shadow__box" style="box-shadow:0px 8px 20px -2px rgba(22,50,57,0.16),0px 4px 9px -3px rgba(22,50,57,0.14);"></div>
+            <div class="preview-shadow__box" style="box-shadow:0px 12px 32px -2px rgba(24,39,75,0.20),0px 4px 14px -3px rgba(22,50,57,0.16);"></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__title-row">
+            <div class="card__name">Shadows · 阴影</div>
+            <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="card__desc">4 级阴影层次与使用场景</div>
+        </div>
+      </a>
+
+      <!-- Motion -->
+      <a class="card" href="pages/foundation-motion.html">
+        <div class="card__preview" style="gap:14px;">
+          <div style="width:36px;height:36px;background:#13505B;border-radius:7px;opacity:1;"></div>
+          <div style="width:36px;height:36px;background:#13505B;border-radius:7px;opacity:0.45;transform:scale(0.9);"></div>
+          <div style="width:36px;height:36px;background:#13505B;border-radius:7px;opacity:0.18;transform:scale(0.8);"></div>
+        </div>
+        <div class="card__body">
+          <div class="card__title-row">
+            <div class="card__name">Motion · 动效</div>
+            <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="card__desc">过渡时长与缓动函数 Token</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ════════ Components ════════ -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Components · 组件</div>
+      <span class="section__count">22</span>
+      <div class="section__line"></div>
+    </div>
+
+    <!-- Subgroup 1: 基础与导航 (4) -->
+    <div class="subgroup">
+      <div class="subgroup__header">
+        <div class="subgroup__title">基础与导航</div>
+        <span class="subgroup__count">4</span>
+      </div>
+      <div class="grid">
+
+        <!-- Button -->
+        <a class="card" href="pages/button-preview.html">
+          <div class="card__preview" style="gap:8px; padding:24px;">
+            <div style="height:34px; padding:0 18px; background:#212529; border-radius:6px; display:flex; align-items:center; font-size:13px; font-weight:500; color:#fff;">确认</div>
+            <div style="height:34px; padding:0 18px; background:#E9ECEF; border-radius:6px; display:flex; align-items:center; font-size:13px; color:#495057;">取消</div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Button · 按钮</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">6 种类型 × 3 尺寸 × 4 状态，含图标与加载态</div>
+          </div>
+        </a>
+
+        <!-- Link -->
+        <a class="card" href="pages/link-preview.html">
+          <div class="card__preview" style="padding:20px 26px;">
+            <div style="font-size:13px; color:#212529; line-height:1.65;">
+              该研究详见
+              <span style="color:#1985A1;">原始论文</span>，
+              团队通过
+              <span style="color:#1985A1; text-decoration:underline; text-underline-offset:2px;">随机对照试验</span>
+              验证假设。
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Link · 链接</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">内联跳转，Brand/Blue 色阶，悬停出现下划线</div>
+          </div>
+        </a>
+
+        <!-- Tabs -->
+        <a class="card" href="pages/tab-preview.html">
+          <div class="card__preview" style="align-items:flex-end; padding:0 24px 28px;">
+            <div style="width:100%; border-bottom:1px solid #DEE2E6; display:flex; justify-content:center;">
+              <div style="height:34px; padding:0 14px; display:flex; align-items:center; font-size:13px; color:#899197;">概览</div>
+              <div style="height:34px; padding:0 14px; display:flex; align-items:center; font-size:13px; font-weight:500; color:#1985A1; border-bottom:2px solid #1985A1; margin-bottom:-1px;">文献</div>
+              <div style="height:34px; padding:0 14px; display:flex; align-items:center; font-size:13px; color:#899197;">笔记</div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Tabs · 标签页</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">Line Tabs 导航切换 · Segment Control 视图控制</div>
+          </div>
+        </a>
+
+        <!-- Breadcrumb -->
+        <a class="card" href="pages/breadcrumb-preview.html">
+          <div class="card__preview" style="padding:24px;">
+            <div style="display:inline-flex; align-items:center; font-size:13px;">
+              <span style="color:#6C757D;">工作台</span>
+              <span style="color:#CED4DA; margin:0 7px;">/</span>
+              <span style="color:#6C757D;">文献集</span>
+              <span style="color:#CED4DA; margin:0 7px;">/</span>
+              <span style="color:#212529; font-weight:600;">文献详情</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Breadcrumb · 面包屑</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">路径导航，3 种尺寸，明确当前位置层级</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Subgroup 2: 表单输入 (5) -->
+    <div class="subgroup">
+      <div class="subgroup__header">
+        <div class="subgroup__title">表单输入</div>
+        <span class="subgroup__count">5</span>
+      </div>
+      <div class="grid">
+
+        <!-- Input -->
+        <a class="card" href="pages/input-preview.html">
+          <div class="card__preview" style="padding:24px;">
+            <div style="width:184px; height:36px; border:1px solid #CED4DA; border-radius:6px; padding:0 12px; display:flex; align-items:center; font-size:13px; color:#ADB5BD; background:#fff;">请输入关键词…</div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Input · 输入框</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">三种尺寸 · 五种状态 · 支持图标与多行文本</div>
+          </div>
+        </a>
+
+        <!-- Select -->
+        <a class="card" href="pages/select-preview.html">
+          <div class="card__preview" style="padding:16px 24px;">
+            <div style="display:flex; flex-direction:column; gap:6px; width:176px;">
+              <div style="height:30px; border:1px solid #CED4DA; border-radius:6px; background:#fff; padding:0 10px; display:flex; align-items:center; justify-content:space-between; font-size:12px; color:#899197;">
+                <span>请选择…</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ADB5BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div style="background:#fff; border:1px solid #E9ECEF; border-radius:6px; box-shadow:var(--shadow-s); overflow:hidden; font-size:11px;">
+                <div style="padding:5px 10px; background:#ECF1F2; color:#495057;">生命科学</div>
+                <div style="padding:5px 10px; background:#fff; color:#13505B; font-weight:500;">材料科学</div>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Select · 下拉选择</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">Single / Multi / Searchable · 2 尺寸 · 5 状态 · 含分组</div>
+          </div>
+        </a>
+
+        <!-- Checkbox -->
+        <a class="card" href="pages/checkbox-preview.html">
+          <div class="card__preview" style="padding:20px;">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#212529;">
+                <div style="width:16px;height:16px;border-radius:4px;background:#1985A1;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                机器学习
+              </div>
+              <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#212529;">
+                <div style="width:16px;height:16px;border-radius:4px;background:#1985A1;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M10.5 24L38.5 24" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                深度学习
+              </div>
+              <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#212529;">
+                <div style="width:16px;height:16px;border-radius:4px;border:1.5px solid #CED4DA;background:#fff;flex-shrink:0;"></div>
+                计算机视觉
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Checkbox · 复选框</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">勾选 / 半选 / 禁用，支持 Group 垂直与水平排列</div>
+          </div>
+        </a>
+
+        <!-- Radio -->
+        <a class="card" href="pages/radio-preview.html">
+          <div class="card__preview" style="padding:20px;">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#212529;">
+                <div style="width:16px;height:16px;border-radius:50%;background:#1985A1;border:1.5px solid #1985A1;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <div style="width:6px;height:6px;border-radius:50%;background:#fff;"></div>
+                </div>
+                生命科学
+              </div>
+              <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#212529;">
+                <div style="width:16px;height:16px;border-radius:50%;border:1.5px solid #CED4DA;background:#fff;flex-shrink:0;"></div>
+                材料科学
+              </div>
+              <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#212529;">
+                <div style="width:16px;height:16px;border-radius:50%;border:1.5px solid #CED4DA;background:#fff;flex-shrink:0;"></div>
+                人工智能
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Radio · 单选按钮</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">同组互斥，填充主题色 + 白色内圆，悬停 halo 圆环</div>
+          </div>
+        </a>
+
+        <!-- Toggle -->
+        <a class="card" href="pages/toggle-preview.html">
+          <div class="card__preview" style="padding:20px;">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#212529;">
+                <div style="position:relative;width:34px;height:19px;border-radius:9999px;background:#1985A1;flex-shrink:0;">
+                  <div style="position:absolute;top:2.5px;left:17px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.18);"></div>
+                </div>
+                开启
+              </div>
+              <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#212529;">
+                <div style="position:relative;width:34px;height:19px;border-radius:9999px;background:#CED4DA;flex-shrink:0;">
+                  <div style="position:absolute;top:2.5px;left:2.5px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.18);"></div>
+                </div>
+                关闭
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Toggle · 切换开关</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">布尔开关，即时生效，异步操作时 thumb 转圈等待</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Subgroup 3: 信息展示 (5) -->
+    <div class="subgroup">
+      <div class="subgroup__header">
+        <div class="subgroup__title">信息展示</div>
+        <span class="subgroup__count">5</span>
+      </div>
+      <div class="grid">
+
+        <!-- Tag -->
+        <a class="card" href="pages/tag-preview.html">
+          <div class="card__preview">
+            <div class="preview-tags">
+              <span class="preview-tag" style="background:#E6EFF1; color:#495057;">标签</span>
+              <span class="preview-tag" style="background:#fff; border:1px solid #CED4DA; color:#495057;">标签</span>
+              <span class="preview-tag" style="background:#E6EFF1; color:#2B727C;">SCI Q1</span>
+              <span class="preview-tag" style="background:#E6EFF1; color:#32913A;">已发布</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Tag · 标签</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">Subtle / Outlined / Plain 三种样式，状态与元数据标注</div>
+          </div>
+        </a>
+
+        <!-- Badge -->
+        <a class="card" href="pages/badge-preview.html">
+          <div class="card__preview" style="gap:12px;">
+            <div style="position:relative; display:inline-flex;">
+              <div style="width:32px; height:32px; background:#E2E8EB; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:15px;">🔔</div>
+              <span style="position:absolute; top:-5px; right:-5px; height:16px; min-width:16px; padding:0 4px; border-radius:9999px; background:#C0192A; font-size:11px; font-weight:600; color:#fff; display:inline-flex; align-items:center; justify-content:center; line-height:1;">3</span>
+            </div>
+            <span style="height:18px; padding:0 7px; border-radius:9999px; background:#E8FEFF; color:#1985A1; font-size:11px; font-weight:600; display:inline-flex; align-items:center;">New</span>
+            <span style="height:18px; padding:0 7px; border-radius:9999px; background:#EBFFE8; color:#4DA852; font-size:11px; font-weight:600; display:inline-flex; align-items:center;">已上线</span>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Badge · 徽标</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">Dot / Count / Label 三种形式，状态指示与计数标记</div>
+          </div>
+        </a>
+
+        <!-- Divider -->
+        <a class="card" href="pages/divider-preview.html">
+          <div class="card__preview" style="flex-direction:column; gap:12px; padding:24px 30px;">
+            <div style="height:1px; background:#DEE2E6; width:100%;"></div>
+            <div style="display:flex; align-items:center; gap:8px; width:100%;">
+              <div style="flex:1; height:1px; background:#1985A1; opacity:0.35;"></div>
+              <span style="font-size:11px; font-weight:500; color:#1985A1; white-space:nowrap;">补充推荐</span>
+              <div style="flex:1; height:1px; background:#1985A1; opacity:0.35;"></div>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:8px; font-size:11.5px; color:#899197;">
+              <span>Nature</span>
+              <span style="display:inline-block; width:1px; height:11px; background:#DEE2E6;"></span>
+              <span>2024-11</span>
+              <span style="display:inline-block; width:1px; height:11px; background:#DEE2E6;"></span>
+              <span>IF 69.5</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Divider · 分割线</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">Plain / Section 带标签 / Vertical 垂直，三种变体</div>
+          </div>
+        </a>
+
+        <!-- Empty State -->
+        <a class="card" href="pages/empty-state-preview.html">
+          <div class="card__preview">
+            <div class="preview-empty">
+              <svg width="42" height="30" viewBox="0 0 235 130" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.55;">
+                <path d="M51.1465 129.398L178.56 81.3206H144.179H111.08H0L51.1465 129.398Z" fill="#6C757D"/>
+                <path d="M232.069 26.9705L203.197 112.138L52.3242 127.863L28.7412 1.5383L175.027 4.60188L181.97 28.8851L232.069 26.9705Z" fill="white"/>
+                <path d="M52.3242 127.863L79.1882 15.7347L134.831 14.0312L141.108 30.4468L181.97 28.8851M52.3242 127.863L203.197 112.138L232.069 26.9705L181.97 28.8851M52.3242 127.863L28.7412 1.5383L175.027 4.60188L181.97 28.8851" stroke="#6C757D" stroke-width="3"/>
+                <path d="M52.4678 34.5369L52.4678 125.493L74.5822 34.0266L52.4678 34.5369Z" fill="#6C757D"/>
+              </svg>
+              <div class="preview-empty__line" style="width:64px;"></div>
+              <div class="preview-empty__line" style="width:86px;"></div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Empty State · 空状态</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">6 张插图，页面级 / 区块级 / 行内三种层级</div>
+          </div>
+        </a>
+
+        <!-- Skeleton -->
+        <a class="card" href="pages/skeleton-preview.html">
+          <div class="card__preview" style="padding:22px 26px; flex-direction:column; gap:9px; align-items:stretch;">
+            <div class="sk-demo" style="height:10px; width:100%;"></div>
+            <div class="sk-demo" style="height:8px; width:84%;"></div>
+            <div class="sk-demo" style="height:8px; width:68%;"></div>
+            <div class="sk-demo" style="height:28px; width:100%; border-radius:5px;"></div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Skeleton · 骨架屏</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">内容加载占位，shimmer 动效，Neutral/200 基础色</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Subgroup 4: 反馈与浮层 (8) -->
+    <div class="subgroup">
+      <div class="subgroup__header">
+        <div class="subgroup__title">反馈与浮层</div>
+        <span class="subgroup__count">8</span>
+      </div>
+      <div class="grid">
+
+        <!-- Toast -->
+        <a class="card" href="pages/toast-preview.html">
+          <div class="card__preview" style="padding:24px;">
+            <div style="display:inline-flex; align-items:center; gap:8px; padding:9px 14px; background:rgba(33,37,41,0.9); border-radius:8px; box-shadow:var(--shadow-s);">
+              <div style="width:15px; height:15px; border-radius:50%; background:#4DA852; flex-shrink:0;"></div>
+              <span style="font-size:12px; color:#fff; white-space:nowrap;">文献已添加到收藏夹</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Toast · 通知提示</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">简版 / 带操作版，4 种语义变体，顶部居中自动消失</div>
+          </div>
+        </a>
+
+        <!-- Alert / Banner -->
+        <a class="card" href="pages/alert-preview.html">
+          <div class="card__preview" style="padding:20px 22px;">
+            <div style="width:100%; background:#fff; border:1px solid #DEE2E6; border-radius:8px; padding:10px 12px; display:flex; align-items:flex-start; gap:8px; box-shadow:var(--shadow-s);">
+              <div style="width:15px; height:15px; border-radius:50%; background:#379FB4; flex-shrink:0; margin-top:1px;"></div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:11.5px; font-weight:500; color:#212529; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">提示标题</div>
+                <div style="font-size:10.5px; color:#6C757D; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">这是一条信息提示内容。</div>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Alert / Banner · 页面提示</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">4 种语义变体 + 中性变体，支持标题、正文、操作链接</div>
+          </div>
+        </a>
+
+        <!-- Spinner -->
+        <a class="card" href="pages/spinner-preview.html">
+          <div class="card__preview" style="padding:24px;">
+            <svg style="animation: _spin 0.8s linear infinite; display:block;" width="38" height="38" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="16.5" stroke="#106F8C" stroke-width="3" stroke-linecap="round"
+                stroke-dasharray="78 26" transform="rotate(-90 20 20)"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Spinner · 加载指示器</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">SVG 弧形旋转，Medium 24px / Large 40px，Brand/Blue/600</div>
+          </div>
+        </a>
+
+        <!-- Progress -->
+        <a class="card" href="pages/progress-preview.html">
+          <div class="card__preview" style="flex-direction:column; gap:14px; padding:24px 28px; align-items:stretch;">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; justify-content:space-between; font-size:11px; color:#6C757D;">
+                <span>正在分析论文</span><span>60%</span>
+              </div>
+              <div style="height:4px; border-radius:9999px; background:#DEE2E6; overflow:hidden;">
+                <div style="width:60%; height:100%; border-radius:9999px; background:#1985A1;"></div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="font-size:11px; color:#6C757D;">正在思考</div>
+              <div style="height:4px; border-radius:9999px; background:#DEE2E6; overflow:hidden; position:relative;">
+                <div style="width:40%;height:100%;border-radius:9999px;background:#1985A1;animation:_pg 1.4s ease-in-out infinite;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Progress · 进度条</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">Determinate 已知进度 / Indeterminate 未知进度动效</div>
+          </div>
+        </a>
+
+        <!-- Tooltip -->
+        <a class="card" href="pages/tooltip-preview.html">
+          <div class="card__preview" style="padding:20px;">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="background:rgba(33,37,41,0.9); color:#fff; font-size:11px; padding:5px 10px; border-radius:6px; white-space:nowrap;">删除该文献集</div>
+              <div style="width:1.5px; height:5px; background:#ADB5BD;"></div>
+              <div style="width:28px; height:28px; background:#E2E8EB; border-radius:6px; display:flex; align-items:center; justify-content:center;">
+                <svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="#6C757D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10V44H39V10H9Z"/><path d="M20 20V33"/><path d="M28 20V33"/><path d="M4 10H44"/><path d="M16 10L19.289 4H28.7771L32 10H16Z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Tooltip · 文字提示</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">Hover 触发，纯文字，无交互；图标说明、截断文字展开</div>
+          </div>
+        </a>
+
+        <!-- Popover -->
+        <a class="card" href="pages/popover-preview.html">
+          <div class="card__preview" style="padding:16px 24px;">
+            <div style="display:flex; flex-direction:column; align-items:flex-start;">
+              <div style="height:24px; padding:0 10px; background:#E2E8EB; border-radius:5px; display:flex; align-items:center; font-size:11px; color:#495057;">操作</div>
+              <div style="width:1.5px; height:5px; background:#CED4DA; margin-left:12px;"></div>
+              <div style="background:#fff; border:1px solid #E9ECEF; border-radius:7px; box-shadow:var(--shadow-s); padding:4px; min-width:116px;">
+                <div style="height:22px; padding:0 8px; border-radius:4px; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.04);">
+                  <div style="width:8px; height:8px; background:#ADB5BD; border-radius:2px; flex-shrink:0;"></div>
+                  <div style="height:2px; background:#495057; border-radius:2px; flex:1;"></div>
+                </div>
+                <div style="height:22px; padding:0 8px; border-radius:4px; display:flex; align-items:center; gap:6px;">
+                  <div style="width:8px; height:8px; background:#ADB5BD; border-radius:2px; flex-shrink:0;"></div>
+                  <div style="height:2px; background:#CED4DA; border-radius:2px; flex:1;"></div>
+                </div>
+                <div style="height:22px; padding:0 8px; border-radius:4px; display:flex; align-items:center; gap:6px;">
+                  <div style="width:8px; height:8px; background:#ADB5BD; border-radius:2px; flex-shrink:0;"></div>
+                  <div style="height:2px; background:#CED4DA; border-radius:2px; flex:1;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Popover · 气泡弹窗</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">锚点定位，无遮罩；操作菜单、快捷操作、补充说明</div>
+          </div>
+        </a>
+
+        <!-- Drawer -->
+        <a class="card" href="pages/drawer-preview.html">
+          <div class="card__preview" style="padding:20px;">
+            <div style="width:144px; height:82px; background:#F8F9FA; border-radius:6px; overflow:hidden; position:relative; border:1px solid #DEE2E6;">
+              <div style="position:absolute; inset:0; display:flex; flex-direction:column; gap:6px; padding:10px 8px;">
+                <div style="height:2.5px; background:#DEE2E6; border-radius:2px; width:58%;"></div>
+                <div style="height:2.5px; background:#DEE2E6; border-radius:2px; width:76%;"></div>
+                <div style="height:2.5px; background:#DEE2E6; border-radius:2px; width:46%;"></div>
+              </div>
+              <div style="position:absolute; inset:0; background:rgba(33,37,41,0.26);"></div>
+              <div style="position:absolute; right:0; top:0; bottom:0; width:58px; background:#fff; box-shadow:-3px 0 8px rgba(22,50,57,0.12); display:flex; flex-direction:column;">
+                <div style="padding:7px 8px; border-bottom:1px solid #E9ECEF;">
+                  <div style="height:2.5px; background:#495057; border-radius:2px; width:70%;"></div>
+                </div>
+                <div style="flex:1; padding:7px 8px; display:flex; flex-direction:column; gap:4px;">
+                  <div style="height:2px; background:#CED4DA; border-radius:2px;"></div>
+                  <div style="height:2px; background:#CED4DA; border-radius:2px; width:78%;"></div>
+                </div>
+                <div style="padding:5px 8px; border-top:1px solid #E9ECEF; display:flex; justify-content:flex-end;">
+                  <div style="height:10px; width:20px; background:#212529; border-radius:2px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Drawer · 抽屉</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">右侧滑入，不完全阻断；详情面板、筛选配置、属性编辑</div>
+          </div>
+        </a>
+
+        <!-- Modal -->
+        <a class="card" href="pages/modal-preview.html">
+          <div class="card__preview" style="padding:20px;">
+            <div style="width:144px; background:#fff; border:1px solid #DEE2E6; border-radius:8px; box-shadow:0px 8px 20px -4px rgba(24,39,75,0.12); overflow:hidden;">
+              <div style="height:28px; background:#F8F9FA; border-bottom:1px solid #E9ECEF; display:flex; align-items:center; padding:0 10px; justify-content:space-between;">
+                <div style="height:3px; background:#495057; border-radius:2px; width:48%;"></div>
+                <div style="width:8px; height:8px; border-radius:2px; background:#DEE2E6;"></div>
+              </div>
+              <div style="padding:10px; display:flex; flex-direction:column; gap:5px;">
+                <div style="height:2.5px; background:#CED4DA; border-radius:2px; width:90%;"></div>
+                <div style="height:2.5px; background:#CED4DA; border-radius:2px; width:72%;"></div>
+              </div>
+              <div style="padding:7px 10px; border-top:1px solid #E9ECEF; display:flex; gap:6px; justify-content:flex-end;">
+                <div style="height:14px; width:28px; border:1px solid #CED4DA; border-radius:3px;"></div>
+                <div style="height:14px; width:28px; background:#212529; border-radius:3px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__title-row">
+              <div class="card__name">Modal · 弹窗</div>
+              <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="card__desc">居中遮罩，阻断流程；确认操作、表单录入、内容预览</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

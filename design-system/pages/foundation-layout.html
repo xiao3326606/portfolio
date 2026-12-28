@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layout · 布局 · 知本 Design System</title>
+<style>
+:root {
+  --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --Neutral-900: #212529; --Neutral-800: #383E46; --Neutral-700: #495057;
+  --Neutral-600: #6C757D; --Neutral-550: #899197; --Neutral-500: #ADB5BD;
+  --Neutral-400: #CED4DA; --Neutral-300: #DEE2E6; --Neutral-200: #E9ECEF;
+  --Neutral-100: #F8F9FA; --Neutral-50: #FCFCFC; --Neutral-0: #FFFFFF;
+  --Neutral-Special: #ECF1F2;
+  --Brand-Teal-700: #163239; --Brand-Teal-600: #0F3F48; --Brand-Teal-500: #13505B;
+  --Brand-Teal-400: #2B727C; --Brand-Teal-300: #4D969D; --Brand-Teal-100: #ABDDDE;
+  --Brand-Teal-50: #F7FBFB;
+  --Brand-Blue-500: #1985A1; --Brand-Blue-400: #379FB4; --Brand-Blue-50: #E8FEFF;
+
+  --layout-sidebar-width: 220px;
+  --layout-tabbar-height: 52px;
+  --layout-toolbar-height: 52px;
+  --layout-content-max-width: 900px;
+  --layout-content-padding-x: 24px;
+  --layout-detail-panel-width: 550px;
+  --layout-detail-panel-min-width: 480px;
+  --layout-detail-panel-max-width: 70%;
+  --layout-chat-content-width: 600px;
+  --layout-chat-max-width: 660px;
+  --layout-chat-min-width: 500px;
+  --layout-chat-padding-left: 60px;
+  --layout-literature-width: 490px;
+  --layout-bp-sidebar: 600px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--Neutral-50); color: var(--Neutral-900); }
+
+/* ── Page header ── */
+.page-header { background: var(--Brand-Teal-700); padding: 32px 48px 28px; color: #fff; }
+.header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 16px; }
+.header__back:hover { color: rgba(255,255,255,0.8); }
+.page-header__label { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+.page-header__title { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+.page-header__desc { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+/* ── Simulator controls bar ── */
+.sim-controls {
+  background: var(--Neutral-0);
+  border-bottom: 1px solid var(--Neutral-200);
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.tab-bar { display: flex; gap: 2px; background: var(--Neutral-200); border-radius: 6px; padding: 3px; }
+.tab-btn { padding: 5px 14px; font-size: 12px; border: none; background: none; cursor: pointer; border-radius: 4px; color: var(--Neutral-600); font-family: var(--font); transition: all 0.15s; white-space: nowrap; }
+.tab-btn.active { background: var(--Neutral-0); color: var(--Neutral-900); box-shadow: 0 1px 3px rgba(33,37,41,0.10); }
+.slider-group { display: flex; align-items: center; gap: 10px; }
+.slider-label { font-size: 11px; color: var(--Neutral-600); white-space: nowrap; }
+.width-slider { width: 260px; accent-color: var(--Brand-Teal-400); cursor: pointer; }
+.width-value { font-size: 12px; font-family: monospace; color: var(--Brand-Teal-500); min-width: 52px; }
+.bp-status { font-size: 11px; padding: 3px 10px; border-radius: 10px; background: var(--Neutral-100); color: var(--Neutral-600); border: 1px solid var(--Neutral-300); white-space: nowrap; }
+.bp-status.warn { background: var(--Brand-Teal-50); color: var(--Brand-Teal-500); border-color: var(--Brand-Teal-100); }
+
+/* ── Simulator stage ── */
+.sim-stage {
+  padding: 24px 32px;
+  min-height: 680px;
+  overflow-x: auto;
+  display: flex;
+  align-items: flex-start;
+  background: var(--Neutral-100);
+}
+
+/* ── Viewport frame ── */
+.viewport-outer {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.07);
+  flex-shrink: 0;
+  transition: width 0.05s;
+}
+.viewport-chrome {
+  background: #2a2a2a;
+  border-bottom: 1px solid #3a3a3a;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chrome-dot { width: 10px; height: 10px; border-radius: 50%; }
+.chrome-bar { flex: 1; background: #1e1e1e; border-radius: 4px; height: 22px; display: flex; align-items: center; padding: 0 10px; font-size: 10px; color: #666; border: 1px solid #333; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Mock shell ── */
+.mock-shell { display: flex; overflow: hidden; background: var(--Neutral-50); }
+
+/* ── Sidebar (real product sidebar) ── */
+.mock-sidebar {
+  flex-shrink: 0;
+  background: var(--Neutral-0);
+  border-right: 1px solid var(--Neutral-200);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.22s ease, flex-basis 0.22s ease;
+}
+.mock-sidebar.collapsed { width: 0 !important; flex-basis: 0 !important; overflow: hidden; }
+
+/* Sidebar header */
+.rsb-header { height: 77px; padding: 32px 24px 16px; display: flex; align-items: center; flex-shrink: 0; }
+.rsb-logo-btn { flex: 1; min-width: 0; background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 0; overflow: hidden; }
+.rsb-logo-text { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: #040000; white-space: nowrap; }
+.rsb-collapse-btn { width: 24px; height: 24px; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--Neutral-500); flex-shrink: 0; border-radius: 4px; }
+.rsb-collapse-btn:hover { background: var(--Neutral-100); }
+
+/* Module switcher */
+.rsb-module-switcher { margin: 0 12px; padding: 4px; background: var(--Neutral-200); border-radius: 6px; display: flex; gap: 2px; flex-shrink: 0; }
+.rsb-module-tab { flex: 1; height: 32px; border-radius: 4px; border: none; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0; color: var(--Neutral-550); font-size: 14px; font-weight: 500; padding: 0 10px; transition: background 0.25s, color 0.25s; font-family: var(--font); }
+.rsb-module-tab.active { background: var(--Neutral-0); box-shadow: 0 1px 3px rgba(33,37,41,0.10), 0 1px 1px rgba(33,37,41,0.06); color: var(--Neutral-900); gap: 6px; }
+.rsb-tab-label { font-size: 14px; font-weight: 500; white-space: nowrap; }
+
+/* Nav sections */
+.rsb-nav { flex: 1; padding: 16px 12px 24px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; min-height: 0; }
+.rsb-cross-nav { padding: 16px 12px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--Neutral-200); flex-shrink: 0; }
+
+/* Nav item */
+.rsb-nav-item { width: 100%; min-height: 40px; padding: 8px 20px; border-radius: 6px; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 24px; color: var(--Neutral-700); font-family: var(--font); text-align: left; transition: background-color 0.2s ease, color 0.2s ease; }
+.rsb-nav-item:hover { background: var(--Neutral-100); color: var(--Neutral-900); }
+.rsb-nav-item.active { background: var(--Neutral-Special); color: var(--Brand-Blue-500); font-weight: 500; }
+.rsb-nav-item.active svg { color: var(--Brand-Blue-500); }
+
+/* Avatar area */
+.rsb-avatar-area { padding: 8px 8px 12px; border-top: 1px solid var(--Neutral-200); flex-shrink: 0; }
+.rsb-userbox { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; cursor: pointer; transition: background 0.18s; }
+.rsb-userbox:hover { background: rgba(0,0,0,0.04); }
+.rsb-avatar { width: 40px; height: 40px; background: #2a2a28; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; flex-shrink: 0; }
+.rsb-user-info { flex: 1; min-width: 0; overflow: hidden; }
+.rsb-user-name { font-size: 14px; font-weight: 600; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rsb-user-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.rsb-icon-btn { width: 32px; height: 32px; background: var(--Neutral-0); border: 1px solid #e5e5e5; border-radius: 8px; color: #555; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.rsb-chevron-btn { width: 20px; height: 32px; background: transparent; border: none; color: var(--Neutral-550); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+/* Hamburger (visible when sidebar collapsed) */
+.hamburger-btn {
+  display: none;
+  width: 28px; height: 28px; align-items: center; justify-content: center;
+  border-radius: 4px; cursor: pointer; margin-right: 6px;
+  border: 1px solid var(--Neutral-200); background: var(--Neutral-100);
+  flex-shrink: 0;
+}
+.hamburger-btn .hb { display: block; width: 12px; height: 1.5px; background: var(--Neutral-700); margin: 2px auto; border-radius: 1px; }
+/* ── 全景 顶部栏（与线上产品结构一致） ── */
+.hamburger-btn-abs {
+  display: none;
+  position: absolute;
+  left: 20px;
+  top: 12px;
+  z-index: 10;
+  width: 28px; height: 28px; align-items: center; justify-content: center;
+  border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--Neutral-200); background: var(--Neutral-100);
+}
+.mock-header-primary { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.mock-header-spacer { flex: 1; min-width: 0; }
+.mock-header-gen-info { font-size: 11px; color: var(--Neutral-550); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex-shrink: 1; }
+.mock-header-title { font-size: 13px; font-weight: 500; color: var(--Neutral-800); white-space: nowrap; }
+
+/* ── Main area ── */
+.mock-main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--Neutral-50); position: relative; }
+
+/* ── Tabbar ── */
+.mock-tabbar {
+  height: var(--layout-tabbar-height);
+  background: var(--Neutral-0);
+  border-bottom: 1px solid var(--Neutral-200);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.mock-tab { height: 28px; padding: 0 12px; border-radius: 4px; font-size: 12px; display: flex; align-items: center; color: var(--Neutral-600); cursor: pointer; white-space: nowrap; }
+.mock-tab.active.blue { background: var(--Brand-Blue-50); color: var(--Brand-Blue-500); font-weight: 500; }
+.mock-tab.active.teal { background: var(--Brand-Teal-50); color: var(--Brand-Teal-500); font-weight: 500; }
+.tab-sep { width: 1px; height: 14px; background: var(--Neutral-200); margin: 0 2px; }
+
+/* ── Toolbar (会研) ── */
+.mock-toolbar {
+  height: var(--layout-toolbar-height);
+  background: var(--Neutral-0);
+  border-bottom: 1px solid var(--Neutral-200);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 12px; flex-shrink: 0;
+}
+.toolbar-question { flex: 1; font-size: 14px; color: var(--Neutral-900); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.toolbar-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.toolbar-btn { height: 28px; padding: 0 10px; border-radius: 4px; font-size: 11px; border: 1px solid var(--Neutral-300); background: var(--Neutral-0); color: var(--Neutral-700); cursor: pointer; white-space: nowrap; }
+.lit-toggle-btn { display: none; height: 28px; padding: 0 10px; border-radius: 4px; font-size: 11px; border: 1px solid var(--Brand-Teal-300); background: var(--Brand-Teal-50); color: var(--Brand-Teal-500); cursor: pointer; }
+
+/* ── 速递 content ── */
+.content-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.content-inner { margin: 0 auto; max-width: var(--layout-content-max-width); padding: 28px var(--layout-content-padding-x) 40px; }
+.feed-title { font-size: 20px; font-weight: 600; margin-bottom: 3px; }
+.feed-date { font-size: 11px; color: var(--Neutral-550); margin-bottom: 20px; }
+.feed-section { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--Neutral-550); margin-bottom: 8px; }
+.feed-card { background: var(--Neutral-0); border: 1px solid var(--Neutral-200); border-radius: 10px; padding: 16px; margin-bottom: 10px; }
+.feed-card-title { font-size: 13px; font-weight: 500; margin-bottom: 5px; line-height: 1.5; }
+.feed-card-abstract { font-size: 12px; color: var(--Neutral-700); line-height: 1.7; margin-bottom: 8px; }
+.feed-card-meta { display: flex; gap: 10px; font-size: 10px; color: var(--Neutral-550); }
+.feed-tag { display: inline-block; padding: 1px 7px; background: var(--Brand-Blue-50); color: var(--Brand-Blue-500); border-radius: 8px; font-size: 10px; margin-right: 4px; margin-bottom: 6px; }
+.width-ruler { position: sticky; top: 0; z-index: 10; background: rgba(25,133,161,0.06); border-bottom: 1px dashed rgba(25,133,161,0.25); padding: 4px var(--layout-content-padding-x); font-size: 10px; color: var(--Brand-Blue-500); display: flex; justify-content: space-between; }
+
+/* ── 全景 ── */
+.panorama-wrap { flex: 1; display: flex; overflow: hidden; min-width: 0; }
+.map-area { flex: 1; background: var(--Neutral-100); position: relative; overflow: hidden; min-width: 0; }
+.map-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--Neutral-200) 1px, transparent 1px), linear-gradient(90deg, var(--Neutral-200) 1px, transparent 1px); background-size: 36px 36px; opacity: 0.6; }
+.map-node { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #fff; font-weight: 600; }
+.map-node.mn-main { width: 54px; height: 54px; background: var(--Brand-Teal-500); left: 38%; top: 32%; }
+.map-node.mn-sub { width: 36px; height: 36px; background: var(--Brand-Teal-400); }
+.map-node.mn-1 { left: 58%; top: 22%; }
+.map-node.mn-2 { left: 20%; top: 48%; }
+.map-node.mn-3 { left: 60%; top: 58%; }
+.map-too-narrow { display: none; position: absolute; inset: 0; background: rgba(22,50,57,0.08); align-items: center; justify-content: center; font-size: 12px; color: var(--Brand-Teal-500); }
+.detail-panel { flex-shrink: 0; width: var(--layout-detail-panel-width); background: var(--Neutral-0); border-left: 1px solid var(--Neutral-200); box-shadow: -4px 0 16px rgba(22,50,57,0.07); display: flex; flex-direction: column; overflow: hidden; }
+.detail-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--Neutral-200); flex-shrink: 0; }
+.detail-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.detail-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.detail-tag { padding: 2px 9px; background: var(--Brand-Teal-50); color: var(--Brand-Teal-500); border-radius: 8px; font-size: 10px; }
+.detail-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+.detail-sec { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: var(--Neutral-600); margin-bottom: 8px; margin-top: 14px; }
+.detail-sec:first-child { margin-top: 0; }
+.detail-text { font-size: 12px; color: var(--Neutral-700); line-height: 1.7; margin-bottom: 6px; }
+.detail-ref { display: flex; gap: 7px; padding: 7px 0; border-bottom: 1px solid var(--Neutral-200); }
+.detail-ref-num { width: 18px; height: 18px; background: var(--Brand-Teal-100); color: var(--Brand-Teal-500); border-radius: 3px; font-size: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.detail-ref-text { font-size: 11px; color: var(--Neutral-700); line-height: 1.5; }
+.detail-width-label { display: flex; align-items: center; padding: 6px 20px; background: rgba(19,80,91,0.06); border-top: 1px solid var(--Neutral-200); font-size: 10px; color: var(--Brand-Teal-500); font-family: monospace; flex-shrink: 0; }
+
+/* ── 会研 ── */
+.huiyan-body { flex: 1; display: flex; overflow: hidden; min-width: 0; }
+.qa-panel { display: flex; flex-direction: column; overflow: hidden; background: var(--Neutral-0); border-right: 1px solid var(--Neutral-200); flex: 1; min-width: var(--layout-chat-min-width); }
+.qa-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.qa-inner { padding: 20px var(--layout-chat-padding-left) 20px; }
+.qa-inner-constrained { max-width: var(--layout-chat-max-width); }
+.qa-ai-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: var(--Brand-Blue-500); background: var(--Brand-Blue-50); padding: 2px 8px; border-radius: 8px; margin-bottom: 14px; }
+.qa-h { font-size: 14px; font-weight: 600; margin: 16px 0 7px; }
+.qa-p { font-size: 14px; color: var(--Neutral-700); line-height: 1.75; margin-bottom: 8px; }
+.qa-li { display: flex; gap: 7px; margin-bottom: 5px; }
+.qa-li-dot { width: 5px; height: 5px; background: var(--Brand-Teal-400); border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+.qa-li-text { font-size: 13px; color: var(--Neutral-700); line-height: 1.7; }
+.qa-ref { display: inline-block; width: 15px; height: 15px; background: var(--Brand-Blue-50); color: var(--Brand-Blue-500); border-radius: 2px; font-size: 9px; text-align: center; line-height: 15px; font-weight: 700; vertical-align: middle; margin: 0 1px; }
+.qa-divider { height: 1px; background: var(--Neutral-200); margin: 16px 0; }
+.qa-input-wrap { border-top: 1px solid var(--Neutral-200); padding: 10px var(--layout-chat-padding-left); flex-shrink: 0; }
+.qa-input { width: 100%; max-width: var(--layout-chat-max-width); height: 34px; border: 1px solid var(--Neutral-300); border-radius: 5px; padding: 0 10px; font-size: 12px; color: var(--Neutral-550); background: var(--Neutral-100); font-family: var(--font); display: flex; align-items: center; }
+.lit-panel { flex-shrink: 0; width: var(--layout-literature-width); display: flex; flex-direction: column; overflow: hidden; background: var(--Neutral-100); border-left: 1px solid var(--Neutral-200); transition: width 0.22s ease, opacity 0.22s ease; }
+.lit-panel.hidden { width: 0 !important; opacity: 0; overflow: hidden; border: none; }
+.lit-header { height: 44px; padding: 0 14px; border-bottom: 1px solid var(--Neutral-200); display: flex; align-items: center; justify-content: space-between; background: var(--Neutral-0); flex-shrink: 0; }
+.lit-header-title { font-size: 12px; font-weight: 500; }
+.lit-header-count { font-size: 10px; color: var(--Neutral-600); }
+.lit-list { flex: 1; overflow-y: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+.lit-item { background: var(--Neutral-0); border: 1px solid var(--Neutral-200); border-radius: 5px; padding: 9px 10px; cursor: pointer; }
+.lit-item.cited { border-color: var(--Brand-Teal-300); }
+.lit-num { width: 16px; height: 16px; background: var(--Brand-Teal-100); color: var(--Brand-Teal-500); border-radius: 2px; font-size: 9px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-right: 5px; vertical-align: middle; }
+.lit-title { font-size: 11px; font-weight: 500; margin-bottom: 3px; line-height: 1.4; }
+.lit-meta { font-size: 10px; color: var(--Neutral-550); }
+.lit-footer { border-top: 1px solid var(--Neutral-200); padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; background: var(--Neutral-0); flex-shrink: 0; }
+.lit-footer-count { font-size: 11px; color: var(--Neutral-600); }
+.lit-btn { height: 26px; padding: 0 10px; border-radius: 4px; font-size: 11px; cursor: pointer; }
+.lit-btn.primary { background: var(--Brand-Teal-500); color: #fff; border: none; }
+.lit-btn.ghost { background: none; border: 1px solid var(--Neutral-300); color: var(--Neutral-700); }
+
+/* ── Doc section (light) ── */
+.doc-section { background: var(--Neutral-0); padding: 48px 0 80px; border-top: 1px solid var(--Neutral-200); }
+.doc-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+.section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--Neutral-550); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--Neutral-200); }
+.section-h2 { font-size: 18px; font-weight: 600; color: var(--Neutral-900); margin-bottom: 6px; }
+.section-desc { font-size: 13px; color: var(--Neutral-600); margin-bottom: 28px; }
+
+.token-table { width: 100%; border-collapse: collapse; border: 1px solid var(--Neutral-200); border-radius: 8px; overflow: hidden; }
+.token-table th { background: var(--Neutral-100); padding: 8px 14px; text-align: left; font-size: 10px; font-weight: 600; color: var(--Neutral-600); letter-spacing: 0.05em; border-bottom: 1px solid var(--Neutral-200); }
+.token-table td { padding: 9px 14px; font-size: 12px; border-bottom: 1px solid var(--Neutral-200); color: var(--Neutral-700); }
+.token-table tr:last-child td { border-bottom: none; }
+.token-table td:first-child { font-family: monospace; color: var(--Brand-Teal-500); font-size: 11px; }
+.token-table td:nth-child(2) { font-family: monospace; color: var(--Neutral-900); font-size: 11px; }
+.group-label td { background: var(--Neutral-50); font-size: 10px; font-weight: 600; color: var(--Neutral-600); letter-spacing: 0.06em; padding: 6px 14px; border-bottom: 1px solid var(--Neutral-200); }
+.bp-table { width: 100%; border-collapse: collapse; border: 1px solid var(--Neutral-200); border-radius: 8px; overflow: hidden; margin-top: 20px; }
+.bp-table th { background: var(--Neutral-100); padding: 8px 14px; text-align: left; font-size: 10px; font-weight: 600; color: var(--Neutral-600); letter-spacing: 0.05em; border-bottom: 1px solid var(--Neutral-200); }
+.bp-table td { padding: 10px 14px; font-size: 12px; border-bottom: 1px solid var(--Neutral-200); color: var(--Neutral-700); vertical-align: top; line-height: 1.6; }
+.bp-table tr:last-child td { border-bottom: none; }
+.bp-table td:first-child { font-family: monospace; color: var(--Brand-Blue-500); white-space: nowrap; font-weight: 600; }
+
+/* ── Sidebar Spec section ── */
+.sidebar-spec { background: var(--Neutral-50); padding: 56px 0 80px; border-top: 1px solid var(--Neutral-200); }
+.spec-grid { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
+
+/* Sidebar demo (exact replica) */
+.sb-demo { width: 220px; flex-shrink: 0; background: var(--Neutral-0); border: 1px solid var(--Neutral-200); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+
+/* States showcase */
+.states-row { display: flex; gap: 0; border: 1px solid var(--Neutral-200); border-radius: 8px; overflow: hidden; background: var(--Neutral-0); }
+.state-col { flex: 1; padding: 16px 12px 20px; border-right: 1px solid var(--Neutral-200); }
+.state-col:last-child { border-right: none; }
+.state-title { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; color: var(--Neutral-550); margin-bottom: 12px; }
+.state-item { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 8px 20px; border-radius: 6px; font-size: 14px; font-family: var(--font); }
+.state-item.s-default { color: var(--Neutral-700); background: transparent; }
+.state-item.s-hover { color: var(--Neutral-900); background: var(--Neutral-100); }
+.state-item.s-active { color: var(--Brand-Blue-500); background: var(--Neutral-Special); font-weight: 500; }
+
+/* Spec table (sidebar) */
+.sb-spec-table { width: 100%; border-collapse: collapse; border: 1px solid var(--Neutral-200); border-radius: 8px; overflow: hidden; margin-top: 32px; }
+.sb-spec-table th { background: var(--Neutral-100); padding: 8px 14px; text-align: left; font-size: 10px; font-weight: 600; color: var(--Neutral-600); letter-spacing: 0.05em; border-bottom: 1px solid var(--Neutral-200); }
+.sb-spec-table td { padding: 10px 14px; font-size: 12px; border-bottom: 1px solid var(--Neutral-200); color: var(--Neutral-700); vertical-align: top; line-height: 1.6; }
+.sb-spec-table tr:last-child td { border-bottom: none; }
+.sb-spec-table td:first-child { font-weight: 500; color: var(--Neutral-900); white-space: nowrap; width: 160px; }
+.sb-spec-table td:nth-child(2) { font-family: monospace; font-size: 11px; color: var(--Brand-Teal-500); width: 200px; }
+.sb-group td { background: var(--Neutral-50); font-size: 10px; font-weight: 600; color: var(--Neutral-600); letter-spacing: 0.06em; padding: 6px 14px; border-bottom: 1px solid var(--Neutral-200); }
+
+.sk-panel { margin: 0 auto; }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Foundation · 基础规范</div>
+  <h1 class="ds-page-header__title">Layout · 布局</h1>
+  <p class="ds-page-header__desc">页面骨架结构 · 断点规则 · 视口响应行为 · 侧边栏规范</p>
+</header>
+
+<!-- ── Simulator controls ── -->
+<div class="sim-controls" data-toc="交互模拟器">
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchSkeleton('suidi')">骨架 A · 速递</button>
+    <button class="tab-btn" onclick="switchSkeleton('quanjing')">骨架 B · 全景</button>
+    <button class="tab-btn" onclick="switchSkeleton('huiyan')">骨架 C · 会研</button>
+  </div>
+  <div class="slider-group">
+    <span class="slider-label">视口宽度</span>
+    <input class="width-slider" type="range" min="500" max="1600" value="1440" id="vpSlider" oninput="updateWidth(this.value)">
+    <span class="width-value" id="vpValue">1440px</span>
+  </div>
+  <span class="bp-status" id="bpStatus">全局 · 侧边栏展开</span>
+</div>
+
+<!-- ── Simulator stage ── -->
+<div class="sim-stage">
+
+  <!-- 速递 -->
+  <div id="sk-suidi" class="sk-panel" style="position:relative;">
+    <div class="viewport-outer" id="vp-suidi" style="width:1440px">
+      <div class="viewport-chrome">
+        <div class="chrome-dot" style="background:#FF5F57"></div>
+        <div class="chrome-dot" style="background:#FEBC2E"></div>
+        <div class="chrome-dot" style="background:#28C840"></div>
+        <div class="chrome-bar">acaflow.zhibenai.com / 速递 · 今日</div>
+      </div>
+      <div class="mock-shell" style="height:600px;">
+        <!-- Real sidebar -->
+        <div class="mock-sidebar" id="sb-suidi" style="width:220px;flex-basis:220px;">
+          <div class="rsb-header">
+            <button class="rsb-logo-btn"><span class="rsb-logo-text">AcaFlow</span></button>
+            <button class="rsb-collapse-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+          </div>
+          <div class="rsb-module-switcher">
+            <button class="rsb-module-tab active">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M43 5L29.7 43L22.1 25.9L5 18.3L43 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M43.0001 5L22.1001 25.9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="rsb-tab-label">速递</span>
+            </button>
+            <button class="rsb-module-tab">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="3" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="13" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="27" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M27 28H35M27 35H35M27 13H35M27 20H35" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <nav class="rsb-nav">
+            <button class="rsb-nav-item active">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M5 7C5 5.34315 6.34315 4 8 4H32C33.6569 4 35 5.34315 35 7V44H8C6.34315 44 5 42.6569 5 41V7Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M35 24C35 22.8954 35.8954 22 37 22H41C42.1046 22 43 22.8954 43 24V41C43 42.6569 41.6569 44 40 44H35V24Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 12H19" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19H23" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>今日</span>
+            </button>
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M5.81836 6.72729V14H13.0911" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 24C4 35.0457 12.9543 44 24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C16.598 4 10.1351 8.02111 6.67677 13.9981" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.005 12L24.0038 24.0088L32.4832 32.4882" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>历史</span>
+            </button>
+          </nav>
+          <div class="rsb-cross-nav">
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M37 16C39.7614 16 42 13.7614 42 11C42 8.23858 39.7614 6 37 6C34.2386 6 32 8.23858 32 11C32 13.7614 34.2386 16 37 16Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 42C13.7614 42 16 39.7614 16 37C16 34.2386 13.7614 32 11 32C8.23858 32 6 34.2386 6 37C6 39.7614 8.23858 42 11 42Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M37 16V35.5042C37 39.0917 34.0917 42 30.5042 42C26.9166 42 24.0083 39.0917 24.0083 35.5042V12.5042C24.0083 8.91201 21.0963 6 17.5042 6C13.912 6 11 8.91201 11 12.5042L11 32" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>看过的</span>
+            </button>
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M23.9986 5L17.8856 17.4776L4 19.4911L14.0589 29.3251L11.6544 43L23.9986 36.4192L36.3454 43L33.9586 29.3251L44 19.4911L30.1913 17.4776L23.9986 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+              <span>收藏</span>
+            </button>
+          </div>
+          <div class="rsb-avatar-area">
+            <div class="rsb-userbox">
+              <div class="rsb-avatar">知</div>
+              <div class="rsb-user-info"><div class="rsb-user-name">账号昵称</div></div>
+              <div class="rsb-user-actions">
+                <button class="rsb-icon-btn">
+                  <svg width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M6 24.0083V42H42V24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 23L24 32L15 23" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.9917 6V32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="rsb-chevron-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-main">
+          <div class="mock-tabbar">
+            <div class="hamburger-btn" id="hb-suidi"><span class="hb"></span><span class="hb"></span><span class="hb"></span></div>
+            <div class="mock-tab active blue">今日速递</div>
+            <div class="tab-sep"></div>
+            <div class="mock-tab">精选</div>
+            <div class="mock-tab">收藏</div>
+          </div>
+          <div class="content-scroll">
+            <div class="content-inner">
+              <div class="width-ruler">
+                <span>← max-width: 900px · padding-x: 24px</span>
+                <span id="ruler-suidi">有效内容宽: 852px</span>
+              </div>
+              <div style="height:14px"></div>
+              <div class="feed-title">今日速递</div>
+              <div class="feed-date">2026年5月15日 · 共 24 篇</div>
+              <div class="feed-section">AI 药物发现</div>
+              <div class="feed-card">
+                <div><span class="feed-tag">Cell</span><span class="feed-tag">IF 45.5</span></div>
+                <div class="feed-card-title">Adipose tissue fatty acid composition changes in NAFLD: a hepatic pathophysiology study</div>
+                <div class="feed-card-abstract">通过对2,450例样本的纵向分析，研究发现饮食脂肪酸构成改变对非酒精性脂肪肝的发生有显著预测作用，但通常需要合并能量过剩与胰岛素抵抗等代谢背景……</div>
+                <div class="feed-card-meta"><span>Gentile, C.L. et al.</span><span>JCR Q1</span><span>引用 312</span></div>
+              </div>
+              <div class="feed-card">
+                <div><span class="feed-tag">Nature Medicine</span></div>
+                <div class="feed-card-title">Large language model reasoning in biomedical knowledge graph navigation</div>
+                <div class="feed-card-abstract">基于图神经网络与大语言模型的联合推理框架在生物医学知识图谱导航任务上超越了此前所有 SOTA 方法，在药靶预测准确率上提升 23.4%……</div>
+                <div class="feed-card-meta"><span>Wang, Y. et al.</span><span>JCR Q1</span><span>引用 87</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全景 -->
+  <div id="sk-quanjing" class="sk-panel" style="display:none;position:relative;">
+    <div class="viewport-outer" id="vp-quanjing" style="width:1440px">
+      <div class="viewport-chrome">
+        <div class="chrome-dot" style="background:#FF5F57"></div>
+        <div class="chrome-dot" style="background:#FEBC2E"></div>
+        <div class="chrome-dot" style="background:#28C840"></div>
+        <div class="chrome-bar">acaflow.zhibenai.com / 全景地图</div>
+      </div>
+      <div class="mock-shell" style="height:600px;">
+        <div class="mock-sidebar" id="sb-quanjing" style="width:220px;flex-basis:220px;">
+          <div class="rsb-header">
+            <button class="rsb-logo-btn"><span class="rsb-logo-text">AcaFlow</span></button>
+            <button class="rsb-collapse-btn" onclick="toggleQuanjingCollapse()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+          </div>
+          <div class="rsb-module-switcher">
+            <button class="rsb-module-tab">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M43 5L29.7 43L22.1 25.9L5 18.3L43 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M43.0001 5L22.1001 25.9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="rsb-module-tab active">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="3" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="13" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="27" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M27 28H35M27 35H35M27 13H35M27 20H35" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="rsb-tab-label">全景</span>
+            </button>
+          </div>
+          <nav class="rsb-nav">
+            <button class="rsb-nav-item active">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="3" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="13" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="27" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M27 28H35M27 35H35M27 13H35M27 20H35" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>AI 药物发现</span>
+            </button>
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="3" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="13" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="27" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M27 28H35M27 35H35M27 13H35M27 20H35" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>大模型推理</span>
+            </button>
+          </nav>
+          <div class="rsb-cross-nav">
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M37 16C39.7614 16 42 13.7614 42 11C42 8.23858 39.7614 6 37 6C34.2386 6 32 8.23858 32 11C32 13.7614 34.2386 16 37 16Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 42C13.7614 42 16 39.7614 16 37C16 34.2386 13.7614 32 11 32C8.23858 32 6 34.2386 6 37C6 39.7614 8.23858 42 11 42Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M37 16V35.5042C37 39.0917 34.0917 42 30.5042 42C26.9166 42 24.0083 39.0917 24.0083 35.5042V12.5042C24.0083 8.91201 21.0963 6 17.5042 6C13.912 6 11 8.91201 11 12.5042L11 32" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>看过的</span>
+            </button>
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M23.9986 5L17.8856 17.4776L4 19.4911L14.0589 29.3251L11.6544 43L23.9986 36.4192L36.3454 43L33.9586 29.3251L44 19.4911L30.1913 17.4776L23.9986 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+              <span>收藏</span>
+            </button>
+          </div>
+          <div class="rsb-avatar-area">
+            <div class="rsb-userbox">
+              <div class="rsb-avatar">知</div>
+              <div class="rsb-user-info"><div class="rsb-user-name">账号昵称</div></div>
+              <div class="rsb-user-actions">
+                <button class="rsb-icon-btn"><svg width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M6 24.0083V42H42V24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 23L24 32L15 23" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.9917 6V32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="rsb-chevron-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-main">
+          <div class="hamburger-btn-abs" id="hb-quanjing" onclick="toggleQuanjingCollapse()"><span class="hb"></span><span class="hb"></span><span class="hb"></span></div>
+          <div class="mock-tabbar">
+            <div class="mock-header-primary" id="qj-header-primary">
+              <span class="mock-header-title">AI 药物发现</span>
+              <div class="tab-sep"></div>
+              <div class="mock-tab active blue">结构</div>
+              <div class="mock-tab">文献</div>
+            </div>
+            <div class="mock-header-spacer"></div>
+            <div class="mock-header-gen-info">AI 基于 2021–2026 年文献</div>
+          </div>
+          <div class="panorama-wrap" style="flex:1;position:relative;">
+            <div class="map-area" id="map-area">
+              <div class="map-grid"></div>
+              <div class="map-node mn-main">核心</div>
+              <div class="map-node mn-sub mn-1">靶点</div>
+              <div class="map-node mn-sub mn-2">数据</div>
+              <div class="map-node mn-sub mn-3">模型</div>
+              <div class="map-too-narrow" id="map-too-narrow">地图区域过窄</div>
+            </div>
+            <div class="detail-panel" id="detail-panel">
+              <div class="detail-header">
+                <div class="detail-title">AI 药物发现</div>
+                <div class="detail-tags">
+                  <span class="detail-tag">药物化学</span>
+                  <span class="detail-tag">深度学习</span>
+                </div>
+              </div>
+              <div class="detail-body">
+                <div class="detail-sec">TRENDS · 趋势</div>
+                <div class="detail-text">AI 辅助药物发现 2021–2026 年共覆盖 2,450 篇文献，核心方向向多模态数据融合集中。</div>
+                <div class="detail-sec">参考文献</div>
+                <div class="detail-ref"><div class="detail-ref-num">1</div><div class="detail-ref-text">Gentile et al. · Adipose FA · Cell 2024</div></div>
+                <div class="detail-ref"><div class="detail-ref-num">2</div><div class="detail-ref-text">Wang et al. · LLM biomedical KG · Nat Med 2025</div></div>
+              </div>
+              <div class="detail-width-label" id="detail-width-label">地图: 670px · 详情面板: 550px</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 会研 -->
+  <div id="sk-huiyan" class="sk-panel" style="display:none;position:relative;">
+    <div class="viewport-outer" id="vp-huiyan" style="width:1440px">
+      <div class="viewport-chrome">
+        <div class="chrome-dot" style="background:#FF5F57"></div>
+        <div class="chrome-dot" style="background:#FEBC2E"></div>
+        <div class="chrome-dot" style="background:#28C840"></div>
+        <div class="chrome-bar">acaflow.zhibenai.com / 会研</div>
+      </div>
+      <div class="mock-shell" style="height:600px;">
+        <div class="mock-sidebar" id="sb-huiyan" style="width:220px;flex-basis:220px;">
+          <div class="rsb-header">
+            <button class="rsb-logo-btn"><span class="rsb-logo-text">AcaFlow</span></button>
+            <button class="rsb-collapse-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+          </div>
+          <div class="rsb-module-switcher">
+            <button class="rsb-module-tab active">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M43 5L29.7 43L22.1 25.9L5 18.3L43 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M43.0001 5L22.1001 25.9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="rsb-tab-label">会研</span>
+            </button>
+            <button class="rsb-module-tab">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="3" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="13" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="27" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M27 28H35M27 35H35M27 13H35M27 20H35" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <nav class="rsb-nav">
+            <button class="rsb-nav-item active">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M5.81836 6.72729V14H13.0911" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 24C4 35.0457 12.9543 44 24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C16.598 4 10.1351 8.02111 6.67677 13.9981" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.005 12L24.0038 24.0088L32.4832 32.4882" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>脂肪酸与肝脏</span>
+            </button>
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M5.81836 6.72729V14H13.0911" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 24C4 35.0457 12.9543 44 24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C16.598 4 10.1351 8.02111 6.67677 13.9981" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.005 12L24.0038 24.0088L32.4832 32.4882" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>大模型推理综述</span>
+            </button>
+          </nav>
+          <div class="rsb-cross-nav">
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M37 16C39.7614 16 42 13.7614 42 11C42 8.23858 39.7614 6 37 6C34.2386 6 32 8.23858 32 11C32 13.7614 34.2386 16 37 16Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 42C13.7614 42 16 39.7614 16 37C16 34.2386 13.7614 32 11 32C8.23858 32 6 34.2386 6 37C6 39.7614 8.23858 42 11 42Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M37 16V35.5042C37 39.0917 34.0917 42 30.5042 42C26.9166 42 24.0083 39.0917 24.0083 35.5042V12.5042C24.0083 8.91201 21.0963 6 17.5042 6C13.912 6 11 8.91201 11 12.5042L11 32" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>看过的</span>
+            </button>
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M23.9986 5L17.8856 17.4776L4 19.4911L14.0589 29.3251L11.6544 43L23.9986 36.4192L36.3454 43L33.9586 29.3251L44 19.4911L30.1913 17.4776L23.9986 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+              <span>收藏</span>
+            </button>
+          </div>
+          <div class="rsb-avatar-area">
+            <div class="rsb-userbox">
+              <div class="rsb-avatar">知</div>
+              <div class="rsb-user-info"><div class="rsb-user-name">账号昵称</div></div>
+              <div class="rsb-user-actions">
+                <button class="rsb-icon-btn"><svg width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M6 24.0083V42H42V24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 23L24 32L15 23" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.9917 6V32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="rsb-chevron-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-main">
+          <div class="mock-toolbar">
+            <div class="hamburger-btn" id="hb-huiyan"><span class="hb"></span><span class="hb"></span><span class="hb"></span></div>
+            <div class="toolbar-question" id="toolbar-q">长期改变脂肪酸摄入组成是否直接诱发非酒精性脂肪肝？</div>
+            <div class="toolbar-btns">
+              <button class="lit-toggle-btn" id="lit-toggle-btn" onclick="toggleLitPanel()">文献列表</button>
+              <button class="toolbar-btn">文献模式</button>
+              <button class="toolbar-btn">导出</button>
+            </div>
+          </div>
+          <div class="huiyan-body">
+            <div class="qa-panel" id="qa-panel">
+              <div class="qa-scroll">
+                <div class="qa-inner">
+                  <div class="qa-inner-constrained">
+                    <div class="qa-ai-badge">AI 回答</div>
+                    <div class="qa-p">长期改变膳食脂肪酸构成可以显著影响 NAFLD 的发生与进展，但通常需要合并能量过剩、胰岛素抵抗等代谢背景，很少作为唯一独立的直接诱因。<span class="qa-ref">1</span><span class="qa-ref">2</span></div>
+                    <div class="qa-divider"></div>
+                    <div class="qa-h">1. 人群与饮食干预证据</div>
+                    <div class="qa-li"><div class="qa-li-dot"></div><div class="qa-li-text">地中海饮食（高单不饱和脂肪酸）可降低肝脏脂肪含量，但无热量限制时效果有限。<span class="qa-ref">3</span></div></div>
+                    <div class="qa-li"><div class="qa-li-dot"></div><div class="qa-li-text">高饱和脂肪酸摄入在动物模型中可直接诱导肝脏脂质积累和炎症。</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="qa-input-wrap">
+                <div class="qa-input" style="color:var(--Neutral-550)">继续追问…</div>
+              </div>
+            </div>
+            <div class="lit-panel" id="lit-panel">
+              <div class="lit-header">
+                <div class="lit-header-title">文献列表</div>
+                <div class="lit-header-count">4 篇已选</div>
+              </div>
+              <div class="lit-list">
+                <div class="lit-item cited"><div class="lit-title"><span class="lit-num">1</span>Adipose tissue FA composition in NAFLD</div><div class="lit-meta">Gentile · Cell · 2024 · Q1</div></div>
+                <div class="lit-item"><div class="lit-title"><span class="lit-num">2</span>Saturated fatty acids activate TLR4 in liver</div><div class="lit-meta">Shi et al. · Hepatology · 2023</div></div>
+                <div class="lit-item"><div class="lit-title"><span class="lit-num">3</span>Mediterranean diet and liver fat: RCT</div><div class="lit-meta">Montemayor · J Hepatol · 2022</div></div>
+                <div class="lit-item"><div class="lit-title"><span class="lit-num">4</span>Omega-3 and hepatic steatosis: meta-analysis</div><div class="lit-meta">Yan · Aliment Pharmacol · 2023</div></div>
+              </div>
+              <div class="lit-footer">
+                <div class="lit-footer-count">累计 4 篇</div>
+                <div style="display:flex;gap:5px">
+                  <button class="lit-btn ghost">清空</button>
+                  <button class="lit-btn primary">生成综述</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /sim-stage -->
+
+<!-- ── Layout tokens & breakpoints ── -->
+<div class="doc-section">
+  <div class="doc-inner">
+
+    <div style="margin-bottom:48px">
+      <div class="section-label" data-toc="Layout Tokens">Layout Tokens</div>
+      <table class="token-table">
+        <thead><tr><th>Token</th><th>值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr class="group-label"><td colspan="3">全局</td></tr>
+          <tr><td>--layout-sidebar-width</td><td>220px</td><td>侧边栏展开宽度（速递、全景、会研共用）</td></tr>
+          <tr><td>--layout-tabbar-height</td><td>52px</td><td>Tab 栏高度（速递、全景）</td></tr>
+          <tr><td>--layout-toolbar-height</td><td>52px</td><td>问题工具栏高度（会研），与 Tabbar 等高</td></tr>
+          <tr class="group-label"><td colspan="3">骨架 A · 速递</td></tr>
+          <tr><td>--layout-content-max-width</td><td>900px</td><td>内容列最大宽度</td></tr>
+          <tr><td>--layout-content-padding-x</td><td>24px</td><td>内容列左右内边距（= Space/6）</td></tr>
+          <tr class="group-label"><td colspan="3">骨架 B · 全景</td></tr>
+          <tr><td>--layout-detail-panel-width</td><td>550px</td><td>右侧详情面板默认宽度；向右拖缩窄，向左拖拉宽</td></tr>
+          <tr><td>--layout-detail-panel-min-width</td><td>480px</td><td>右侧详情面板最小宽度（向右拖的下限）</td></tr>
+          <tr><td>--layout-detail-panel-max-width</td><td>70%</td><td>右侧详情面板最大宽度（向左拖的上限），相对内容模块宽度计算</td></tr>
+          <tr class="group-label"><td colspan="3">骨架 C · 会研</td></tr>
+          <tr><td>--layout-chat-content-width</td><td>600px</td><td>Q&A 内容区设计宽度（Figma 实测）</td></tr>
+          <tr><td>--layout-chat-max-width</td><td>660px</td><td>Q&A 区最大宽度</td></tr>
+          <tr><td>--layout-chat-min-width</td><td>500px</td><td>Q&A 区最小宽度</td></tr>
+          <tr><td>--layout-chat-padding-left</td><td>60px</td><td>Q&A 区左侧留白（Figma 实测）</td></tr>
+          <tr><td>--layout-literature-width</td><td>490px</td><td>文献列表面板宽度（Figma 实测）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="section-label" data-toc="断点规则">断点规则</div>
+      <table class="bp-table">
+        <thead><tr><th>断点</th><th>触发条件</th><th>各骨架行为</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>≤ 600px</td>
+            <td>总视口宽度 ≤ 600px</td>
+            <td><b>全部骨架</b>：侧边栏变为 off-canvas，宽度归 0，主内容区独占全部视口宽度。汉堡按钮出现（速递 / 会研：在 Tabbar / Toolbar 内；全景：绝对定位于主内容区左上角，不在 Tabbar 内）。侧边栏也可通过折叠按钮随时手动收起，效果相同。</td>
+          </tr>
+          <tr>
+            <td>会研 · 文献列表隐藏</td>
+            <td>Q&A 可用宽 &lt; 500px</td>
+            <td><b>骨架 C</b>：文献列表面板隐藏（width: 0），Q&A 区填满剩余空间。Toolbar 右侧出现「文献列表」切换按钮。</td>
+          </tr>
+          <tr>
+            <td>全景 · 地图区极窄</td>
+            <td>地图可用宽 &lt; 200px</td>
+            <td><b>骨架 B</b>：地图区显示「地图区域过窄」提示。详情面板始终固定 550px。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Sidebar Nav Spec ── -->
+<div class="sidebar-spec">
+  <div class="doc-inner">
+    <div class="section-label" style="margin-bottom:24px" data-toc="Sidebar Nav · 侧边栏">Sidebar Nav · 侧边栏</div>
+
+    <div style="display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start;margin-bottom:48px;">
+
+      <!-- Full sidebar demo -->
+      <div>
+        <div style="font-size:11px;color:var(--Neutral-600);margin-bottom:10px;">完整侧边栏（实际比例）</div>
+        <div class="sb-demo">
+          <!-- Header -->
+          <div class="rsb-header">
+            <button class="rsb-logo-btn"><span class="rsb-logo-text">AcaFlow</span></button>
+            <button class="rsb-collapse-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+          </div>
+          <!-- Module switcher -->
+          <div class="rsb-module-switcher">
+            <button class="rsb-module-tab active">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M43 5L29.7 43L22.1 25.9L5 18.3L43 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M43.0001 5L22.1001 25.9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="rsb-tab-label">速递</span>
+            </button>
+            <button class="rsb-module-tab">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="3" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="13" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="27" width="8" height="8" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M27 28H35M27 35H35M27 13H35M27 20H35" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <!-- Main nav -->
+          <nav class="rsb-nav" style="flex:none;">
+            <button class="rsb-nav-item active">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M5 7C5 5.34315 6.34315 4 8 4H32C33.6569 4 35 5.34315 35 7V44H8C6.34315 44 5 42.6569 5 41V7Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M35 24C35 22.8954 35.8954 22 37 22H41C42.1046 22 43 22.8954 43 24V41C43 42.6569 41.6569 44 40 44H35V24Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 12H19" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19H23" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>今日</span>
+            </button>
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M5.81836 6.72729V14H13.0911" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 24C4 35.0457 12.9543 44 24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C16.598 4 10.1351 8.02111 6.67677 13.9981" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.005 12L24.0038 24.0088L32.4832 32.4882" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>历史</span>
+            </button>
+          </nav>
+          <!-- Cross nav -->
+          <div class="rsb-cross-nav">
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M37 16C39.7614 16 42 13.7614 42 11C42 8.23858 39.7614 6 37 6C34.2386 6 32 8.23858 32 11C32 13.7614 34.2386 16 37 16Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 42C13.7614 42 16 39.7614 16 37C16 34.2386 13.7614 32 11 32C8.23858 32 6 34.2386 6 37C6 39.7614 8.23858 42 11 42Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M37 16V35.5042C37 39.0917 34.0917 42 30.5042 42C26.9166 42 24.0083 39.0917 24.0083 35.5042V12.5042C24.0083 8.91201 21.0963 6 17.5042 6C13.912 6 11 8.91201 11 12.5042L11 32" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>看过的</span>
+            </button>
+            <button class="rsb-nav-item">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M23.9986 5L17.8856 17.4776L4 19.4911L14.0589 29.3251L11.6544 43L23.9986 36.4192L36.3454 43L33.9586 29.3251L44 19.4911L30.1913 17.4776L23.9986 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+              <span>收藏</span>
+            </button>
+          </div>
+          <!-- Avatar area -->
+          <div class="rsb-avatar-area">
+            <div class="rsb-userbox">
+              <div class="rsb-avatar">知</div>
+              <div class="rsb-user-info"><div class="rsb-user-name">账号昵称</div></div>
+              <div class="rsb-user-actions">
+                <button class="rsb-icon-btn"><svg width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M6 24.0083V42H42V24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 23L24 32L15 23" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.9917 6V32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="rsb-chevron-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- States showcase -->
+      <div>
+        <div style="font-size:11px;color:var(--Neutral-600);margin-bottom:10px;">导航项交互态（鼠标悬停查看 Hover 效果）</div>
+        <div class="states-row">
+          <div class="state-col">
+            <div class="state-title">DEFAULT</div>
+            <div class="state-item s-default">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M5.81836 6.72729V14H13.0911" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 24C4 35.0457 12.9543 44 24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C16.598 4 10.1351 8.02111 6.67677 13.9981" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.005 12L24.0038 24.0088L32.4832 32.4882" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>历史</span>
+            </div>
+            <div style="margin-top:12px;font-size:11px;color:var(--Neutral-600);line-height:1.7;">
+              bg: transparent<br>
+              color: Neutral-700<br>
+              font-weight: 400
+            </div>
+          </div>
+          <div class="state-col">
+            <div class="state-title">HOVER</div>
+            <div class="state-item s-hover">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M5.81836 6.72729V14H13.0911" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 24C4 35.0457 12.9543 44 24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C16.598 4 10.1351 8.02111 6.67677 13.9981" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.005 12L24.0038 24.0088L32.4832 32.4882" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>历史</span>
+            </div>
+            <div style="margin-top:12px;font-size:11px;color:var(--Neutral-600);line-height:1.7;">
+              bg: Neutral-100<br>
+              color: Neutral-900<br>
+              transition: 0.2s ease
+            </div>
+          </div>
+          <div class="state-col">
+            <div class="state-title">ACTIVE</div>
+            <div class="state-item s-active">
+              <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M5 7C5 5.34315 6.34315 4 8 4H32C33.6569 4 35 5.34315 35 7V44H8C6.34315 44 5 42.6569 5 41V7Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M35 24C35 22.8954 35.8954 22 37 22H41C42.1046 22 43 22.8954 43 24V41C43 42.6569 41.6569 44 40 44H35V24Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 12H19" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19H23" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>今日</span>
+            </div>
+            <div style="margin-top:12px;font-size:11px;color:var(--Neutral-600);line-height:1.7;">
+              bg: Neutral-Special<br>
+              color: Brand-Blue-500<br>
+              font-weight: 500
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spec table -->
+    <table class="sb-spec-table">
+      <thead><tr><th>区域</th><th>规格值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr class="sb-group"><td colspan="3">容器</td></tr>
+        <tr><td>宽度</td><td>220px</td><td>固定宽，不可被内容撑宽；速递、全景、会研共用</td></tr>
+        <tr><td>背景</td><td>Neutral-0 (#FFFFFF)</td><td>纯白背景</td></tr>
+        <tr><td>右侧边框</td><td>1px solid Neutral-200</td><td>与主内容区分隔</td></tr>
+        <tr><td>折叠行为</td><td>width: 0，overflow: hidden</td><td>视口 ≤ 600px 时触发，完全不占空间</td></tr>
+        <tr class="sb-group"><td colspan="3">Header 区域</td></tr>
+        <tr><td>高度</td><td>77px</td><td>padding: 32px 24px 16px</td></tr>
+        <tr><td>品牌 Logo 按钮</td><td>flex:1，padding: 0</td><td>点击跳转产品主页</td></tr>
+        <tr><td>折叠按钮</td><td>24×24px</td><td>color: Neutral-500，hover: bg Neutral-100</td></tr>
+        <tr class="sb-group"><td colspan="3">模块切换器（Module Switcher）</td></tr>
+        <tr><td>容器</td><td>height: 40px，padding: 4px，border-radius: 6px</td><td>bg: Neutral-200，margin: 0 12px</td></tr>
+        <tr><td>切换项（默认）</td><td>flex:1，height: 32px，border-radius: 4px</td><td>bg: transparent，color: Neutral-550（#899197），仅显示图标</td></tr>
+        <tr><td>切换项（激活）</td><td>同上 + gap: 6px</td><td>bg: white，box-shadow: 0 1px 3px rgba(33,37,41,.10)，color: Neutral-900，显示图标+文字</td></tr>
+        <tr><td>图标尺寸</td><td>18×18px</td><td>color: currentColor</td></tr>
+        <tr class="sb-group"><td colspan="3">主导航（Nav）</td></tr>
+        <tr><td>容器</td><td>flex:1，padding: 16px 12px 24px</td><td>gap: 12px，flex-direction: column，内容较少时撑满剩余高度</td></tr>
+        <tr><td>导航项尺寸</td><td>width: 100%，min-height: 40px</td><td>padding: 8px 20px，border-radius: 6px</td></tr>
+        <tr><td>图标与文字</td><td>gap: 12px</td><td>图标 20×20px，font-size: 14px，line-height: 24px</td></tr>
+        <tr><td>默认态</td><td>bg: transparent，color: Neutral-700</td><td>font-weight: 400</td></tr>
+        <tr><td>Hover 态</td><td>bg: Neutral-100，color: Neutral-900</td><td>transition: background-color 0.2s ease, color 0.2s ease</td></tr>
+        <tr><td>Active 态</td><td>bg: Neutral-Special，color: Brand-Blue-500</td><td>font-weight: 500，图标同步变为 Brand-Blue-500</td></tr>
+        <tr class="sb-group"><td colspan="3">跨模块导航（Cross Nav）</td></tr>
+        <tr><td>容器</td><td>padding: 16px 12px 24px，gap: 12px</td><td>border-top: 1px solid Neutral-200，导航项规格与主导航相同</td></tr>
+        <tr><td>包含项</td><td>看过的、收藏</td><td>跨产品模块的全局导航，始终可见</td></tr>
+        <tr class="sb-group"><td colspan="3">用户区域（Avatar Area）</td></tr>
+        <tr><td>容器</td><td>padding: 8px 8px 12px</td><td>border-top: 1px solid Neutral-200</td></tr>
+        <tr><td>Userbox</td><td>padding: 10px 12px，border-radius: 12px，gap: 12px</td><td>hover: bg rgba(0,0,0,0.04)</td></tr>
+        <tr><td>头像</td><td>40×40px，border-radius: 50%</td><td>bg: #2a2a28，color: white，font-size: 16px，font-weight: 600</td></tr>
+        <tr><td>用户名</td><td>font-size: 14px，font-weight: 600</td><td>color: #1a1a1a，overflow: ellipsis</td></tr>
+        <tr><td>操作按钮</td><td>32×32px，border-radius: 8px</td><td>border: 1px solid #e5e5e5，icon 16×16px</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+<script>
+let currentSkeleton = 'suidi';
+let litPanelManuallyHidden = false;
+let quanjingCollapsed = false;
+
+function switchSkeleton(name) {
+  document.querySelectorAll('.sk-panel').forEach(p => p.style.display = 'none');
+  document.getElementById('sk-' + name).style.display = 'block';
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', ['suidi','quanjing','huiyan'][i] === name);
+  });
+  currentSkeleton = name;
+  litPanelManuallyHidden = false;
+  quanjingCollapsed = false;
+  updateWidth(document.getElementById('vpSlider').value);
+}
+
+function toggleLitPanel() {
+  litPanelManuallyHidden = !litPanelManuallyHidden;
+  updateWidth(document.getElementById('vpSlider').value);
+}
+
+function toggleQuanjingCollapse() {
+  quanjingCollapsed = !quanjingCollapsed;
+  updateWidth(parseInt(document.getElementById('vpSlider').value));
+}
+
+function updateQuanjingHeaderPadding() {
+  const hb = document.getElementById('hb-quanjing');
+  const primary = document.getElementById('qj-header-primary');
+  if (!hb || !primary) return;
+  if (hb.style.display !== 'flex') {
+    primary.style.paddingLeft = '';
+    return;
+  }
+  const btnRect = hb.getBoundingClientRect();
+  const primaryRect = primary.getBoundingClientRect();
+  if (btnRect.width === 0 || btnRect.right <= primaryRect.left) {
+    primary.style.paddingLeft = '';
+    return;
+  }
+  primary.style.paddingLeft = (btnRect.right - primaryRect.left + 8) + 'px';
+}
+
+function updateWidth(val) {
+  val = parseInt(val);
+  document.getElementById('vpValue').textContent = val + 'px';
+
+  const sidebarCollapsed = val <= 600;
+  const bpStatus = document.getElementById('bpStatus');
+
+  // ── 速递 ──
+  const vpSuidi = document.getElementById('vp-suidi');
+  const sbSuidi = document.getElementById('sb-suidi');
+  const hbSuidi = document.getElementById('hb-suidi');
+  if (vpSuidi) {
+    vpSuidi.style.width = val + 'px';
+    if (sidebarCollapsed) {
+      sbSuidi.classList.add('collapsed');
+      hbSuidi.style.display = 'flex';
+    } else {
+      sbSuidi.classList.remove('collapsed');
+      sbSuidi.style.width = '220px'; sbSuidi.style.flexBasis = '220px';
+      hbSuidi.style.display = 'none';
+    }
+    const mainW = val - (sidebarCollapsed ? 0 : 220);
+    const innerW = Math.max(0, Math.min(900, mainW) - 48);
+    const ruler = document.getElementById('ruler-suidi');
+    if (ruler) ruler.textContent = `有效内容宽: ${innerW}px`;
+  }
+
+  // ── 全景 ──
+  const vpQuanjing = document.getElementById('vp-quanjing');
+  const sbQuanjing = document.getElementById('sb-quanjing');
+  const hbQuanjing = document.getElementById('hb-quanjing');
+  if (vpQuanjing) {
+    vpQuanjing.style.width = val + 'px';
+    const quanjingIsCollapsed = sidebarCollapsed || quanjingCollapsed;
+    if (quanjingIsCollapsed) {
+      sbQuanjing.classList.add('collapsed');
+      hbQuanjing.style.display = 'flex';
+    } else {
+      sbQuanjing.classList.remove('collapsed');
+      sbQuanjing.style.width = '220px'; sbQuanjing.style.flexBasis = '220px';
+      hbQuanjing.style.display = 'none';
+    }
+    updateQuanjingHeaderPadding();
+    const mapW = val - (quanjingIsCollapsed ? 0 : 220) - 550;
+    const tooNarrow = document.getElementById('map-too-narrow');
+    const widthLabel = document.getElementById('detail-width-label');
+    if (tooNarrow) tooNarrow.style.display = mapW < 200 ? 'flex' : 'none';
+    if (widthLabel) widthLabel.textContent = `地图: ${Math.max(0, mapW)}px · 详情面板: 550px`;
+  }
+
+  // ── 会研 ──
+  const vpHuiyan = document.getElementById('vp-huiyan');
+  const sbHuiyan = document.getElementById('sb-huiyan');
+  const hbHuiyan = document.getElementById('hb-huiyan');
+  const litPanel = document.getElementById('lit-panel');
+  const litToggleBtn = document.getElementById('lit-toggle-btn');
+  if (vpHuiyan) {
+    vpHuiyan.style.width = val + 'px';
+    const sidebarW = sidebarCollapsed ? 0 : 220;
+    if (sidebarCollapsed) {
+      sbHuiyan.classList.add('collapsed');
+      hbHuiyan.style.display = 'flex';
+    } else {
+      sbHuiyan.classList.remove('collapsed');
+      sbHuiyan.style.width = '220px'; sbHuiyan.style.flexBasis = '220px';
+      hbHuiyan.style.display = 'none';
+    }
+    const qaAvail = val - sidebarW - 490 - 60;
+    const litShouldHide = qaAvail < 500 || litPanelManuallyHidden;
+    if (litPanel) litPanel.classList.toggle('hidden', litShouldHide);
+    if (litToggleBtn) litToggleBtn.style.display = litShouldHide ? 'block' : 'none';
+  }
+
+  // ── bp status ──
+  if (sidebarCollapsed) {
+    bpStatus.textContent = '断点触发 · 侧边栏收起 (≤ 600px)';
+    bpStatus.classList.add('warn');
+  } else if (currentSkeleton === 'quanjing' && quanjingCollapsed) {
+    bpStatus.textContent = '全景 · 侧边栏手动收起';
+    bpStatus.classList.add('warn');
+  } else if (currentSkeleton === 'huiyan') {
+    const qaAvail = val - 230 - 490 - 60;
+    if (qaAvail < 500) {
+      bpStatus.textContent = '会研 · 文献列表隐藏 (Q&A < 500px)';
+      bpStatus.classList.add('warn');
+    } else {
+      bpStatus.textContent = `全局 · 正常 (Q&A 可用: ${qaAvail}px)`;
+      bpStatus.classList.remove('warn');
+    }
+  } else {
+    bpStatus.textContent = '全局 · 侧边栏展开';
+    bpStatus.classList.remove('warn');
+  }
+}
+
+updateWidth(1440);
+</script>
+<script src="ds-shell.js"></script>
+</body>
+</html>

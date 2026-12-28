@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadows · 阴影 · 知本 Design System</title>
+<style>
+  :root {
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --color-gray-900: #212529;
+    --color-gray-700: #495057;
+    --color-gray-600: #6C757D;
+    --color-gray-200: #E9ECEF;
+    --color-gray-100: #F8F9FA;
+    --color-teal-700: #13505B;
+    --shadow-s:  0px 2px 2px -1px rgba(22,50,57,0.04), 0px 1px 2px -1px rgba(22,50,57,0.04);
+    --shadow-m:  0px 4px 12px -2px rgba(22,50,57,0.08), 0px 3px 6px -3px rgba(22,50,57,0.12);
+    --shadow-l:  0px 6px 21px -2px rgba(22,50,57,0.12), 0px 4px 9px -3px rgba(22,50,57,0.12);
+    --shadow-xl: 0px 9px 44px -2px rgba(24,39,75,0.14), 0px 4px 14px -3px rgba(22,50,57,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: #EAEFF0; color: var(--color-gray-900); }
+
+  /* ── Page Header ── */
+  .page-header { background: var(--color-teal-700); padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+  .main { max-width: 1000px; margin: 0 auto; padding: 48px 48px 80px; }
+
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--color-gray-600);
+    margin-bottom: 20px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .shadow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  .shadow-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 32px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .shadow-box {
+    width: 80px;
+    height: 80px;
+    background: #fff;
+    border-radius: 10px;
+  }
+
+  .shadow-info { width: 100%; }
+  .shadow-token { font-size: 13px; font-weight: 600; color: var(--color-gray-900); margin-bottom: 6px; }
+  .shadow-value { font-size: 10px; color: var(--color-gray-600); line-height: 1.7; font-family: monospace; margin-bottom: 10px; word-break: break-all; }
+  .shadow-usage { font-size: 11px; color: var(--color-gray-600); line-height: 1.6; }
+  .shadow-scenes { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .scene-tag { font-size: 10px; padding: 2px 7px; border-radius: 3px; background: var(--color-gray-100); color: var(--color-gray-700); }
+
+  /* Usage table */
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-gray-200); }
+  th { background: var(--color-gray-100); padding: 10px 16px; text-align: left; font-size: 11px; font-weight: 600; color: var(--color-gray-600); letter-spacing: 0.05em; border-bottom: 1px solid var(--color-gray-200); }
+  td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid var(--color-gray-200); color: var(--color-gray-700); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-family: monospace; font-size: 12px; color: var(--color-teal-700); font-weight: 500; }
+
+  .level-dot { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 6px; }
+  .level-dot span { width: 6px; height: 6px; border-radius: 50%; background: var(--color-teal-700); }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Foundation · 基础规范</div>
+  <h1 class="ds-page-header__title">Shadows · 阴影</h1>
+  <p class="ds-page-header__desc">4 级阴影层次与使用场景</p>
+</header>
+
+<div class="main">
+
+  <div class="section">
+    <div class="section-title">阴影层级</div>
+    <div class="shadow-grid">
+
+      <div class="shadow-card" style="box-shadow: var(--shadow-s);">
+        <div class="shadow-box" style="box-shadow: var(--shadow-s);"></div>
+        <div class="shadow-info">
+          <div class="shadow-token">shadow-s</div>
+          <div class="shadow-value">0px 2px 2px -1px rgba(22,50,57,0.04)<br>0px 1px 2px -1px rgba(22,50,57,0.04)</div>
+          <div class="shadow-scenes">
+            <span class="scene-tag">卡片默认态</span>
+            <span class="scene-tag">输入框聚焦</span>
+            <span class="scene-tag">行内元素悬停</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="shadow-card" style="box-shadow: var(--shadow-m);">
+        <div class="shadow-box" style="box-shadow: var(--shadow-m);"></div>
+        <div class="shadow-info">
+          <div class="shadow-token">shadow-m</div>
+          <div class="shadow-value">0px 4px 12px -2px rgba(22,50,57,0.08)<br>0px 3px 6px -3px rgba(22,50,57,0.12)</div>
+          <div class="shadow-scenes">
+            <span class="scene-tag">卡片悬停态</span>
+            <span class="scene-tag">下拉菜单</span>
+            <span class="scene-tag">Popover</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="shadow-card" style="box-shadow: var(--shadow-l);">
+        <div class="shadow-box" style="box-shadow: var(--shadow-l);"></div>
+        <div class="shadow-info">
+          <div class="shadow-token">shadow-l</div>
+          <div class="shadow-value">0px 6px 21px -2px rgba(22,50,57,0.12)<br>0px 4px 9px -3px rgba(22,50,57,0.12)</div>
+          <div class="shadow-scenes">
+            <span class="scene-tag">侧边抽屉</span>
+            <span class="scene-tag">固定工具栏</span>
+            <span class="scene-tag">浮动面板</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="shadow-card" style="box-shadow: var(--shadow-xl);">
+        <div class="shadow-box" style="box-shadow: var(--shadow-xl);"></div>
+        <div class="shadow-info">
+          <div class="shadow-token">shadow-xl</div>
+          <div class="shadow-value">0px 9px 44px -2px rgba(24,39,75,0.14)<br>0px 4px 14px -3px rgba(22,50,57,0.12)</div>
+          <div class="shadow-scenes">
+            <span class="scene-tag">Modal 弹窗</span>
+            <span class="scene-tag">全局通知</span>
+            <span class="scene-tag">最高层级浮层</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">使用场景速查</div>
+    <table>
+      <thead>
+        <tr><th>层级</th><th>Token</th><th>适用场景</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-family:var(--font);font-size:13px;color:var(--color-gray-700);">
+            <span class="level-dot"><span></span></span>S · 轻
+          </td>
+          <td>--shadow-s</td>
+          <td>卡片默认态、输入框聚焦环、行内元素悬停提升</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font);font-size:13px;color:var(--color-gray-700);">
+            <span class="level-dot"><span></span><span></span></span>M · 中
+          </td>
+          <td>--shadow-m</td>
+          <td>卡片悬停态、下拉菜单、Popover 气泡、Tooltip</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font);font-size:13px;color:var(--color-gray-700);">
+            <span class="level-dot"><span></span><span></span><span></span></span>L · 强
+          </td>
+          <td>--shadow-l</td>
+          <td>侧边抽屉、固定页头/工具栏、浮动操作面板</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font);font-size:13px;color:var(--color-gray-700);">
+            <span class="level-dot"><span></span><span></span><span></span><span></span></span>XL · 最高
+          </td>
+          <td>--shadow-xl</td>
+          <td>Modal 弹窗、全局 Toast/通知、最高层级浮层</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">使用规则</div>
+    <div style="background:#fff;border:1px solid var(--color-gray-200);border-radius:8px;padding:20px 24px;display:flex;flex-direction:column;gap:10px;">
+      <div style="font-size:13px;color:var(--color-gray-700);line-height:1.7;padding-left:16px;border-left:3px solid #2B727C;">同一界面内，阴影等级应与元素的视觉层级严格对应，不可跳级使用。</div>
+      <div style="font-size:13px;color:var(--color-gray-700);line-height:1.7;padding-left:16px;border-left:3px solid #2B727C;">已有边框（border）的元素通常不再叠加阴影，避免视觉过重。</div>
+      <div style="font-size:13px;color:var(--color-gray-700);line-height:1.7;padding-left:16px;border-left:3px solid #2B727C;">深色背景区域内的元素不使用阴影，改用边框或背景色差区分层级。</div>
+    </div>
+  </div>
+
+</div>
+<script src="ds-shell.js"></script>
+</body>
+</html>

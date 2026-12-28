@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spinner · 加载指示器 · 知本 Design System</title>
+  <style>
+    :root {
+      --brand-blue-600: #106F8C;
+      --brand-teal-500: #13505B;
+      --neutral-0:   #FFFFFF;
+      --neutral-100: #F8F9FA;
+      --neutral-200: #E9ECEF;
+      --neutral-550: #899197;
+      --neutral-600: #6C757D;
+      --neutral-700: #495057;
+      --neutral-900: #212529;
+      --shadow-m: 0 4px 12px -2px rgba(22,50,57,.08), 0 3px 6px -3px rgba(22,50,57,.12);
+      --radius-sm: 10px;
+      --radius-m:  12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--neutral-100);
+      color: var(--neutral-900);
+    }
+
+    /* ── Page Header ── */
+    .page-header { background: #13505B; padding: 40px 48px 32px; color: #fff; }
+    .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+    .header__back:hover { color: rgba(255,255,255,0.8); }
+    .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+    .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+    .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+    .content { padding: 48px; max-width: 1020px; margin: 0 auto; }
+
+    /* ── TOC ── */
+    .ds-toc { position: fixed; left: 0; top: 50%; transform: translateY(-50%); width: 136px; background: #fff; border: 1px solid #E9ECEF; border-radius: 0 8px 8px 0; padding: 10px 0; box-shadow: 2px 0 12px rgba(22,50,57,0.08); z-index: 100; max-height: 80vh; overflow-y: auto; }
+    .ds-toc__label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: #ADB5BD; text-transform: uppercase; padding: 0 12px 8px; display: block; border-bottom: 1px solid #E9ECEF; margin-bottom: 4px; }
+    .ds-toc__item { display: block; padding: 5px 12px 5px 14px; font-size: 11px; color: #6C757D; text-decoration: none; line-height: 1.5; transition: color 0.12s; border-left: 2px solid transparent; cursor: pointer; }
+    .ds-toc__item:hover { color: #212529; }
+    .ds-toc__item--active { color: #1985A1; border-left-color: #1985A1; }
+    .section { margin-bottom: 48px; }
+    .section-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--neutral-550);
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+
+    /* ── Spinner animation ── */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spin 0.8s linear infinite;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* ── Size showcase ── */
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      padding: 40px 48px;
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-m);
+    }
+    .size-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .size-label strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--neutral-700);
+      margin-bottom: 3px;
+      text-align: center;
+    }
+    .size-label span {
+      display: block;
+      font-size: 12px;
+      color: var(--neutral-550);
+      text-align: center;
+    }
+
+    /* ── Context grid ── */
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .ctx-card {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .ctx-card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--neutral-200);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-900);
+    }
+    .ctx-card-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      padding: 32px 20px;
+    }
+    .ctx-section {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-sm);
+      padding: 64px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* ── Button ref ── */
+    .btn-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 20px;
+      height: 38px;
+      background: var(--neutral-900);
+      border-radius: 4px;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    /* ── List ── */
+    .ctx-list-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--neutral-100);
+      font-size: 14px;
+    }
+    .ctx-list-item:last-child { border-bottom: none; }
+    .placeholder {
+      height: 13px;
+      border-radius: 3px;
+      background: var(--neutral-200);
+    }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Spinner · 加载指示器</h1>
+  <p class="ds-page-header__desc">操作等待的视觉反馈，圆头弧形，单色 Brand/Blue/600</p>
+</header>
+
+<div class="content">
+
+  <!-- SECTION 1: 尺寸对比 -->
+  <div class="section">
+    <div class="section-title">尺寸对比</div>
+    <div class="size-row">
+
+      <!-- Button 参考 -->
+      <div class="size-item">
+        <div class="btn-loading">
+          <!-- Button 内白色 Spinner，规范已在 Button 组件定义 -->
+          <svg class="spinner" width="16" height="16" viewBox="0 0 27 27" fill="none">
+            <circle cx="13.5" cy="13.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="13.5" cy="13.5" r="11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"
+              stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/>
+          </svg>
+          <span>保存中</span>
+        </div>
+        <div class="size-label">
+          <strong>Button（参考）</strong>
+          <span>已在 Button 规范中定义</span>
+        </div>
+      </div>
+
+      <!-- Medium -->
+      <div class="size-item">
+        <svg class="spinner" width="24" height="24" viewBox="0 0 27 27" fill="none">
+          <circle cx="13.5" cy="13.5" r="11" stroke="#106F8C" stroke-width="2" stroke-linecap="round"
+            stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/>
+        </svg>
+        <div class="size-label">
+          <strong>Medium · 24px</strong>
+          <span>2px 描边 / 卡片局部、区块刷新</span>
+        </div>
+      </div>
+
+      <!-- Large -->
+      <div class="size-item">
+        <svg class="spinner" width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="16.5" stroke="#106F8C" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="78 26" transform="rotate(-90 20 20)"/>
+        </svg>
+        <div class="size-label">
+          <strong>Large · 40px</strong>
+          <span>3px 描边 / 页面区块加载</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: Medium 场景 -->
+  <div class="section">
+    <div class="section-title">使用场景 · Medium 24px</div>
+    <div class="context-grid">
+
+      <!-- 卡片局部 -->
+      <div class="ctx-card">
+        <div class="ctx-card-header">文献分析</div>
+        <div class="ctx-card-body">
+          <svg class="spinner" width="24" height="24" viewBox="0 0 27 27" fill="none">
+            <circle cx="13.5" cy="13.5" r="11" stroke="#106F8C" stroke-width="2" stroke-linecap="round"
+              stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 带文字 -->
+      <div class="ctx-card">
+        <div class="ctx-card-header">数据刷新</div>
+        <div class="ctx-card-body" style="flex-direction:column; gap:12px;">
+          <svg class="spinner" width="24" height="24" viewBox="0 0 27 27" fill="none">
+            <circle cx="13.5" cy="13.5" r="11" stroke="#106F8C" stroke-width="2" stroke-linecap="round"
+              stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/>
+          </svg>
+          <span style="font-size:13px; color:var(--neutral-600);">正在加载数据…</span>
+        </div>
+      </div>
+
+      <!-- 列表行内 -->
+      <div class="ctx-card">
+        <div class="ctx-card-header">列表操作反馈</div>
+        <div class="ctx-card-body" style="padding:0; align-items:stretch;">
+          <div style="width:100%;">
+            <div class="ctx-list-item">
+              <div class="placeholder" style="width:120px;"></div>
+              <div style="margin-left:auto;">
+                <svg class="spinner" width="16" height="16" viewBox="0 0 27 27" fill="none">
+                  <circle cx="13.5" cy="13.5" r="11" stroke="#106F8C" stroke-width="2" stroke-linecap="round"
+                    stroke-dasharray="52 18" transform="rotate(-90 13.5 13.5)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="ctx-list-item">
+              <div class="placeholder" style="width:90px;"></div>
+              <div class="placeholder" style="width:40px; margin-left:auto;"></div>
+            </div>
+            <div class="ctx-list-item">
+              <div class="placeholder" style="width:110px;"></div>
+              <div class="placeholder" style="width:40px; margin-left:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3: Large 场景 -->
+  <div class="section">
+    <div class="section-title">使用场景 · Large 40px</div>
+    <div class="context-grid">
+
+      <div class="ctx-section">
+        <svg class="spinner" width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="16.5" stroke="#106F8C" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="78 26" transform="rotate(-90 20 20)"/>
+        </svg>
+      </div>
+
+      <div class="ctx-section">
+        <svg class="spinner" width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="16.5" stroke="#106F8C" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="78 26" transform="rotate(-90 20 20)"/>
+        </svg>
+        <span style="font-size:14px; color:var(--neutral-600);">正在加载内容…</span>
+      </div>
+
+      <div class="ctx-section">
+        <svg class="spinner" width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="16.5" stroke="#106F8C" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="78 26" transform="rotate(-90 20 20)"/>
+        </svg>
+        <span style="font-size:14px; color:var(--neutral-600); text-align:center; line-height:1.6;">正在检索相关文献，<br>请稍候</span>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /.content -->
+<script src="ds-shell.js"></script>
+</body>
+</html>

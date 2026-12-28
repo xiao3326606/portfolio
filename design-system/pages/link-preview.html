@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link · 链接 · 知本 Design System</title>
+<style>
+  :root {
+    /* Brand/Blue */
+    --blue-700: #095A77;
+    --blue-600: #106F8C;
+    --blue-500: #1985A1;
+    --blue-400: #379FB4;
+    /* Neutral */
+    --neutral-900: #212529;
+    --neutral-700: #495057;
+    --neutral-600: #6C757D;
+    --neutral-500: #ADB5BD;
+    --neutral-200: #E9ECEF;
+    --neutral-100: #F8F9FA;
+    --neutral-50:  #FCFCFC;
+    --neutral-0:   #FFFFFF;
+    /* Link tokens */
+    --link-color:        #1985A1; /* Brand/Blue/500 */
+    --link-color-hover:  #379FB4; /* Brand/Blue/400 · 变亮 */
+    --link-color-active: #5BB8C7; /* Brand/Blue/300 · 再亮 */
+    /* Motion */
+    --duration-fast: 150ms;
+    --easing-enter: ease-out;
+    /* Spacing */
+    --space-inline-xs: 8px;
+    /* Font */
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--neutral-50); color: var(--neutral-900); }
+
+  /* ── Page Header ── */
+  .page-header { background: #13505B; padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color var(--duration-fast) var(--easing-enter); }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .header__back svg { opacity: 0.5; }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .content { padding: 48px; max-width: 1020px; margin: 0 auto; }
+
+  .section { margin-bottom: 56px; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--neutral-600);
+    margin-bottom: 24px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--neutral-200);
+  }
+
+  .group { margin-bottom: 32px; }
+  .group-label { font-size: 12px; color: var(--neutral-600); margin-bottom: 14px; font-weight: 500; }
+
+  /* ── Link 核心样式 ── */
+  .link {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--easing-enter),
+                text-decoration-color var(--duration-fast) var(--easing-enter);
+    cursor: pointer;
+  }
+  /* 方案 A：悬停时出现下划线 */
+  .link--underline-hover:hover,
+  .link--underline-hover.is-hover {
+    color: var(--link-color-hover);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .link--underline-hover:active,
+  .link--underline-hover.is-active {
+    color: var(--link-color-active);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  /* 方案 B：始终有下划线 */
+  .link--underline-always {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: rgba(45, 101, 233, 0.4); /* Status/Blue/500 @ 40% */
+  }
+  .link--underline-always:hover,
+  .link--underline-always.is-hover {
+    color: var(--link-color-hover);
+    text-decoration-color: var(--link-color-hover);
+  }
+  .link--underline-always:active,
+  .link--underline-always.is-active {
+    color: var(--link-color-active);
+    text-decoration-color: var(--link-color-active);
+  }
+
+  /* 各状态模拟类 */
+  .is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* ── With Icon ── */
+  .link-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-inline-xs);
+  }
+  .link-icon svg {
+    flex-shrink: 0;
+    transition: transform var(--duration-fast) var(--easing-enter);
+  }
+  .link-icon:hover svg,
+  .link-icon.is-hover svg {
+    transform: translateX(1px);
+  }
+  .link-icon--external:hover svg,
+  .link-icon--external.is-hover svg {
+    transform: translate(1px, -1px);
+  }
+
+  /* ── 状态演示行 ── */
+  .state-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .state-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .state-label {
+    font-size: 11px;
+    color: var(--neutral-600);
+    letter-spacing: 0.04em;
+  }
+  .state-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .state-badge--default { background: rgba(25,133,161,0.1);  color: #1985A1; }
+  .state-badge--hover   { background: rgba(55,159,180,0.1);  color: #379FB4; }
+  .state-badge--active  { background: rgba(91,184,199,0.1);  color: #5BB8C7; }
+  .state-badge--disabled{ background: var(--neutral-100);    color: var(--neutral-500); }
+
+  /* ── 颜色块 ── */
+  .color-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .color-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--neutral-0);
+    border: 1px solid var(--neutral-200);
+    border-radius: 8px;
+  }
+  .color-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .color-chip-text .token  { font-size: 12px; font-weight: 500; color: var(--neutral-900); }
+  .color-chip-text .hex    { font-size: 11px; color: var(--neutral-600); margin-top: 1px; }
+  .color-chip-text .usage  { font-size: 11px; color: var(--neutral-500); margin-top: 1px; }
+
+  /* ── 文段示例 ── */
+  .prose-example {
+    background: var(--neutral-0);
+    border: 1px solid var(--neutral-200);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .prose-example p { line-height: 1.6; color: var(--neutral-900); }
+  .prose-meta { font-size: 11px; color: var(--neutral-500); margin-top: 8px; }
+
+  /* ── 方案对比 ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .compare-card {
+    background: var(--neutral-0);
+    border: 1px solid var(--neutral-200);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .compare-card__tag {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+  }
+  .tag--option-a { background: #ECF1F2; color: #13505B; }
+  .tag--option-b { background: rgba(25,133,161,0.08); color: #1985A1; }
+  .compare-card__title { font-size: 14px; font-weight: 500; color: var(--neutral-900); margin-bottom: 4px; }
+  .compare-card__desc  { font-size: 13px; color: var(--neutral-600); margin-bottom: 20px; line-height: 1.5; }
+  .compare-card p { font-size: 14px; line-height: 1.7; color: var(--neutral-900); }
+
+  /* ── 使用规则 ── */
+  .rule-list { list-style: none; padding: 0; }
+  .rule-list li {
+    font-size: 13px;
+    color: var(--neutral-700);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--neutral-100);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .rule-list li:last-child { border-bottom: none; }
+  .rule-list li::before { content: '—'; position: absolute; left: 0; color: var(--neutral-500); font-size: 11px; top: 9px; }
+
+  /* ── Token 表格 ── */
+  .token-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .token-table th { text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 600; color: var(--neutral-600); letter-spacing: 0.04em; border-bottom: 1px solid var(--neutral-200); }
+  .token-table td { padding: 10px 12px; border-bottom: 1px solid var(--neutral-100); color: var(--neutral-700); vertical-align: middle; }
+  .token-table tr:last-child td { border-bottom: none; }
+  .token-name { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: var(--neutral-900); background: var(--neutral-100); padding: 2px 6px; border-radius: 3px; }
+  .token-hex  { font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; }
+  .token-dot  { width: 16px; height: 16px; border-radius: 4px; display: inline-block; vertical-align: middle; margin-right: 6px; }
+
+  /* ── divider ── */
+  .divider { border: none; border-top: 1px solid var(--neutral-200); margin: 0 0 32px; }
+
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Link · 链接</h1>
+  <p class="ds-page-header__desc">内嵌于文字流中的跳转入口，区别于 Button（触发操作）</p>
+</header>
+
+<main class="content">
+
+  <!-- ① 状态总览 -->
+  <section class="section">
+    <h2 class="section-title">状态总览</h2>
+
+    <div class="group">
+      <div class="group-label">所有状态（下划线方案 A · 悬停时出现）</div>
+      <div class="state-row">
+        <div class="state-item">
+          <span class="state-badge state-badge--default">Default</span>
+          <a class="link link--underline-hover" href="#">查看文献</a>
+          <span class="state-label">Brand/Blue/500</span>
+        </div>
+        <div class="state-item">
+          <span class="state-badge state-badge--hover">Hover</span>
+          <a class="link link--underline-hover is-hover" href="#">查看文献</a>
+          <span class="state-label">Brand/Blue/400 · 下划线</span>
+        </div>
+        <div class="state-item">
+          <span class="state-badge state-badge--active">Active</span>
+          <a class="link link--underline-hover is-active" href="#">查看文献</a>
+          <span class="state-label">Brand/Blue/300 · 下划线</span>
+        </div>
+        <div class="state-item">
+          <span class="state-badge state-badge--disabled">Disabled</span>
+          <a class="link link--underline-hover is-disabled" href="#">查看文献</a>
+          <span class="state-label">opacity: 0.5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 颜色 Token -->
+  <section class="section">
+    <h2 class="section-title">颜色 Token</h2>
+    <div class="color-row">
+      <div class="color-chip">
+        <div class="color-swatch" style="background:#1985A1;"></div>
+        <div class="color-chip-text">
+          <div class="token">Brand/Blue/500</div>
+          <div class="hex">#1985A1</div>
+          <div class="usage">Default</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background:#379FB4;"></div>
+        <div class="color-chip-text">
+          <div class="token">Brand/Blue/400</div>
+          <div class="hex">#379FB4</div>
+          <div class="usage">Hover · 变亮</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background:#5BB8C7;"></div>
+        <div class="color-chip-text">
+          <div class="token">Brand/Blue/300</div>
+          <div class="hex">#5BB8C7</div>
+          <div class="usage">Active · 再亮</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background:#1985A1; opacity:0.5; border: 1px solid #E9ECEF;"></div>
+        <div class="color-chip-text">
+          <div class="token">Brand/Blue/500 · opacity 0.5</div>
+          <div class="hex">#1985A1 @ 50%</div>
+          <div class="usage">Disabled</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 在文字流中使用 -->
+  <section class="section">
+    <h2 class="section-title">在文字流中使用</h2>
+
+    <div class="prose-example">
+      <p style="font-size:16px; line-height:1.75;">
+        该研究发表于《Nature》，详见<a class="link link--underline-hover" href="#">原始论文</a>。研究团队通过
+        <a class="link link--underline-hover" href="#">多中心随机对照试验</a>验证了该假设，样本量达 12,000 人。
+      </p>
+      <div class="prose-meta">内容层正文 · 16px / line-height 1.75（--content-text-body）</div>
+    </div>
+
+    <div class="prose-example">
+      <p style="font-size:14px; line-height:1.6;">
+        参考文献来源已标注，可点击<a class="link link--underline-hover" href="#">查看详情</a>或
+        <a class="link link--underline-hover" href="#">导出引用</a>到文献管理工具。
+      </p>
+      <div class="prose-meta">界面层正文 · 14px / line-height 1.6（--ui-text-body）</div>
+    </div>
+
+    <div class="prose-example">
+      <p style="font-size:13px; line-height:1.6;">
+        共 48 篇文献 ·
+        <a class="link link--underline-hover" href="#">筛选条件</a>已保存 ·
+        <a class="link link--underline-hover" href="#">重置</a>
+      </p>
+      <div class="prose-meta">界面层小字 · 13px / line-height 1.6（--ui-text-small）</div>
+    </div>
+
+    <div class="prose-example">
+      <p style="font-size:12px; line-height:1.5; color: var(--neutral-600);">
+        数据来源：<a class="link link--underline-hover" href="#">PubMed</a> · 更新于 2026-05-18
+      </p>
+      <div class="prose-meta">界面层字幕 · 12px / line-height 1.5（--ui-text-caption）</div>
+    </div>
+  </section>
+
+  <!-- ④ 带图标变体 -->
+  <section class="section">
+    <h2 class="section-title">带图标变体</h2>
+
+    <div class="group">
+      <div class="group-label">Trailing 图标 · 外链（ArrowRightUp · IconPark）</div>
+      <div style="display:flex; align-items:center; gap:32px; flex-wrap:wrap;">
+        <!-- 正文尺寸 14px -->
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;">
+          <a class="link link--underline-hover link-icon link-icon--external" href="#" style="font-size:14px;">
+            查看原文
+            <svg width="14" height="14" viewBox="0 0 48 48" fill="none">
+              <!-- ArrowRightUp · IconPark -->
+              <path d="M19 11H37V29" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.5439 36.4559L36.9997 11" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <span style="font-size:11px;color:var(--neutral-500);">14px 正文</span>
+        </div>
+        <!-- 小字 13px -->
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;">
+          <a class="link link--underline-hover link-icon link-icon--external" href="#" style="font-size:13px;">
+            查看原文
+            <svg width="12" height="12" viewBox="0 0 48 48" fill="none">
+              <path d="M19 11H37V29" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.5439 36.4559L36.9997 11" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <span style="font-size:11px;color:var(--neutral-500);">13px 小字</span>
+        </div>
+        <!-- 内容层 16px -->
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;">
+          <a class="link link--underline-hover link-icon link-icon--external" href="#" style="font-size:16px;">
+            查看原文
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none">
+              <path d="M19 11H37V29" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.5439 36.4559L36.9997 11" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <span style="font-size:11px;color:var(--neutral-500);">16px 内容层</span>
+        </div>
+        <!-- Disabled -->
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;">
+          <a class="link link--underline-hover link-icon link-icon--external is-disabled" href="#" style="font-size:14px;">
+            查看原文
+            <svg width="14" height="14" viewBox="0 0 48 48" fill="none">
+              <path d="M19 11H37V29" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.5439 36.4559L36.9997 11" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <span style="font-size:11px;color:var(--neutral-500);">Disabled</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Leading 图标 · 链接标识（LinkOne · IconPark）</div>
+      <div style="display:flex; align-items:center; gap:32px; flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;">
+          <a class="link link--underline-hover link-icon" href="#" style="font-size:14px;">
+            <svg width="14" height="14" viewBox="0 0 48 48" fill="none">
+              <!-- LinkOne · IconPark -->
+              <path d="M26.2401 16.373L17.1001 7.23303C14.4388 4.57168 10.0653 4.6303 7.33158 7.36397C4.59791 10.0976 4.53929 14.4712 7.20064 17.1325L15.1359 25.0678" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32.9027 23.0031L40.838 30.9384C43.4994 33.5998 43.4407 37.9733 40.7071 40.707C37.9734 43.4407 33.5999 43.4993 30.9385 40.8379L21.7985 31.6979" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26.1093 26.1416C28.843 23.4079 28.9016 19.0344 26.2403 16.373" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21.7989 21.7984C19.0652 24.5321 19.0066 28.9056 21.6679 31.5669" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            doi: 10.1038/s41586-024-00001
+          </a>
+          <span style="font-size:11px;color:var(--neutral-500);">DOI / 引用链接</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;">
+          <a class="link link--underline-hover link-icon" href="#" style="font-size:13px;">
+            <svg width="12" height="12" viewBox="0 0 48 48" fill="none">
+              <path d="M26.2401 16.373L17.1001 7.23303C14.4388 4.57168 10.0653 4.6303 7.33158 7.36397C4.59791 10.0976 4.53929 14.4712 7.20064 17.1325L15.1359 25.0678" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32.9027 23.0031L40.838 30.9384C43.4994 33.5998 43.4407 37.9733 40.7071 40.707C37.9734 43.4407 33.5999 43.4993 30.9385 40.8379L21.7985 31.6979" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26.1093 26.1416C28.843 23.4079 28.9016 19.0344 26.2403 16.373" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21.7989 21.7984C19.0652 24.5321 19.0066 28.9056 21.6679 31.5669" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            来源链接
+          </a>
+          <span style="font-size:11px;color:var(--neutral-500);">13px 小字</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ⑥ 使用规则（草案） -->
+  <section class="section">
+    <h2 class="section-title">使用规则（草案）</h2>
+    <ul class="rule-list">
+      <li>Link 用于文字流中的跳转，触发操作（新建、删除、提交等）一律使用 Button</li>
+      <li>字号继承父级，不单独定义，字重 Regular（400），不加粗</li>
+      <li>外链（新标签打开）建议搭配 Trailing ArrowRightUp 图标，提示用户</li>
+      <li>深色背景上的 Link 颜色待后续扩展，暂不覆盖</li>
+      <li>不将 Link 单独作为页面主要操作入口，主要操作用 Button Primary / Tertiary</li>
+    </ul>
+  </section>
+
+</main>
+<script src="ds-shell.js"></script>
+</body>
+</html>

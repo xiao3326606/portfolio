@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkbox · 复选框 · 知本 Design System</title>
+  <style>
+    :root {
+      --brand-blue-500: #1985A1;
+      --brand-teal-500: #13505B;
+      --brand-teal-400: #2B727C;
+      --neutral-900: #212529;
+      --neutral-700: #495057;
+      --neutral-600: #6C757D;
+      --neutral-550: #899197;
+      --neutral-500: #ADB5BD;
+      --neutral-200: #E9ECEF;
+      --neutral-100: #F8F9FA;
+      --neutral-50:  #FCFCFC;
+      --neutral-0:   #FFFFFF;
+      --radius-xxs: 4px;
+      --space-inline-xs: 8px;
+      --space-stack-xs:  8px;
+      --space-inline-md: 16px;
+      --duration-fast: 150ms;
+      --easing-enter: ease-out;
+      --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--neutral-50);
+      color: var(--neutral-900);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .page-header {
+      background: var(--brand-teal-500);
+      padding: 40px 48px 32px;
+      color: #fff;
+    }
+    .header__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      margin-bottom: 20px;
+      transition: color 0.15s;
+    }
+    .header__back:hover { color: rgba(255,255,255,0.8); }
+    .page-header__label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 8px;
+    }
+    .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+    .page-header__desc  { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* ── Layout ── */
+    .content { padding: 48px; max-width: 960px; margin: 0 auto; }
+
+    /* ── Section ── */
+    .section { margin-bottom: 64px; }
+    .section__header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .section__title    { font-size: 18px; font-weight: 600; }
+    .section__subtitle { font-size: 13px; color: var(--neutral-600); }
+
+    .subsection { margin-bottom: 40px; }
+    .subsection__label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--neutral-600);
+      margin-bottom: 16px;
+    }
+
+    /* ── State grid ── */
+    .state-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .state-item { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .state-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--neutral-550);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Demo canvas ── */
+    .demo-canvas {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 32px;
+    }
+    .demo-canvas--dark {
+      background: var(--neutral-900);
+    }
+
+    /* ══════════════════════════════════
+       CHECKBOX COMPONENT
+    ══════════════════════════════════ */
+
+    /* Base structure */
+    .cb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-inline-xs);
+      cursor: pointer;
+      user-select: none;
+      line-height: 1;
+    }
+    .cb-item--top-align {
+      align-items: flex-start;
+    }
+
+    /* Hidden native input */
+    .cb-item input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    /* Visual box */
+    .cb-box {
+      position: relative;
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-xxs);
+      border: 1.5px solid var(--neutral-200);
+      background: var(--neutral-0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        border-color var(--duration-fast) var(--easing-enter),
+        background  var(--duration-fast) var(--easing-enter);
+    }
+
+    /* Hover overlay (::before) */
+    .cb-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xxs);
+      opacity: 0;
+      transition: opacity var(--duration-fast) var(--easing-enter);
+    }
+
+    /* Hover state — unchecked */
+    .cb-item:hover .cb-box {
+      border-color: var(--brand-blue-500);
+    }
+
+    /* Checked */
+    .cb-box--checked,
+    .cb-box--indeterminate {
+      border-color: var(--brand-blue-500);
+      background: var(--brand-blue-500);
+    }
+    .cb-box--checked::before,
+    .cb-box--indeterminate::before {
+      background: rgba(255,255,255,0.14);
+    }
+    .cb-item:hover .cb-box--checked::before,
+    .cb-item:hover .cb-box--indeterminate::before {
+      opacity: 1;
+    }
+
+    /* Icon inside box */
+    .cb-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: cbIconIn var(--duration-fast) var(--easing-enter);
+    }
+    @keyframes cbIconIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    /* Label */
+    .cb-label {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--neutral-900);
+    }
+
+    /* Disabled */
+    .cb-item--disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .cb-item--disabled:hover .cb-box {
+      border-color: var(--neutral-200);
+      background: var(--neutral-0);
+    }
+    .cb-item--disabled:hover .cb-box--checked,
+    .cb-item--disabled:hover .cb-box--indeterminate {
+      border-color: var(--brand-blue-500);
+      background: var(--brand-blue-500);
+    }
+
+    /* ── Forced static states (no JS needed) ── */
+    .cb-box--hover-unchecked {
+      border-color: var(--brand-blue-500);
+    }
+    .cb-box--hover-checked {
+      border-color: var(--brand-blue-500);
+      background: var(--brand-blue-500);
+    }
+    .cb-box--hover-checked::before {
+      opacity: 1;
+      background: rgba(255,255,255,0.14);
+    }
+
+    /* ── Group ── */
+    .cb-group--vertical {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-stack-xs);
+    }
+    .cb-group--horizontal {
+      display: flex;
+      flex-direction: row;
+      gap: var(--space-inline-md);
+      flex-wrap: wrap;
+    }
+
+    /* ── Spec table ── */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .spec-table th {
+      text-align: left;
+      padding: 8px 12px;
+      font-weight: 500;
+      color: var(--neutral-600);
+      background: var(--neutral-100);
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .spec-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--neutral-200);
+      color: var(--neutral-900);
+      vertical-align: top;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .token {
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 11px;
+      background: var(--neutral-100);
+      color: var(--brand-blue-500);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* ── Usage rules ── */
+    .rule-list { display: flex; flex-direction: column; gap: 8px; }
+    .rule-item {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--neutral-700);
+    }
+    .rule-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .rule-icon--do   { background: #EBFFE8; color: #1C7A27; }
+    .rule-icon--dont { background: #FFEAE8; color: #C0192A; }
+
+    /* ── Interactive demo ── */
+    .interactive-demo { display: flex; flex-direction: column; gap: var(--space-stack-xs); }
+    .interactive-demo .cb-item { cursor: pointer; pointer-events: auto; }
+    .interactive-demo input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Checkbox · 复选框</h1>
+  <p class="ds-page-header__desc">多选控件，支持勾选、取消勾选与半选三种状态</p>
+</header>
+
+<div class="content">
+
+  <!-- 1. 状态总览 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">状态总览</div>
+      <div class="section__subtitle">所有视觉状态（静态展示）</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div class="state-row">
+
+        <!-- Unchecked Default -->
+        <div class="state-item">
+          <div class="state-tag">Unchecked · Default</div>
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box"></div>
+            <span class="cb-label">选项文字</span>
+          </label>
+        </div>
+
+        <!-- Unchecked Hover -->
+        <div class="state-item">
+          <div class="state-tag">Unchecked · Hover</div>
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box cb-box--hover-unchecked"></div>
+            <span class="cb-label">选项文字</span>
+          </label>
+        </div>
+
+        <!-- Checked Default -->
+        <div class="state-item">
+          <div class="state-tag">Checked · Default</div>
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box cb-box--checked">
+              <span class="cb-icon">
+                <!-- IconPark · Check · path: M43 11L16.875 37L5 25.1818 -->
+                <svg width="10" height="10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <span class="cb-label">选项文字</span>
+          </label>
+        </div>
+
+        <!-- Checked Hover -->
+        <div class="state-item">
+          <div class="state-tag">Checked · Hover</div>
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box cb-box--hover-checked">
+              <span class="cb-icon">
+                <svg width="10" height="10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <span class="cb-label">选项文字</span>
+          </label>
+        </div>
+
+        <!-- Indeterminate Default -->
+        <div class="state-item">
+          <div class="state-tag">Indeterminate · Default</div>
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box cb-box--indeterminate" style="border-color: var(--brand-blue-500); background: var(--brand-blue-500);">
+              <span class="cb-icon">
+                <!-- IconPark · Minus · path: M10.5 24L38.5 24 -->
+                <svg width="10" height="10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10.5 24L38.5 24" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <span class="cb-label">选项文字</span>
+          </label>
+        </div>
+
+        <!-- Disabled Unchecked -->
+        <div class="state-item">
+          <div class="state-tag">Disabled · Unchecked</div>
+          <label class="cb-item cb-item--disabled">
+            <div class="cb-box"></div>
+            <span class="cb-label">选项文字</span>
+          </label>
+        </div>
+
+        <!-- Disabled Checked -->
+        <div class="state-item">
+          <div class="state-tag">Disabled · Checked</div>
+          <label class="cb-item cb-item--disabled">
+            <div class="cb-box cb-box--checked">
+              <span class="cb-icon">
+                <svg width="10" height="10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <span class="cb-label">选项文字</span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 1b. 主题对比 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">主题色对比</div>
+      <div class="section__subtitle">Blue（今日速递）vs Teal（全景）</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div style="display:flex; gap:48px; flex-wrap:wrap;">
+
+        <!-- Blue 列 -->
+        <div>
+          <div class="subsection__label" style="margin-bottom:16px;">Brand/Blue/500 · #1985A1</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box"></div>
+              <span class="cb-label">Unchecked</span>
+            </label>
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box" style="border-color:#1985A1;"></div>
+              <span class="cb-label">Unchecked · Hover</span>
+            </label>
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box" style="border-color:#1985A1; background:#1985A1;">
+                <span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <span class="cb-label">Checked</span>
+            </label>
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box" style="border-color:#1985A1; background:#1985A1; position:relative; overflow:hidden;">
+                <div style="position:absolute;inset:0;background:rgba(255,255,255,0.14);border-radius:4px;"></div>
+                <span class="cb-icon" style="position:relative;"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <span class="cb-label">Checked · Hover</span>
+            </label>
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box" style="border-color:#1985A1; background:#1985A1;">
+                <span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M10.5 24L38.5 24" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <span class="cb-label">Indeterminate</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 分割线 -->
+        <div style="width:1px; background:var(--neutral-200); align-self:stretch;"></div>
+
+        <!-- Teal 列 -->
+        <div>
+          <div class="subsection__label" style="margin-bottom:16px;">Brand/Teal/500 · #13505B</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box"></div>
+              <span class="cb-label">Unchecked</span>
+            </label>
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box" style="border-color:#13505B;"></div>
+              <span class="cb-label">Unchecked · Hover</span>
+            </label>
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box" style="border-color:#13505B; background:#13505B;">
+                <span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <span class="cb-label">Checked</span>
+            </label>
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box" style="border-color:#13505B; background:#13505B; position:relative; overflow:hidden;">
+                <div style="position:absolute;inset:0;background:rgba(255,255,255,0.14);border-radius:4px;"></div>
+                <span class="cb-icon" style="position:relative;"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <span class="cb-label">Checked · Hover</span>
+            </label>
+            <label class="cb-item" style="pointer-events:none;">
+              <div class="cb-box" style="border-color:#13505B; background:#13505B;">
+                <span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M10.5 24L38.5 24" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <span class="cb-label">Indeterminate</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 可交互示例 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">可交互示例</div>
+      <div class="section__subtitle">可点击切换状态</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div class="interactive-demo" id="interactiveDemo">
+
+        <label class="cb-item">
+          <input type="checkbox" onchange="syncBox(this)">
+          <div class="cb-box"></div>
+          <span class="cb-label">机器学习</span>
+        </label>
+
+        <label class="cb-item">
+          <input type="checkbox" checked onchange="syncBox(this)">
+          <div class="cb-box cb-box--checked">
+            <span class="cb-icon">
+              <svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <span class="cb-label">深度学习</span>
+        </label>
+
+        <label class="cb-item">
+          <input type="checkbox" onchange="syncBox(this)">
+          <div class="cb-box"></div>
+          <span class="cb-label">计算机视觉</span>
+        </label>
+
+        <label class="cb-item cb-item--disabled">
+          <input type="checkbox" disabled>
+          <div class="cb-box"></div>
+          <span class="cb-label">自然语言处理（禁用）</span>
+        </label>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 全选 / Indeterminate 示例 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">全选控制</div>
+      <div class="section__subtitle">子项部分选中时，父级显示 Indeterminate 状态</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div class="interactive-demo" style="gap: 12px;">
+
+        <!-- 父级 -->
+        <label class="cb-item" id="parentCb" style="cursor:pointer;">
+          <input type="checkbox" id="parentInput" onchange="toggleAll(this)">
+          <div class="cb-box cb-box--indeterminate" id="parentBox">
+            <span class="cb-icon" id="parentIcon">
+              <svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M10.5 24L38.5 24" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <span class="cb-label" style="font-weight:500;">全部领域</span>
+        </label>
+
+        <!-- 子项 -->
+        <div style="padding-left: 24px; display: flex; flex-direction: column; gap: 8px;">
+
+          <label class="cb-item" style="cursor:pointer;">
+            <input type="checkbox" class="child-cb" checked onchange="updateParent()">
+            <div class="cb-box cb-box--checked">
+              <span class="cb-icon">
+                <svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <span class="cb-label">生命科学</span>
+          </label>
+
+          <label class="cb-item" style="cursor:pointer;">
+            <input type="checkbox" class="child-cb" onchange="updateParent()">
+            <div class="cb-box"></div>
+            <span class="cb-label">材料科学</span>
+          </label>
+
+          <label class="cb-item" style="cursor:pointer;">
+            <input type="checkbox" class="child-cb" onchange="updateParent()">
+            <div class="cb-box"></div>
+            <span class="cb-label">人工智能</span>
+          </label>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 组合排列 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Checkbox Group · 组合排列</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">垂直排列 · gap 8px（--space-stack-xs）</div>
+      <div class="demo-canvas">
+        <div class="cb-group--vertical">
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box cb-box--checked">
+              <span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <span class="cb-label">机器学习</span>
+          </label>
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box"></div>
+            <span class="cb-label">深度学习</span>
+          </label>
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box cb-box--checked">
+              <span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <span class="cb-label">计算机视觉</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">水平排列 · gap 16px（--space-inline-md）</div>
+      <div class="demo-canvas">
+        <div class="cb-group--horizontal">
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box cb-box--checked">
+              <span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <span class="cb-label">机器学习</span>
+          </label>
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box"></div>
+            <span class="cb-label">深度学习</span>
+          </label>
+          <label class="cb-item" style="pointer-events:none;">
+            <div class="cb-box cb-box--checked">
+              <span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <span class="cb-label">计算机视觉</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">多行标签 · 控件顶部对齐</div>
+      <div class="demo-canvas">
+        <div class="cb-group--vertical">
+          <label class="cb-item cb-item--top-align" style="pointer-events:none;">
+            <div class="cb-box cb-box--checked" style="margin-top: 1px;">
+              <span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <span class="cb-label" style="max-width:280px;">接受邮件通知，包括每周的文献推送摘要、领域动态更新以及与我关注方向相关的热点论文</span>
+          </label>
+          <label class="cb-item cb-item--top-align" style="pointer-events:none;">
+            <div class="cb-box" style="margin-top: 1px;"></div>
+            <span class="cb-label" style="max-width:280px;">接受产品功能更新提醒，帮助我了解最新功能改进</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 规格速查 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">规格速查</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">尺寸与间距 · 仅 Medium 一个尺寸</div>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>属性</th>
+            <th>值</th>
+            <th>Token</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>控件尺寸（Medium）</td><td>16 × 16px</td><td>—</td></tr>
+          <tr><td>圆角</td><td>4px</td><td><span class="token">radius-xxs</span></td></tr>
+          <tr><td>图标尺寸</td><td>10px</td><td>—</td></tr>
+          <tr><td>描边宽度</td><td>1px inside</td><td>—</td></tr>
+          <tr><td>控件 ↔ 标签间距</td><td>8px</td><td><span class="token">--space-inline-xs</span></td></tr>
+          <tr><td>Group 垂直间距</td><td>8px</td><td><span class="token">--space-stack-xs</span></td></tr>
+          <tr><td>Group 水平间距</td><td>16px</td><td><span class="token">--space-inline-md</span></td></tr>
+          <tr><td>标签字号</td><td>14px / 行高 1.5</td><td><span class="token">--ui-text-body</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">状态颜色 · Active 色跟随当前产品主题色（Blue / Teal）</div>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>状态</th>
+            <th>描边</th>
+            <th>背景</th>
+            <th>图标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Unchecked · Default</td>
+            <td><span class="token">Neutral/200</span> #E9ECEF</td>
+            <td><span class="token">Neutral/0</span> #FFFFFF</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Unchecked · Hover</td>
+            <td>主题色</td>
+            <td><span class="token">Neutral/0</span> #FFFFFF</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Checked · Default</td>
+            <td>主题色</td>
+            <td>主题色</td>
+            <td>IconPark · Check · <span class="token">Neutral/0</span></td>
+          </tr>
+          <tr>
+            <td>Checked · Hover</td>
+            <td>主题色</td>
+            <td>主题色 + 叠 <span class="token">rgba(255,255,255,0.14)</span></td>
+            <td>IconPark · Check · <span class="token">Neutral/0</span></td>
+          </tr>
+          <tr>
+            <td>Indeterminate · Default</td>
+            <td>主题色</td>
+            <td>主题色</td>
+            <td>IconPark · Minus · <span class="token">Neutral/0</span></td>
+          </tr>
+          <tr>
+            <td>Disabled（任意态）</td>
+            <td colspan="3">整体 <span class="token">opacity: 0.5</span>，pointer-events: none，不响应 hover</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">动效</div>
+      <table class="spec-table">
+        <thead>
+          <tr><th>动作</th><th>时长</th><th>缓动</th><th>图标动效</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>勾选 / 取消</td>
+            <td><span class="token">--duration-fast</span> 150ms</td>
+            <td><span class="token">--easing-enter</span> ease-out</td>
+            <td>入场：scale 0.7→1 + fade；离场：fade</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6. 使用规则 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">使用规则</div>
+    </div>
+    <div class="rule-list">
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>标签文字超出一行时，控件与标签顶部对齐（<code style="font-size:12px;background:#F8F9FA;padding:1px 4px;border-radius:3px;">align-items: flex-start</code>）</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>子项部分选中时，父级 Checkbox 使用 Indeterminate 状态</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>无可见标签时，必须提供 <code style="font-size:12px;background:#F8F9FA;padding:1px 4px;border-radius:3px;">aria-label</code> 保证无障碍访问</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>单独一个 Checkbox 如果只是用来开关某个功能，优先换成 Toggle</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>禁止在无任何说明的情况下单独使用无标签 Checkbox</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // 同步单个 checkbox 的视觉状态
+  function syncBox(input) {
+    const box = input.nextElementSibling;
+    if (input.checked) {
+      box.classList.add('cb-box--checked');
+      box.innerHTML = '<span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    } else {
+      box.classList.remove('cb-box--checked');
+      box.innerHTML = '';
+    }
+  }
+
+  // 全选控制
+  function toggleAll(parentInput) {
+    const children = document.querySelectorAll('.child-cb');
+    children.forEach(cb => {
+      cb.checked = parentInput.checked;
+      syncChildBox(cb);
+    });
+    updateParentBox(parentInput.checked ? 'checked' : 'unchecked');
+  }
+
+  function updateParent() {
+    const children = document.querySelectorAll('.child-cb');
+    const checkedCount = [...children].filter(cb => cb.checked).length;
+    const total = children.length;
+    if (checkedCount === 0) updateParentBox('unchecked');
+    else if (checkedCount === total) updateParentBox('checked');
+    else updateParentBox('indeterminate');
+  }
+
+  function updateParentBox(state) {
+    const box = document.getElementById('parentBox');
+    const icon = document.getElementById('parentIcon');
+    box.classList.remove('cb-box--checked', 'cb-box--indeterminate');
+    if (state === 'checked') {
+      box.classList.add('cb-box--checked');
+      icon.innerHTML = '<svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      box.appendChild(icon);
+    } else if (state === 'indeterminate') {
+      box.classList.add('cb-box--indeterminate');
+      icon.innerHTML = '<svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M10.5 24L38.5 24" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      box.appendChild(icon);
+    } else {
+      icon.innerHTML = '';
+    }
+  }
+
+  function syncChildBox(cb) {
+    const box = cb.nextElementSibling;
+    if (cb.checked) {
+      box.classList.add('cb-box--checked');
+      box.innerHTML = '<span class="cb-icon"><svg width="10" height="10" viewBox="0 0 48 48" fill="none"><path d="M43 11L16.875 37L5 25.1818" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    } else {
+      box.classList.remove('cb-box--checked');
+      box.innerHTML = '';
+    }
+  }
+
+  // 同步 child-cb 的视觉
+  document.querySelectorAll('.child-cb').forEach(cb => {
+    cb.addEventListener('change', function() { syncChildBox(this); });
+  });
+</script>
+
+<script src="ds-shell.js"></script>
+</body>
+</html>

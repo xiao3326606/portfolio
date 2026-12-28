@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badge · 徽标 · 知本 Design System</title>
+<style>
+  :root {
+    --color-brand-500:   #1985A1;
+    --color-brand-50:    #E8FEFF;
+    --color-teal-700:    #13505B;
+    --color-danger-600:  #C0192A;
+    --color-danger-50:   #FFEAE8;
+    --color-success-500: #4DA852;
+    --color-success-50:  #EBFFE8;
+    --color-warning-500: #F48A29;
+    --color-warning-50:  #FFF3E8;
+    --color-gray-500:    #ADB5BD;
+    --color-gray-100:    #F8F9FA;
+    --color-gray-200:    #E9ECEF;
+    --color-gray-600:    #6C757D;
+    --color-gray-700:    #495057;
+    --color-gray-900:    #212529;
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: #FCFCFC; color: var(--color-gray-900); }
+
+  /* ── Page Header ── */
+  .page-header { background: #13505B; padding: 40px 48px 32px; color: #fff; }
+  .header__back { display: inline-flex; align-items: center; font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 20px; transition: color 0.15s; }
+  .header__back:hover { color: rgba(255,255,255,0.8); }
+  .page-header__label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+  .page-header__desc { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .content { padding: 48px; max-width: 1020px; margin: 0 auto; }
+
+  .section { margin-bottom: 52px; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-gray-600);
+    margin-bottom: 24px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+
+  .group { margin-bottom: 28px; }
+  .group-label { font-size: 12px; color: var(--color-gray-600); margin-bottom: 14px; font-weight: 500; }
+
+  .row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .row--lg { gap: 24px; }
+
+  /* ── Badge: Dot ── */
+  .badge-dot {
+    display: inline-block;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+  .badge-dot--sm { width: 6px; height: 6px; }
+  .badge-dot--md { width: 8px; height: 8px; }
+  .badge-dot--bordered { outline: 2px solid #fff; }
+
+  /* ── Badge: Count ── */
+  .badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 16px;
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  /* ── Badge: Label ── */
+  .badge-label {
+    display: inline-flex;
+    align-items: center;
+    height: 16px;
+    padding: 0 6px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* ── 颜色：实色（用于 Dot / Count） ── */
+  .badge-danger   { background: var(--color-danger-600); }
+  .badge-brand    { background: var(--color-brand-500); }
+  .badge-success  { background: var(--color-success-500); }
+  .badge-warning  { background: var(--color-warning-500); }
+  .badge-neutral  { background: var(--color-gray-500); }
+
+  /* ── 颜色：Subtle（用于 Label） ── */
+  .badge-label-danger  { background: var(--color-danger-50);  color: var(--color-danger-600); }
+  .badge-label-brand   { background: var(--color-brand-50);   color: var(--color-brand-500); }
+  .badge-label-success { background: var(--color-success-50); color: var(--color-success-500); }
+  .badge-label-warning { background: var(--color-warning-50); color: var(--color-warning-500); }
+  .badge-label-neutral { background: var(--color-gray-100);   color: var(--color-gray-600); }
+
+  /* ── 叠加宿主容器 ── */
+  .badge-host {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .badge-overlay {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+  }
+  .badge-overlay--dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+  }
+
+  /* 图标占位块 */
+  .icon-block {
+    width: 36px;
+    height: 36px;
+    background: var(--color-gray-100);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-gray-600);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-block--dark {
+    background: var(--color-teal-700);
+    color: #fff;
+  }
+
+  /* 行内示例 */
+  .inline-demo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--color-gray-700);
+  }
+
+  /* 对比展示框 */
+  .compare-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+    background: var(--color-gray-100);
+    padding: 20px 24px;
+    border-radius: 8px;
+  }
+  .compare-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .compare-item__label { font-size: 11px; color: var(--color-gray-600); }
+
+  .divider-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .divider-row__label { font-size: 11px; color: var(--color-gray-500); white-space: nowrap; min-width: 64px; }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Badge · 徽标</h1>
+  <p class="ds-page-header__desc">Dot / Count / Label 三种形式，状态指示与计数标记</p>
+</header>
+
+<div class="content">
+
+<!-- ─── Dot ─── -->
+<div class="section">
+  <div class="section-title">Dot · 圆点</div>
+
+  <div class="group">
+    <div class="group-label">颜色变体 · 8px / 描边</div>
+    <div class="row">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge-dot badge-dot--md badge-danger badge-dot--bordered"></span>
+        <span style="font-size:12px;color:var(--color-gray-600);">Danger · 未读/紧急（已读时圆点消失）</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">尺寸对比（Danger）</div>
+    <div class="compare-box">
+      <div class="compare-item">
+        <span class="badge-dot badge-dot--sm badge-danger badge-dot--bordered"></span>
+        <span class="compare-item__label">6px · 文字/小元素</span>
+      </div>
+      <div class="compare-item">
+        <span class="badge-dot badge-dot--md badge-danger badge-dot--bordered"></span>
+        <span class="compare-item__label">8px · 图标/头像</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">叠加在图标上 · 右上角 · 描边防融色效果</div>
+    <div class="row row--lg">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="badge-host">
+          <div class="icon-block">☰</div>
+          <span class="badge-dot badge-dot--md badge-danger badge-overlay--dot badge-dot--bordered"></span>
+        </div>
+        <span style="font-size:11px;color:var(--color-gray-600);">浅色图标</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="badge-host">
+          <div class="icon-block icon-block--dark">☰</div>
+          <span class="badge-dot badge-dot--md badge-danger badge-overlay--dot badge-dot--bordered"></span>
+        </div>
+        <span style="font-size:11px;color:var(--color-gray-600);">深色图标·描边防融色</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">纯文字后行内跟随 · Small 6px · 间距 4px</div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+
+      <div class="inline-demo">
+        <span>消息</span>
+        <span class="badge-dot badge-dot--sm badge-danger badge-dot--bordered"></span>
+      </div>
+
+      <div class="inline-demo">
+        <span>文献集</span>
+        <span class="badge-dot badge-dot--sm badge-danger badge-dot--bordered"></span>
+      </div>
+      <div class="inline-demo">
+        <span>待处理任务</span>
+        <span class="badge-dot badge-dot--sm badge-danger badge-dot--bordered"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Count ─── -->
+<div class="section">
+  <div class="section-title">Count · 数字</div>
+
+  <div class="group">
+    <div class="group-label">颜色变体</div>
+    <div class="row">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge-count badge-danger">3</span>
+        <span style="font-size:12px;color:var(--color-gray-600);">Danger · 未读/紧急（计数为 0 时 badge 隐藏）</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">叠加在图标上</div>
+    <div class="row row--lg">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="badge-host">
+          <div class="icon-block">🔔</div>
+          <span class="badge-count badge-danger badge-overlay">3</span>
+        </div>
+        <span style="font-size:11px;color:var(--color-gray-600);">单位数</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="badge-host">
+          <div class="icon-block">🔔</div>
+          <span class="badge-count badge-danger badge-overlay">12</span>
+        </div>
+        <span style="font-size:11px;color:var(--color-gray-600);">双位数</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="badge-host">
+          <div class="icon-block">🔔</div>
+          <span class="badge-count badge-danger badge-overlay">99+</span>
+        </div>
+        <span style="font-size:11px;color:var(--color-gray-600);">99+ 截断</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">行内独立使用</div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="inline-demo">
+        <span>文献集</span>
+        <span class="badge-count badge-danger">3</span>
+      </div>
+      <div class="inline-demo">
+        <span>待处理</span>
+        <span class="badge-count badge-warning">12</span>
+      </div>
+      <div class="inline-demo">
+        <span>已完成</span>
+        <span class="badge-count badge-neutral">28</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Label ─── -->
+<div class="section">
+  <div class="section-title">Label · 文字标记</div>
+
+  <div class="group">
+    <div class="group-label">颜色变体 · 圆角矩形</div>
+    <div class="row">
+      <span class="badge-label badge-label-danger">紧急</span>
+      <span class="badge-label badge-label-brand">New</span>
+      <span class="badge-label badge-label-success">已上线</span>
+      <span class="badge-label badge-label-warning">Beta</span>
+      <span class="badge-label badge-label-neutral">已归档</span>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">中英文混用示例</div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="inline-demo">
+        <span style="font-weight:500;">AI 对话</span>
+        <span class="badge-label badge-label-brand">New</span>
+      </div>
+      <div class="inline-demo">
+        <span style="font-weight:500;">全景模块</span>
+        <span class="badge-label badge-label-warning">Beta</span>
+      </div>
+      <div class="inline-demo">
+        <span style="font-weight:500;">全文检索</span>
+        <span class="badge-label badge-label-success">已上线</span>
+      </div>
+      <div class="inline-demo">
+        <span style="font-weight:500;">数据导出</span>
+        <span class="badge-label badge-label-danger">即将下线</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">叠加在图标上</div>
+    <div class="row row--lg">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="badge-host">
+          <div class="icon-block">📄</div>
+          <span class="badge-label badge-label-brand badge-overlay" style="right:-8px;">New</span>
+        </div>
+        <span style="font-size:11px;color:var(--color-gray-600);">图标 + Label</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /.content -->
+<script src="ds-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modal · 弹窗 · 知本 Design System</title>
+<style>
+  :root {
+    --teal-700: #13505B;
+    --brand-500: #1985A1;
+    --gray-900: #212529;
+    --gray-800: #383E46;
+    --gray-700: #495057;
+    --gray-600: #6C757D;
+    --gray-550: #8C959D;
+    --gray-500: #ADB5BD;
+    --gray-400: #CED4DA;
+    --gray-300: #DEE2E6;
+    --gray-200: #E9ECEF;
+    --gray-100: #F8F9FA;
+    --gray-50:  #FCFCFC;
+    --neutral-special: #ECF1F2;
+    --text-tertiary: #495057; /* Semantic/Text/Tertiary = Neutral/700 */
+    --red-600: #C0192A;
+    --red-50: #FFEAE8;
+    --green-500: #4DA852;
+    --green-50: #EBFFE8;
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --shadow-m: 0px 4px 12px -2px rgba(22,50,57,0.08), 0px 3px 6px -3px rgba(22,50,57,0.12);
+    --shadow-xl: 0px 9px 44px -2px rgba(24,39,75,0.14), 0px 4px 14px -3px rgba(22,50,57,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--gray-50); color: var(--gray-900); min-height: 100vh; }
+
+  /* ── 页头 ── */
+  .header { background: var(--teal-700); padding: 40px 64px 36px; }
+  .header__back {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    text-decoration: none; margin-bottom: 16px; transition: color .15s;
+  }
+  .header__back:hover { color: rgba(255,255,255,0.85); }
+  .header__label { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .header__title { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .header__desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ── 主区 ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 48px 64px 80px; }
+  .section { margin-bottom: 56px; }
+  .section__header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  .section__title { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-600); white-space: nowrap; }
+  .section__line { flex: 1; height: 1px; background: var(--gray-200); }
+
+  /* ── spec-block ── */
+  .spec-block { background: #fff; border: 1px solid var(--gray-200); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .spec-block__preview {
+    background: var(--gray-100);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; overflow: hidden;
+  }
+  .spec-block__body { padding: 24px 28px; }
+  .spec-block__name { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 16px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 500; color: var(--gray-600); padding: 6px 12px 6px 0; border-bottom: 1px solid var(--gray-200); font-size: 12px; }
+  td { padding: 8px 12px 8px 0; color: var(--gray-800); border-bottom: 1px solid var(--gray-100); vertical-align: top; line-height: 1.5; }
+  tr:last-child td { border-bottom: none; }
+  td code { background: var(--gray-100); padding: 1px 5px; border-radius: 3px; font-size: 12px; font-family: "SF Mono","Menlo",monospace; color: var(--teal-700); }
+  .sub-title { font-size: 12px; font-weight: 600; color: var(--gray-600); letter-spacing: .05em; text-transform: uppercase; margin: 20px 0 10px; }
+
+  .type-table { background: #fff; border: 1px solid var(--gray-200); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .type-table table { margin: 0; }
+  .type-table th, .type-table td { padding: 10px 16px; }
+  .type-table thead { background: var(--gray-100); }
+
+  /* ── 模拟页面背景 ── */
+  .page-bg {
+    width: 100%;
+    min-height: 320px;
+    background: var(--gray-100);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* 背景里的假页面骨架 */
+  .fake-page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+  .fake-sidebar {
+    width: 200px;
+    height: 100%;
+    background: var(--teal-700);
+    flex-shrink: 0;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fake-sidebar__item {
+    height: 32px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+  }
+  .fake-sidebar__item--active {
+    background: rgba(255,255,255,0.16);
+  }
+  .fake-content {
+    flex: 1;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .fake-row {
+    height: 10px;
+    border-radius: 4px;
+    background: var(--gray-300);
+  }
+  .fake-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .fake-card {
+    height: 52px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--gray-200);
+  }
+
+  /* 遮罩 */
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(33,37,41,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Modal 真实样式 ── */
+  .modal {
+    background: #fff;
+    box-shadow: var(--shadow-xl);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 30px 16px;
+    flex-shrink: 0;
+  }
+  .modal__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1.3;
+  }
+  .modal__close {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray-500);
+    cursor: pointer;
+    flex-shrink: 0;
+    border-radius: 4px;
+    transition: color 0.15s, background 0.12s;
+  }
+  .modal__close:hover { color: var(--gray-900); background: var(--gray-200); }
+  .modal__content {
+    padding: 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    color: var(--text-tertiary); /* Semantic/Text/Tertiary */
+  }
+  .modal__footer {
+    padding: 30px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
+  /* 按钮 */
+  .btn {
+    height: 38px; padding: 0 20px; border-radius: 4px;
+    font-size: 14px; font-family: var(--font);
+    display: inline-flex; align-items: center;
+    cursor: pointer; border: none; white-space: nowrap;
+    font-weight: 400; position: relative; overflow: hidden;
+  }
+  .btn::before { content: ''; position: absolute; inset: 0; background: transparent; border-radius: inherit; transition: background 0.12s; pointer-events: none; }
+  .btn--ghost    { background: var(--gray-200); color: var(--gray-900); }
+  .btn--ghost:hover::before    { background: rgba(0,0,0,0.06); }
+  .btn--tertiary { background: var(--gray-900); color: #fff; }
+  .btn--tertiary:hover::before { background: rgba(255,255,255,0.14); }
+  .btn--danger   { background: var(--red-600); color: #fff; }
+  .btn--danger:hover::before   { background: rgba(255,255,255,0.14); }
+
+  /* 表单元素 */
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 13px; font-weight: 500; color: var(--gray-700); }
+  .form-label span { color: var(--gray-500); font-weight: 400; margin-left: 4px; }
+  .form-input {
+    height: 48px; border-radius: 8px; /* radius-s */
+    border: 1px solid var(--gray-200);
+    padding: 0 16px;
+    font-size: 16px; font-family: var(--font);
+    color: var(--gray-700);
+    background: #fff;
+    outline: none;
+  }
+  .form-input--focus { border-color: var(--brand-500); }
+  .form-textarea {
+    border-radius: 8px; /* radius-s */
+    border: 1px solid var(--gray-200);
+    padding: 12px 16px;
+    font-size: 14px; font-family: var(--font);
+    color: var(--gray-700);
+    background: #fff;
+    resize: none;
+    line-height: 1.6;
+    outline: none;
+  }
+
+  /* 危险提示 */
+  .danger-hint {
+    font-size: 16px; color: var(--text-tertiary); line-height: 1.7;
+  }
+  .danger-count {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--red-50); color: var(--red-600);
+    font-size: 13px; font-weight: 500;
+    padding: 2px 8px; border-radius: 4px;
+    margin-left: 4px;
+  }
+
+  /* 大型 modal 内容：文献详情 */
+  .paper-title {
+    font-size: 18px; font-weight: 600; color: var(--gray-900);
+    line-height: 1.5;
+  }
+  .paper-meta {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .tag {
+    display: inline-flex; align-items: center;
+    height: 20px; padding: 0 8px;
+    border-radius: 4px;
+    font-size: 12px; font-weight: 500;
+  }
+  .tag--teal    { background: #F7FBFB; color: #2B727C; }
+  .tag--neutral { background: var(--neutral-special); color: var(--gray-700); }
+  .tag--green   { background: var(--green-50); color: var(--green-500); }
+  .tag--outlined { background: transparent; border: 1px solid var(--gray-400); color: var(--gray-700); }
+  .meta-item {
+    font-size: 13px; color: var(--gray-600);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gray-400); }
+  .abstract-label {
+    font-size: 12px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--gray-500);
+  }
+  .abstract-text {
+    font-size: 15px; color: var(--gray-700); line-height: 1.75;
+  }
+
+  /* ── M 规格 · 全景节点反馈弹窗（照搬源码） ── */
+  .m-fb-scope {
+    --teal-400: #2B727C;
+    --teal-500: #13505B;
+    --n-900: #212529;
+    --n-700: #495057;
+    --n-600: #6C757D;
+    --n-550: #899197;
+    --n-500: #ADB5BD;
+    --n-450: #C4C9CE;
+    --n-300: #DEE2E6;
+    --n-200: #E9ECEF;
+    --n-50:  #FCFCFC;
+    --n-0:   #FFFFFF;
+    --fw-regular:  400;
+    --fw-medium:   500;
+    --fw-semibold: 600;
+    --radius-xxs: 4px;
+    --radius-xs:  6px;
+    --radius-l:  16px;
+    --shadow-xl: 0 9px 44px -2px rgba(24,39,75,.14), 0 4px 14px -3px rgba(22,50,57,.12);
+    width: 100%;
+  }
+  .m-fb-scope .modal {
+    background: var(--n-0);
+    width: 600px;
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+  .m-fb-scope .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px 30px 12px;
+    min-height: 70px;
+  }
+  .m-fb-scope .modal-header-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .m-fb-scope .modal-title {
+    font-size: 18px;
+    font-weight: var(--fw-semibold);
+    color: var(--n-900);
+  }
+  .m-fb-scope .modal-subtitle {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--n-550);
+  }
+  .m-fb-scope .modal-close {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    border: none; background: none; cursor: pointer;
+    border-radius: var(--radius-xxs);
+    color: var(--n-600);
+    flex-shrink: 0;
+    transition: background 0.12s;
+  }
+  .m-fb-scope .modal-close:hover { background: var(--n-200); }
+  .m-fb-scope .modal-content {
+    padding: 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-stack-lg);
+  }
+  .m-fb-scope .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 30px;
+  }
+  .m-fb-scope .modal-btn {
+    height: 38px;
+    padding: 0 20px;
+    border-radius: var(--radius-xs);
+    font-size: 14px;
+    font-weight: var(--fw-regular);
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    position: relative; overflow: hidden;
+  }
+  .m-fb-scope .modal-btn::before { content: ''; position: absolute; inset: 0; background: transparent; border-radius: inherit; transition: background 0.12s; pointer-events: none; }
+  .m-fb-scope .modal-btn-ghost { background: var(--n-200); color: var(--n-900); }
+  .m-fb-scope .modal-btn-ghost:hover::before { background: rgba(0,0,0,0.06); }
+  .m-fb-scope .modal-btn-primary { background: var(--n-900); color: var(--n-0); }
+  .m-fb-scope .modal-btn-primary:hover::before { background: rgba(255,255,255,0.14); }
+  .m-fb-scope .fb-modal-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0 0 16px 0;
+  }
+  .m-fb-scope .fb-modal-checks label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--n-700);
+    cursor: pointer;
+    padding: 8px 12px;
+    border: 1px solid var(--n-200);
+    border-radius: var(--radius-xs);
+    background: var(--n-0);
+    transition: border-color .12s, background .12s, color .12s;
+    position: relative;
+  }
+  .m-fb-scope .fb-modal-checks label:hover {
+    border-color: var(--n-300);
+    background: var(--n-50);
+  }
+  .m-fb-scope .fb-modal-checks input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .m-fb-scope .fb-card-icon {
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .m-fb-scope .fb-card-icon svg { width: 14px; height: 14px; }
+  .m-fb-scope .fb-card-text { flex: 1; }
+  .m-fb-scope .fb-card-chk {
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity .12s;
+  }
+  .m-fb-scope .fb-modal-checks label:has(input:checked) { color: var(--teal-400); }
+  .m-fb-scope .fb-modal-checks label:has(input:checked) .fb-card-chk { opacity: 1; }
+  .m-fb-scope .fb-modal-opt-label {
+    font-size: 14px;
+    font-weight: var(--fw-medium);
+    color: var(--n-700);
+    margin: 0 0 8px 0;
+  }
+  .m-fb-scope .fb-modal-opt-label span {
+    color: var(--n-450);
+    font-size: 13px;
+    margin-left: 4px;
+  }
+  .m-fb-scope .fb-modal-textarea {
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--n-200);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.55;
+    resize: vertical;
+    color: var(--n-900);
+    background: var(--n-0);
+  }
+  .m-fb-scope .fb-modal-textarea::placeholder { color: var(--n-500); }
+  .m-fb-scope .fb-modal-textarea:focus {
+    outline: none;
+    border-color: var(--teal-500);
+  }
+
+  .footer { text-align: center; padding: 32px; font-size: 12px; color: var(--gray-400); border-top: 1px solid var(--gray-200); }
+</style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Modal · 弹窗</h1>
+  <p class="ds-page-header__desc">居中展示，配合遮罩层阻断当前流程。适用于确认操作、表单录入、内容预览。</p>
+</header>
+
+<div class="main">
+
+  <!-- 类型选型 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">类型选型</div>
+      <div class="section__line"></div>
+    </div>
+    <div class="type-table">
+      <table>
+        <thead><tr><th>类型</th><th>特征</th><th>适用场景</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Modal 弹窗</strong></td><td>居中 · 有遮罩 · 阻断当前流程</td><td>确认操作、表单录入、预览内容</td></tr>
+          <tr><td><strong>Drawer 抽屉</strong></td><td>侧滑 · 有遮罩 · 不完全阻断</td><td>详情面板、筛选配置、属性编辑</td></tr>
+          <tr><td><strong>Popover 气泡</strong></td><td>锚点定位 · 无遮罩 · 点外关闭</td><td>操作菜单、快捷操作、补充说明</td></tr>
+          <tr><td><strong>Tooltip</strong></td><td>Hover 触发 · 纯文字 · 无交互</td><td>图标说明、截断文字展开</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="type-table">
+      <table>
+        <thead><tr><th colspan="2">通用规范</th></tr></thead>
+        <tbody>
+          <tr><td style="width:200px;color:var(--gray-600);">Esc 关闭</td><td>所有弹层均支持</td></tr>
+          <tr><td style="color:var(--gray-600);">页面滚动</td><td>Modal 打开时页面主体禁止滚动；Popover 打开时不限制</td></tr>
+          <tr><td style="color:var(--gray-600);">焦点管理</td><td>Modal 打开后键盘焦点锁定在内部，关闭后焦点回到触发元素</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ Modal ═══ -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Modal · 弹窗</div>
+      <div class="section__line"></div>
+    </div>
+
+    <!-- 规格表 -->
+    <div class="spec-block">
+      <div class="spec-block__body">
+        <div class="spec-block__name">尺寸规格</div>
+        <table>
+          <thead><tr><th>规格</th><th>宽度</th><th>圆角</th><th>典型场景</th></tr></thead>
+          <tbody>
+            <tr><td>S</td><td>480px</td><td>10px</td><td>确认操作、警示提示</td></tr>
+            <tr><td>M</td><td>600px</td><td>16px</td><td>轻量表单、反馈收集</td></tr>
+            <tr><td>L</td><td>720px</td><td>16px</td><td>表单录入、设置项</td></tr>
+            <tr><td>XL</td><td>80vw</td><td>20px</td><td>内容预览、详情展示</td></tr>
+            <tr><td>最大高度</td><td colspan="3">max-height: 80vh，超出后 Content 区出滚动条</td></tr>
+          </tbody>
+        </table>
+        <div class="sub-title">视觉规格</div>
+        <table>
+          <tbody>
+            <tr><td style="width:140px;color:var(--gray-600);">背景</td><td><code>Neutral/0</code> #FFFFFF</td></tr>
+            <tr><td style="color:var(--gray-600);">阴影</td><td><code>Shadow/XL</code></td></tr>
+            <tr><td style="color:var(--gray-600);">遮罩</td><td><code>Neutral/900</code> opacity 50%</td></tr>
+            <tr><td style="color:var(--gray-600);">进入动效</td><td>scale 0.94→1 + fade，200ms</td></tr>
+            <tr><td style="color:var(--gray-600);">关闭方式</td><td>Esc / 点击遮罩</td></tr>
+          </tbody>
+        </table>
+        <div class="sub-title">区域结构</div>
+        <table>
+          <thead><tr><th>区域</th><th>高度</th><th>Padding</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>Header</td><td>70px</td><td>上 30px / 左右 30px / 下 16px</td><td>标题 18px / 600，右侧 24×24 关闭图标</td></tr>
+            <tr><td>Content</td><td>自适应</td><td>0 30px</td><td>子项间距 12px，正文 16px / 400 / <code>Semantic/Text/Tertiary</code>（Neutral/700 · #495057）</td></tr>
+            <tr><td>Footer</td><td>98px</td><td>30px 四边</td><td>按钮组居右；次要 Ghost，主要 Tertiary</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 小型 480px：确认删除 -->
+    <div class="spec-block">
+      <div class="spec-block__preview">
+        <div class="page-bg" style="min-height:340px;">
+          <div class="fake-page">
+            <div class="fake-sidebar">
+              <div class="fake-sidebar__item"></div>
+              <div class="fake-sidebar__item fake-sidebar__item--active"></div>
+              <div class="fake-sidebar__item"></div>
+              <div class="fake-sidebar__item"></div>
+            </div>
+            <div class="fake-content">
+              <div class="fake-row" style="width:40%;height:8px;"></div>
+              <div class="fake-card-grid">
+                <div class="fake-card"></div>
+                <div class="fake-card"></div>
+                <div class="fake-card"></div>
+              </div>
+            </div>
+          </div>
+          <div class="scrim">
+            <div class="modal" style="width:480px;border-radius:10px;">
+              <div class="modal__header">
+                <div class="modal__title">确认删除文献集</div>
+                <div class="modal__close">
+                  <!-- IconPark: close -->
+<svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8L40 40"/><path d="M8 40L40 8"/></svg>
+                </div>
+              </div>
+              <div class="modal__content">
+                <p class="danger-hint">
+                  删除后将无法恢复，该文献集内的
+                  <span class="danger-count">
+                    <!-- IconPark: file-doc -->
+<svg width="12" height="12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M38 20V14L30 4H10V44H38V38"/><path d="M28 4V14H38"/></svg>
+                    23 篇文献
+                  </span>
+                  也将一并移除。
+                </p>
+              </div>
+              <div class="modal__footer">
+                <button class="btn btn--ghost">取消</button>
+                <button class="btn btn--danger">确认删除</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spec-block__body">
+        <div class="spec-block__name">S · 480px · 确认操作</div>
+        <p style="font-size:13px;color:var(--gray-600);line-height:1.6;">适用于确认删除、解绑、清空等不可逆操作的二次确认弹窗。内容简短直接，主按钮使用 Danger 样式强化警示感。</p>
+      </div>
+    </div>
+
+    <!-- M 600px：节点反馈弹窗（照搬全景） -->
+    <div class="spec-block">
+      <div class="spec-block__preview">
+        <div class="m-fb-scope">
+          <div class="page-bg" style="min-height:500px;">
+            <div class="fake-page">
+              <div class="fake-sidebar">
+                <div class="fake-sidebar__item"></div>
+                <div class="fake-sidebar__item fake-sidebar__item--active"></div>
+                <div class="fake-sidebar__item"></div>
+                <div class="fake-sidebar__item"></div>
+              </div>
+              <div class="fake-content">
+                <div class="fake-row" style="width:40%;height:8px;"></div>
+                <div class="fake-card-grid">
+                  <div class="fake-card"></div>
+                  <div class="fake-card"></div>
+                  <div class="fake-card"></div>
+                </div>
+              </div>
+            </div>
+            <div class="scrim">
+              <div class="modal">
+                <div class="modal-header">
+                  <div class="modal-header-text">
+                    <span class="modal-title">帮助我们改进</span>
+                    <span class="modal-subtitle"></span>
+                  </div>
+                  <button class="modal-close">
+                    <!-- IconPark: close -->
+                    <svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8 40 40"/><path d="M40 8 8 40"/></svg>
+                  </button>
+                </div>
+                <div class="modal-content">
+                  <div class="modal-section">
+                    <div class="modal-subtitle" style="margin-bottom:8px;">关于 "强化学习与策略优化 · B.2 多智能体协作" 这个节点，请选择发现的问题</div>
+                    <div class="fb-modal-checks">
+                      <label>
+                        <input type="checkbox" value="branch-wrong" checked/>
+                        <span class="fb-card-icon"><!-- IconPark: Branch --><svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 28C42.2091 28 44 26.2091 44 24C44 21.7909 42.2091 20 40 20C37.7909 20 36 21.7909 36 24C36 26.2091 37.7909 28 40 28Z"/><path d="M9 12C11.2091 12 13 10.2091 13 8C13 5.79086 11.2091 4 9 4C6.79086 4 5 5.79086 5 8C5 10.2091 6.79086 12 9 12Z"/><path d="M9 44C11.2091 44 13 42.2091 13 40C13 37.7909 11.2091 36 9 36C6.79086 36 5 37.7909 5 40C5 42.2091 6.79086 44 9 44Z"/><path d="M9 12V36V24.0083H36"/></svg></span>
+                        <span class="fb-card-text">分支切错了</span>
+                        <span class="fb-card-chk"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24 20 34 40 14"/></svg></span>
+                      </label>
+                      <label>
+                        <input type="checkbox" value="branch-name"/>
+                        <span class="fb-card-icon"><!-- IconPark: EditName --><svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 42H43"/><path d="M11 26.7199V34H18.3172L39 13.3081L31.6951 6L11 26.7199Z"/></svg></span>
+                        <span class="fb-card-text">分支名字不对</span>
+                        <span class="fb-card-chk"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24 20 34 40 14"/></svg></span>
+                      </label>
+                      <label>
+                        <input type="checkbox" value="paper-missing"/>
+                        <span class="fb-card-icon"><!-- IconPark: BookOpen --><svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7H16C20.4183 7 24 10.5817 24 15V42C24 38.6863 21.3137 36 18 36H5V7Z"/><path d="M43 7H32C27.5817 7 24 10.5817 24 15V42C24 38.6863 26.6863 36 30 36H43V7Z"/></svg></span>
+                        <span class="fb-card-text">漏了重要论文</span>
+                        <span class="fb-card-chk"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24 20 34 40 14"/></svg></span>
+                      </label>
+                      <label>
+                        <input type="checkbox" value="author-missing"/>
+                        <span class="fb-card-icon"><!-- IconPark: People --><svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20C27.866 20 31 16.866 31 13C31 9.13401 27.866 6 24 6C20.134 6 17 9.13401 17 13C17 16.866 20.134 20 24 20Z"/><path d="M6 40.8V42H42V40.8C42 36.3196 42 34.0794 41.1281 32.3681C40.3611 30.8628 39.1372 29.6389 37.6319 28.8719C35.9206 28 33.6804 28 29.2 28H18.8C14.3196 28 12.0794 28 10.3681 28.8719C8.86278 29.6389 7.63893 30.8628 6.87195 32.3681C6 34.0794 6 36.3196 6 40.8Z"/></svg></span>
+                        <span class="fb-card-text">漏了重要人物</span>
+                        <span class="fb-card-chk"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24 20 34 40 14"/></svg></span>
+                      </label>
+                      <label>
+                        <input type="checkbox" value="trend-wrong"/>
+                        <span class="fb-card-icon"><!-- IconPark: ChartLine --><svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6V42H42"/><path d="M14 34L22 18L32 27L42 6"/></svg></span>
+                        <span class="fb-card-text">趋势判断不对</span>
+                        <span class="fb-card-chk"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24 20 34 40 14"/></svg></span>
+                      </label>
+                      <label>
+                        <input type="checkbox" value="misclassified"/>
+                        <span class="fb-card-icon"><!-- IconPark: CategoryManagement --><svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="28" width="36" height="14" rx="4"/><path d="M20 7H10C7.79086 7 6 8.79086 6 11V17C6 19.2091 7.79086 21 10 21H20"/><circle cx="34" cy="14" r="8"/><circle cx="34" cy="14" r="3" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="fb-card-text">归类错了</span>
+                        <span class="fb-card-chk"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24 20 34 40 14"/></svg></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <div class="fb-modal-opt-label">如何改进此内容？<span>（可选）</span></div>
+                    <textarea class="fb-modal-textarea" placeholder="补充一下哪里不对、缺了什么……" rows="3"></textarea>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button class="modal-btn modal-btn-ghost">取消</button>
+                  <button class="modal-btn modal-btn-primary">提交</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spec-block__body">
+        <div class="spec-block__name">M · 600px · 反馈收集</div>
+        <p style="font-size:13px;color:var(--gray-600);line-height:1.6;">示例来自全景产品的节点反馈弹窗。复选卡片两列网格，圆角 <code>radius-l</code>（16px）与 L 一致。</p>
+      </div>
+    </div>
+
+    <!-- L 720px：新建文献集 -->
+    <div class="spec-block">
+      <div class="spec-block__preview">
+        <div class="page-bg" style="min-height:420px;">
+          <div class="fake-page">
+            <div class="fake-sidebar">
+              <div class="fake-sidebar__item"></div>
+              <div class="fake-sidebar__item fake-sidebar__item--active"></div>
+              <div class="fake-sidebar__item"></div>
+              <div class="fake-sidebar__item"></div>
+            </div>
+            <div class="fake-content">
+              <div class="fake-row" style="width:40%;height:8px;"></div>
+              <div class="fake-card-grid">
+                <div class="fake-card"></div>
+                <div class="fake-card"></div>
+                <div class="fake-card"></div>
+              </div>
+            </div>
+          </div>
+          <div class="scrim">
+            <div class="modal" style="width:720px;border-radius:16px;">
+              <div class="modal__header">
+                <div class="modal__title">新建文献集</div>
+                <div class="modal__close">
+                  <!-- IconPark: close -->
+<svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8L40 40"/><path d="M8 40L40 8"/></svg>
+                </div>
+              </div>
+              <div class="modal__content" style="min-height:120px;align-items:center;justify-content:center;">
+                <p style="font-size:13px;color:var(--gray-500);text-align:center;">表单内容待补充</p>
+              </div>
+              <div class="modal__footer">
+                <button class="btn btn--ghost">取消</button>
+                <button class="btn btn--tertiary">创建文献集</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spec-block__body">
+        <div class="spec-block__name">L · 720px · 表单录入</div>
+        <p style="font-size:13px;color:var(--gray-600);line-height:1.6;">适用于新建、编辑、设置等需要填写信息的操作。宽度给表单元素提供足够的横向空间，避免输入区过于局促。</p>
+      </div>
+    </div>
+
+    <!-- 大型 80vw：文献详情预览 -->
+    <div class="spec-block">
+      <div class="spec-block__preview">
+        <div class="page-bg" style="min-height:480px;">
+          <div class="fake-page">
+            <div class="fake-sidebar">
+              <div class="fake-sidebar__item"></div>
+              <div class="fake-sidebar__item fake-sidebar__item--active"></div>
+              <div class="fake-sidebar__item"></div>
+              <div class="fake-sidebar__item"></div>
+            </div>
+            <div class="fake-content">
+              <div class="fake-row" style="width:40%;height:8px;"></div>
+              <div class="fake-card-grid">
+                <div class="fake-card"></div>
+                <div class="fake-card"></div>
+                <div class="fake-card"></div>
+              </div>
+            </div>
+          </div>
+          <div class="scrim">
+            <div class="modal" style="width:80%;max-width:800px;border-radius:20px;max-height:420px;">
+              <div class="modal__header">
+                <div class="modal__title">文献详情</div>
+                <div class="modal__close">
+                  <!-- IconPark: close -->
+<svg width="16" height="16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8L40 40"/><path d="M8 40L40 8"/></svg>
+                </div>
+              </div>
+              <div class="modal__content" style="overflow-y:auto;">
+                <div class="paper-title">Lithium–sulfur batteries: progress and prospects for practical application in next-generation energy storage</div>
+                <div class="paper-meta">
+                  <span class="tag tag--teal">Nature Energy</span>
+                  <span class="tag tag--outlined">IF 67.4</span>
+                  <span class="tag tag--neutral">SCI Q1</span>
+                  <span class="tag tag--green">已收藏</span>
+                </div>
+                <div class="paper-meta" style="gap:12px;">
+                  <span class="meta-item">Zhang W. · Chen L. · et al.</span>
+                  <span class="meta-dot"></span>
+                  <span class="meta-item">2024 · DOI: 10.1038/s41560-024-01521-4</span>
+                </div>
+                <div style="height:1px;background:var(--gray-200);"></div>
+                <div class="abstract-label">摘要</div>
+                <div class="abstract-text">
+                  锂硫电池因其极高的理论能量密度（2600 Wh/kg）被认为是下一代储能系统最具潜力的候选方案之一。本文系统综述了锂硫电池在正极材料设计、电解质优化及电池工程层面的最新进展，重点分析了多硫化物穿梭效应的抑制策略，并对其规模化商业化应用前景进行了展望。
+                </div>
+              </div>
+              <div class="modal__footer">
+                <button class="btn btn--ghost">关闭</button>
+                <button class="btn btn--tertiary">加入文献集</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spec-block__body">
+        <div class="spec-block__name">XL · 80vw · 内容预览</div>
+        <p style="font-size:13px;color:var(--gray-600);line-height:1.6;">适用于文献详情、内容预览、数据报告等需要展示大量信息的场景。80vw 宽度充分利用屏幕空间，内容区超高时出现内部滚动条。</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="footer">知本 Design System v1 · Modal · 弹窗 · 知本策研</div>
+<script src="ds-shell.js"></script>
+</body>
+</html>

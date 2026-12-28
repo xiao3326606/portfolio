@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colors · 色彩 · 知本 Design System</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #FCFCFC;
+      color: #212529;
+    }
+
+    /* 左侧导航 */
+    .nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 200px;
+      height: 100vh;
+      background: #13505B;
+      padding: 32px 0;
+      overflow-y: auto;
+      z-index: 100;
+    }
+    .nav__title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.45);
+      padding: 0 20px 12px;
+      text-transform: uppercase;
+    }
+    .nav a {
+      display: block;
+      padding: 8px 20px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .nav__back {
+      display: block;
+      padding: 8px 20px 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+    }
+    .nav__back:hover { color: rgba(255,255,255,0.7); }
+    .nav__section { margin-top: 16px; }
+
+    /* 主内容 */
+    .main {
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    .page-header {
+      background: #13505B;
+      padding: 48px 48px 40px;
+      color: #fff;
+    }
+    .page-header__label {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    .page-header__title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .page-header__desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    .content { padding: 48px; max-width: 1080px; margin: 0 auto; }
+
+    .section { margin-bottom: 64px; }
+    .section__header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #E9ECEF;
+    }
+    .section__title { font-size: 18px; font-weight: 600; color: #212529; }
+    .section__subtitle { font-size: 13px; color: #6C757D; }
+
+    /* 色板 — 统一样式 */
+    .palette { margin-bottom: 28px; }
+    .palette__name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #495057;
+      margin-bottom: 10px;
+    }
+    .palette__swatches {
+      display: flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .swatch {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .swatch__color {
+      height: 60px;
+      position: relative;
+    }
+    .swatch--base .swatch__color::after {
+      content: "base";
+      position: absolute;
+      top: 6px; left: 6px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.9);
+    }
+    .swatch__info {
+      padding: 6px 6px 8px;
+      background: #fff;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      flex: 1;
+    }
+    .swatch__step {
+      font-size: 9px;
+      font-weight: 600;
+      color: #495057;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+    }
+    .swatch__hex {
+      font-size: 9px;
+      color: #6C757D;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .swatch__usage {
+      font-size: 9px;
+      color: #ADB5BD;
+      margin-top: 2px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .swatch__ref {
+      font-size: 9px;
+      color: #ADB5BD;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Status 2×2 网格 */
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* 语义分组标题 */
+    .semantic-group { margin-bottom: 32px; }
+    .semantic-group__title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #899197;
+      margin-bottom: 10px;
+    }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+<div class="main">
+  <header class="ds-page-header">
+  <div class="ds-page-header__label">Foundation · 基础规范</div>
+  <h1 class="ds-page-header__title">Colors · 色彩</h1>
+  <p class="ds-page-header__desc">双主色体系（Brand/Blue + Brand/Teal）+ 点缀色 Accent/Amber，搭配功能色与中性灰，所有组件通过语义化别名引用。</p>
+</header>
+
+  <div class="content">
+
+    <!-- Brand / 主色系 -->
+    <section class="section" id="brand">
+      <div class="section__header">
+        <div class="section__title">Brand · 主色系</div>
+        <div class="section__subtitle">两色搭配使用，非主辅关系</div>
+      </div>
+
+      <div class="palette">
+        <div class="palette__name">Brand/Blue · 普鲁士蓝 — 小面积强调、按钮、文字高亮</div>
+        <div class="palette__swatches">
+          <div class="swatch"><div class="swatch__color" style="background:#00334D;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/900</div><div class="swatch__hex">#00334D</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#044562;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/800</div><div class="swatch__hex">#044562</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#095A77;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/700</div><div class="swatch__hex">#095A77</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#106F8C;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/600</div><div class="swatch__hex">#106F8C</div><div class="swatch__usage">点击态</div></div></div>
+          <div class="swatch swatch--base"><div class="swatch__color" style="background:#1985A1;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/500</div><div class="swatch__hex">#1985A1</div><div class="swatch__usage">Primary 按钮 Default</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#379FB4;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/400</div><div class="swatch__hex">#379FB4</div><div class="swatch__usage">悬浮态</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#5BB8C7;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/300</div><div class="swatch__hex">#5BB8C7</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#84D1D9;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/200</div><div class="swatch__hex">#84D1D9</div><div class="swatch__usage">一般禁用</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#B3E8EC;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/100</div><div class="swatch__hex">#B3E8EC</div><div class="swatch__usage">文字禁用</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#E8FEFF;"></div><div class="swatch__info"><div class="swatch__step">Brand/Blue/50</div><div class="swatch__hex">#E8FEFF</div><div class="swatch__usage">浅色悬浮</div></div></div>
+        </div>
+      </div>
+
+      <div class="palette">
+        <div class="palette__name">Brand/Teal · 深松石青绿 — 大面积背景、色块、导航</div>
+        <div class="palette__swatches">
+          <div class="swatch"><div class="swatch__color" style="background:#163239;"></div><div class="swatch__info"><div class="swatch__step">Brand/Teal/700</div><div class="swatch__hex">#163239</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#0F3F48;"></div><div class="swatch__info"><div class="swatch__step">Brand/Teal/600</div><div class="swatch__hex">#0F3F48</div></div></div>
+          <div class="swatch swatch--base"><div class="swatch__color" style="background:#13505B;"></div><div class="swatch__info"><div class="swatch__step">Brand/Teal/500</div><div class="swatch__hex">#13505B</div><div class="swatch__usage">Secondary 按钮 Default</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#2B727C;"></div><div class="swatch__info"><div class="swatch__step">Brand/Teal/400</div><div class="swatch__hex">#2B727C</div><div class="swatch__usage">悬浮态</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#4D969D;"></div><div class="swatch__info"><div class="swatch__step">Brand/Teal/300</div><div class="swatch__hex">#4D969D</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#77BABD;"></div><div class="swatch__info"><div class="swatch__step">Brand/Teal/200</div><div class="swatch__hex">#77BABD</div><div class="swatch__usage">一般禁用</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#ABDDDE;"></div><div class="swatch__info"><div class="swatch__step">Brand/Teal/100</div><div class="swatch__hex">#ABDDDE</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#F7FBFB;"></div><div class="swatch__info"><div class="swatch__step">Brand/Teal/50</div><div class="swatch__hex">#F7FBFB</div><div class="swatch__usage">浅色背景</div></div></div>
+        </div>
+      </div>
+
+      <div class="palette">
+        <div class="palette__name">Accent/Amber · 琥珀金 — 点缀色，偶尔使用，非主色</div>
+        <div class="palette__swatches">
+          <div class="swatch"><div class="swatch__color" style="background:#4D2A00;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/900</div><div class="swatch__hex">#4D2A00</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#794906;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/800</div><div class="swatch__hex">#794906</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#A66D11;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/700</div><div class="swatch__hex">#A66D11</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#D29420;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/600</div><div class="swatch__hex">#D29420</div><div class="swatch__usage">点击态</div></div></div>
+          <div class="swatch swatch--base"><div class="swatch__color" style="background:#FFBE33;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/500</div><div class="swatch__hex">#FFBE33</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FFCF57;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/400</div><div class="swatch__hex">#FFCF57</div><div class="swatch__usage">悬浮态</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FFDE7B;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/300</div><div class="swatch__hex">#FFDE7B</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FFEAA0;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/200</div><div class="swatch__hex">#FFEAA0</div><div class="swatch__usage">一般禁用</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FFF4C4;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/100</div><div class="swatch__hex">#FFF4C4</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FFFCE8;"></div><div class="swatch__info"><div class="swatch__step">Accent/Amber/50</div><div class="swatch__hex">#FFFCE8</div><div class="swatch__usage">浅色背景</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status / 功能色 -->
+    <section class="section" id="status">
+      <div class="section__header">
+        <div class="section__title">Status · 功能色</div>
+        <div class="section__subtitle">危险 / 成功 / 警告 / 信息</div>
+      </div>
+
+      <div class="status-grid">
+
+        <div class="palette">
+          <div class="palette__name">Status/Red · 危险红</div>
+          <div class="palette__swatches">
+            <div class="swatch"><div class="swatch__color" style="background:#4D000F;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/900</div><div class="swatch__hex">#4D000F</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#730517;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/800</div><div class="swatch__hex">#730517</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#9A0D20;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/700</div><div class="swatch__hex">#9A0D20</div></div></div>
+            <div class="swatch swatch--base"><div class="swatch__color" style="background:#C0192A;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/600</div><div class="swatch__hex">#C0192A</div><div class="swatch__usage">Danger 按钮 Default</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#E72836;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/500</div><div class="swatch__hex">#E72836</div><div class="swatch__usage">表单报错边框</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#EC4C51;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/400</div><div class="swatch__hex">#EC4C51</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#F17171;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/300</div><div class="swatch__hex">#F17171</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#F59A97;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/200</div><div class="swatch__hex">#F59A97</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#FAC3BF;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/100</div><div class="swatch__hex">#FAC3BF</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#FFEAE8;"></div><div class="swatch__info"><div class="swatch__step">Status/Red/50</div><div class="swatch__hex">#FFEAE8</div></div></div>
+          </div>
+        </div>
+
+        <div class="palette">
+          <div class="palette__name">Status/Green · 成功绿</div>
+          <div class="palette__swatches">
+            <div class="swatch"><div class="swatch__color" style="background:#004D0E;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/900</div><div class="swatch__hex">#004D0E</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#0B6319;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/800</div><div class="swatch__hex">#0B6319</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#1C7A27;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/700</div><div class="swatch__hex">#1C7A27</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#32913A;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/600</div><div class="swatch__hex">#32913A</div></div></div>
+            <div class="swatch swatch--base"><div class="swatch__color" style="background:#4DA852;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/500</div><div class="swatch__hex">#4DA852</div><div class="swatch__usage">成功态 base</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#66B967;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/400</div><div class="swatch__hex">#66B967</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#83CB82;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/300</div><div class="swatch__hex">#83CB82</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#A4DCA1;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/200</div><div class="swatch__hex">#A4DCA1</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#C6EEC3;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/100</div><div class="swatch__hex">#C6EEC3</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#EBFFE8;"></div><div class="swatch__info"><div class="swatch__step">Status/Green/50</div><div class="swatch__hex">#EBFFE8</div></div></div>
+          </div>
+        </div>
+
+        <div class="palette">
+          <div class="palette__name">Status/Orange · 警告橙</div>
+          <div class="palette__swatches">
+            <div class="swatch"><div class="swatch__color" style="background:#4D1B00;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/900</div><div class="swatch__hex">#4D1B00</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#763005;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/800</div><div class="swatch__hex">#763005</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#A04B0D;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/700</div><div class="swatch__hex">#A04B0D</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#CA6919;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/600</div><div class="swatch__hex">#CA6919</div></div></div>
+            <div class="swatch swatch--base"><div class="swatch__color" style="background:#F48A29;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/500</div><div class="swatch__hex">#F48A29</div><div class="swatch__usage">警告态 base</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#F6A54E;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/400</div><div class="swatch__hex">#F6A54E</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#F8BD73;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/300</div><div class="swatch__hex">#F8BD73</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#FBD29A;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/200</div><div class="swatch__hex">#FBD29A</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#FDE6C1;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/100</div><div class="swatch__hex">#FDE6C1</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#FFF7E8;"></div><div class="swatch__info"><div class="swatch__step">Status/Orange/50</div><div class="swatch__hex">#FFF7E8</div></div></div>
+          </div>
+        </div>
+
+        <div class="palette">
+          <div class="palette__name">Status/Blue · 信息蓝</div>
+          <div class="palette__swatches">
+            <div class="swatch"><div class="swatch__color" style="background:#000D4D;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/900</div><div class="swatch__hex">#000D4D</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#061C74;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/800</div><div class="swatch__hex">#061C74</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#0F309B;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/700</div><div class="swatch__hex">#0F309B</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#1D49C3;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/600</div><div class="swatch__hex">#1D49C3</div></div></div>
+            <div class="swatch swatch--base"><div class="swatch__color" style="background:#2D65E9;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/500</div><div class="swatch__hex">#2D65E9</div><div class="swatch__usage">信息态 base</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#5185EE;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/400</div><div class="swatch__hex">#5185EE</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#75A3F2;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/300</div><div class="swatch__hex">#75A3F2</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#9ABFF7;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/200</div><div class="swatch__hex">#9ABFF7</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#C0DAFB;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/100</div><div class="swatch__hex">#C0DAFB</div></div></div>
+            <div class="swatch"><div class="swatch__color" style="background:#E8F3FF;"></div><div class="swatch__info"><div class="swatch__step">Status/Blue/50</div><div class="swatch__hex">#E8F3FF</div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Neutral / 中性灰 -->
+    <section class="section" id="neutral">
+      <div class="section__header">
+        <div class="section__title">Neutral · 中性灰</div>
+        <div class="section__subtitle">冷灰色系，Notion / Linear 风格</div>
+      </div>
+
+      <div class="palette">
+        <div class="palette__name">Neutral — 从主文字到页面背景</div>
+        <div class="palette__swatches">
+          <div class="swatch"><div class="swatch__color" style="background:#212529;"></div><div class="swatch__info"><div class="swatch__step">Neutral/900</div><div class="swatch__hex">#212529</div><div class="swatch__usage">主文字</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#383E46;"></div><div class="swatch__info"><div class="swatch__step">Neutral/800</div><div class="swatch__hex">#383E46</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#495057;"></div><div class="swatch__info"><div class="swatch__step">Neutral/700</div><div class="swatch__hex">#495057</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#6C757D;"></div><div class="swatch__info"><div class="swatch__step">Neutral/600</div><div class="swatch__hex">#6C757D</div><div class="swatch__usage">次要文字</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#899197;"></div><div class="swatch__info"><div class="swatch__step">Neutral/550</div><div class="swatch__hex">#899197</div><div class="swatch__usage">muted</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#ADB5BD;"></div><div class="swatch__info"><div class="swatch__step">Neutral/500</div><div class="swatch__hex">#ADB5BD</div><div class="swatch__usage">placeholder</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#CED4DA;"></div><div class="swatch__info"><div class="swatch__step">Neutral/400</div><div class="swatch__hex">#CED4DA</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#DEE2E6;"></div><div class="swatch__info"><div class="swatch__step">Neutral/300</div><div class="swatch__hex">#DEE2E6</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#E9ECEF;"></div><div class="swatch__info"><div class="swatch__step">Neutral/200</div><div class="swatch__hex">#E9ECEF</div><div class="swatch__usage">Ghost bg / 描边</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#ECF1F2;"></div><div class="swatch__info"><div class="swatch__step">Neutral/Special</div><div class="swatch__hex">#ECF1F2</div><div class="swatch__usage">活跃项背景</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#F8F9FA;"></div><div class="swatch__info"><div class="swatch__step">Neutral/100</div><div class="swatch__hex">#F8F9FA</div><div class="swatch__usage">Outline Hover bg</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FCFCFC;"></div><div class="swatch__info"><div class="swatch__step">Neutral/50</div><div class="swatch__hex">#FCFCFC</div><div class="swatch__usage">页面背景</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FFFFFF; outline:1px solid #E9ECEF;"></div><div class="swatch__info"><div class="swatch__step">Neutral/0</div><div class="swatch__hex">#FFFFFF</div><div class="swatch__usage">卡片背景</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Semantic / 语义化别名 -->
+    <section class="section" id="semantic">
+      <div class="section__header">
+        <div class="section__title">Semantic · 语义化别名</div>
+        <div class="section__subtitle">将功能含义与具体色值解耦，组件中优先引用语义变量</div>
+      </div>
+
+      <div class="semantic-group">
+        <div class="semantic-group__title">双主色</div>
+        <div class="palette__swatches" style="border-radius:8px; overflow:hidden; border:1px solid rgba(0,0,0,0.06);">
+          <div class="swatch"><div class="swatch__color" style="background:#1985A1;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Color/Primary</div><div class="swatch__ref">↳ Brand/Blue/500</div><div class="swatch__hex">#1985A1</div><div class="swatch__usage">小面积高亮、强调文字</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#13505B;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Color/Primary/Deep</div><div class="swatch__ref">↳ Brand/Teal/500</div><div class="swatch__hex">#13505B</div><div class="swatch__usage">大面积使用，与蓝搭配</div></div></div>
+        </div>
+      </div>
+
+      <div class="semantic-group">
+        <div class="semantic-group__title">文字色</div>
+        <div class="palette__swatches" style="border-radius:8px; overflow:hidden; border:1px solid rgba(0,0,0,0.06);">
+          <div class="swatch"><div class="swatch__color" style="background:#FFFFFF;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Text/Inverse</div><div class="swatch__ref">↳ Neutral/0</div><div class="swatch__hex">#FFFFFF</div><div class="swatch__usage">深色背景上的文字</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#212529;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Text/Primary</div><div class="swatch__ref">↳ Neutral/900</div><div class="swatch__hex">#212529</div><div class="swatch__usage">主要文字</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#383E46;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Text/Secondary</div><div class="swatch__ref">↳ Neutral/800</div><div class="swatch__hex">#383E46</div><div class="swatch__usage">4层以上时使用</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#495057;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Text/Tertiary</div><div class="swatch__ref">↳ Neutral/700</div><div class="swatch__hex">#495057</div><div class="swatch__usage">三级文字</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#6C757D;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Text/Quaternary</div><div class="swatch__ref">↳ Neutral/600</div><div class="swatch__hex">#6C757D</div><div class="swatch__usage">四级文字</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#899197;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Text/Muted</div><div class="swatch__ref">↳ Neutral/550</div><div class="swatch__hex">#899197</div><div class="swatch__usage">弱化文字</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#ADB5BD;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Text/Disabled</div><div class="swatch__ref">↳ Neutral/500</div><div class="swatch__hex">#ADB5BD</div><div class="swatch__usage">禁用文字</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#6C757D;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Text/InverseDisabled</div><div class="swatch__ref">↳ Neutral/600</div><div class="swatch__hex">#6C757D</div><div class="swatch__usage">深色背景禁用文字</div></div></div>
+        </div>
+      </div>
+
+      <div class="semantic-group">
+        <div class="semantic-group__title">背景色</div>
+        <div class="palette__swatches" style="border-radius:8px; overflow:hidden; border:1px solid rgba(0,0,0,0.06);">
+          <div class="swatch"><div class="swatch__color" style="background:#FCFCFC;"></div><div class="swatch__info"><div class="swatch__step">Semantic/BG/Canvas</div><div class="swatch__ref">↳ Neutral/50</div><div class="swatch__hex">#FCFCFC</div><div class="swatch__usage">页面最底层画布</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#F8F9FA;"></div><div class="swatch__info"><div class="swatch__step">Semantic/BG/Default</div><div class="swatch__ref">↳ Neutral/100</div><div class="swatch__hex">#F8F9FA</div><div class="swatch__usage">通用页面/区块背景</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FFFFFF;"></div><div class="swatch__info"><div class="swatch__step">Semantic/BG/Surface</div><div class="swatch__ref">↳ Neutral/0</div><div class="swatch__hex">#FFFFFF</div><div class="swatch__usage">卡片、弹窗、浮层</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#E9ECEF;"></div><div class="swatch__info"><div class="swatch__step">Semantic/BG/Sunken</div><div class="swatch__ref">↳ Neutral/200</div><div class="swatch__hex">#E9ECEF</div><div class="swatch__usage">输入框、内嵌区域</div></div></div>
+        </div>
+      </div>
+
+      <div class="semantic-group">
+        <div class="semantic-group__title">边框</div>
+        <div class="palette__swatches" style="border-radius:8px; overflow:hidden; border:1px solid rgba(0,0,0,0.06);">
+          <div class="swatch"><div class="swatch__color" style="background:#F8F9FA;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Border/Faint</div><div class="swatch__ref">↳ Neutral/100</div><div class="swatch__hex">#F8F9FA</div><div class="swatch__usage">极轻边框</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#E9ECEF;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Border/Default</div><div class="swatch__ref">↳ Neutral/200</div><div class="swatch__hex">#E9ECEF</div><div class="swatch__usage">默认边框</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#DEE2E6;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Border/Emphasis</div><div class="swatch__ref">↳ Neutral/300</div><div class="swatch__hex">#DEE2E6</div><div class="swatch__usage">强调边框</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#CED4DA;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Border/Strong</div><div class="swatch__ref">↳ Neutral/400</div><div class="swatch__hex">#CED4DA</div><div class="swatch__usage">强边框</div></div></div>
+        </div>
+      </div>
+
+      <div class="semantic-group">
+        <div class="semantic-group__title">功能色</div>
+        <div class="palette__swatches" style="border-radius:8px; overflow:hidden; border:1px solid rgba(0,0,0,0.06);">
+          <div class="swatch"><div class="swatch__color" style="background:#C0192A;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Color/Error</div><div class="swatch__ref">↳ Status/Red/600</div><div class="swatch__hex">#C0192A</div><div class="swatch__usage">危险/错误</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#4DA852;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Color/Success</div><div class="swatch__ref">↳ Status/Green/500</div><div class="swatch__hex">#4DA852</div><div class="swatch__usage">成功</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#F48A29;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Color/Warning</div><div class="swatch__ref">↳ Status/Orange/500</div><div class="swatch__hex">#F48A29</div><div class="swatch__usage">警告</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#2D65E9;"></div><div class="swatch__info"><div class="swatch__step">Semantic/Color/Info</div><div class="swatch__ref">↳ Status/Blue/500</div><div class="swatch__hex">#2D65E9</div><div class="swatch__usage">信息</div></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:rgba(33,37,41,0.5);"></div><div class="swatch__info"><div class="swatch__step">Semantic/Color/Scrim</div><div class="swatch__ref">↳ Neutral/900 @50%</div><div class="swatch__hex">rgba(33,37,41,.5)</div><div class="swatch__usage">Modal/Drawer 遮罩</div></div></div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+</div>
+
+<script src="ds-shell.js"></script>
+</body>
+</html>

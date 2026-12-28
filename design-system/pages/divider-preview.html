@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divider · 分割线 · 知本 Design System</title>
+  <style>
+    :root {
+      --brand-blue-500: #1985A1;
+      --brand-teal-500: #13505B;
+      --neutral-900: #212529;
+      --neutral-700: #495057;
+      --neutral-600: #6C757D;
+      --neutral-550: #899197;
+      --neutral-300: #DEE2E6;
+      --neutral-200: #E9ECEF;
+      --neutral-100: #F8F9FA;
+      --neutral-50:  #FCFCFC;
+      --neutral-0:   #FFFFFF;
+      --space-inline-xs: 8px;
+      --space-stack-xs:  8px;
+      --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--neutral-50); color: var(--neutral-900); min-height: 100vh; }
+
+    /* ── Header ── */
+    .page-header { background: var(--brand-teal-500); padding: 40px 48px 32px; color: #fff; }
+    .header__back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: rgba(255,255,255,0.45); text-decoration: none;
+      margin-bottom: 20px; transition: color 0.15s;
+    }
+    .header__back:hover { color: rgba(255,255,255,0.8); }
+    .page-header__label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+    .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+    .page-header__desc  { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* ── Layout ── */
+    .content { padding: 48px; max-width: 960px; margin: 0 auto; }
+    .section { margin-bottom: 64px; }
+    .section__header {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 32px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .section__title    { font-size: 18px; font-weight: 600; }
+    .section__subtitle { font-size: 13px; color: var(--neutral-600); }
+    .subsection { margin-bottom: 40px; }
+    .subsection__label { font-size: 12px; font-weight: 500; letter-spacing: 0.05em; color: var(--neutral-600); margin-bottom: 16px; }
+
+    .demo-canvas {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 32px;
+    }
+
+    /* ── 占位文字块（模拟内容） ── */
+    .placeholder-text {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--neutral-600);
+    }
+    .placeholder-meta {
+      font-size: 12px;
+      color: var(--neutral-550);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ══════════════════════════════════
+       DIVIDER COMPONENT
+    ══════════════════════════════════ */
+
+    /* ── Plain ── */
+    .dv-plain {
+      width: 100%;
+      height: 1px;
+      background: var(--neutral-200);
+      border: none;
+      flex-shrink: 0;
+    }
+
+    /* ── Section（带标签） ── */
+    .dv-section {
+      display: flex;
+      align-items: center;
+      gap: var(--space-inline-xs);
+      margin: 4px 0;
+    }
+    .dv-section__line {
+      flex: 1;
+      height: 1px;
+      flex-shrink: 0;
+    }
+    .dv-section__label {
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    /* Section · 主题色（Blue） */
+    .dv-section--blue .dv-section__line {
+      background: var(--brand-blue-500);
+      opacity: 0.35;
+    }
+    .dv-section--blue .dv-section__label {
+      color: var(--brand-blue-500);
+    }
+
+    /* Section · 主题色（Teal） */
+    .dv-section--teal .dv-section__line {
+      background: var(--brand-teal-500);
+      opacity: 0.35;
+    }
+    .dv-section--teal .dv-section__label {
+      color: var(--brand-teal-500);
+    }
+
+    /* Section · Neutral */
+    .dv-section--neutral .dv-section__line {
+      background: var(--neutral-300);
+    }
+    .dv-section--neutral .dv-section__label {
+      color: var(--neutral-600);
+    }
+
+    /* ── Vertical ── */
+    .dv-vertical {
+      display: inline-block;
+      width: 1px;
+      background: var(--neutral-200);
+      align-self: stretch;
+      flex-shrink: 0;
+    }
+    /* 固定高度变体（行内文字中使用） */
+    .dv-vertical--12 { height: 12px; align-self: center; }
+    .dv-vertical--16 { height: 16px; align-self: center; }
+
+    /* ── Spec table ── */
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .spec-table th { text-align: left; padding: 8px 12px; font-weight: 500; color: var(--neutral-600); background: var(--neutral-100); border-bottom: 1px solid var(--neutral-200); }
+    .spec-table td { padding: 10px 12px; border-bottom: 1px solid var(--neutral-200); color: var(--neutral-900); vertical-align: top; }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .token { font-family: "SF Mono","Menlo",monospace; font-size: 11px; background: var(--neutral-100); color: var(--brand-blue-500); padding: 1px 5px; border-radius: 3px; }
+
+    /* Rules */
+    .rule-list { display: flex; flex-direction: column; gap: 8px; }
+    .rule-item { display: flex; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--neutral-700); }
+    .rule-icon { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px; font-size: 10px; font-weight: 700; }
+    .rule-icon--do   { background: #EBFFE8; color: #1C7A27; }
+    .rule-icon--dont { background: #FFEAE8; color: #C0192A; }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Divider · 分割线</h1>
+  <p class="ds-page-header__desc">三种变体：Plain 纯线条 / Section 带标签 / Vertical 垂直行内分隔</p>
+</header>
+
+<div class="content">
+
+  <!-- Plain -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Plain · 纯线条</div>
+      <div class="section__subtitle">水平分割，区分内容区块，无标签</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div class="placeholder-text">自然语言处理在科研文献中的应用正在快速扩展，大模型的引入使跨语言检索成为可能。</div>
+      <hr class="dv-plain" style="margin: 16px 0;">
+      <div class="placeholder-text">材料科学领域的高通量计算方法结合机器学习，正在加速新材料的发现与验证周期。</div>
+      <hr class="dv-plain" style="margin: 16px 0;">
+      <div class="placeholder-text">量子计算与经典算法的混合架构在近期顶会论文中呈现出明显的增长趋势。</div>
+    </div>
+  </div>
+
+  <!-- Section -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Section · 带标签分割线</div>
+      <div class="section__subtitle">两侧线条夹住居中标签，区分内容区段；margin 4px（产品对齐值）</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">主题色 · Blue（今日速递 · Brand/Blue/500）</div>
+      <div class="demo-canvas" style="display:flex; flex-direction:column; gap:0;">
+        <div class="placeholder-text" style="padding-bottom:12px;">
+          <div style="font-size:13px;font-weight:500;color:var(--neutral-900);margin-bottom:4px;">深度强化学习在蛋白质折叠预测中的新进展</div>
+          <div class="placeholder-meta">Nature · 2024-11-08</div>
+        </div>
+        <hr class="dv-plain">
+        <div class="placeholder-text" style="padding:12px 0;">
+          <div style="font-size:13px;font-weight:500;color:var(--neutral-900);margin-bottom:4px;">基于扩散模型的分子生成方法综述</div>
+          <div class="placeholder-meta">Science · 2024-11-06</div>
+        </div>
+        <div class="dv-section dv-section--blue">
+          <span class="dv-section__line"></span>
+          <span class="dv-section__label">补充推荐</span>
+          <span class="dv-section__line"></span>
+        </div>
+        <div class="placeholder-text" style="padding:12px 0 0;">
+          <div style="font-size:13px;font-weight:500;color:var(--neutral-900);margin-bottom:4px;">迁移学习在小样本生物医学数据集上的应用</div>
+          <div class="placeholder-meta">Cell · 2024-11-03</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">主题色 · Teal（全景 · Brand/Teal/500）</div>
+      <div class="demo-canvas" style="display:flex; flex-direction:column; gap:0;">
+        <div class="placeholder-text" style="padding-bottom:12px;">
+          <div style="font-size:13px;font-weight:500;color:var(--neutral-900);margin-bottom:4px;">2024 年量子纠错领域重要进展汇总</div>
+          <div class="placeholder-meta">综述 · 2024-11</div>
+        </div>
+        <div class="dv-section dv-section--teal">
+          <span class="dv-section__line"></span>
+          <span class="dv-section__label">相关资讯</span>
+          <span class="dv-section__line"></span>
+        </div>
+        <div class="placeholder-text" style="padding-top:12px;">
+          <div style="font-size:13px;font-weight:500;color:var(--neutral-900);margin-bottom:4px;">量子算法在密码学中的潜在威胁分析</div>
+          <div class="placeholder-meta">ArXiv · 2024-11-01</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">Neutral（通用场景，无品牌色）</div>
+      <div class="demo-canvas" style="display:flex; flex-direction:column; gap:0;">
+        <div class="placeholder-text" style="padding-bottom:12px;">
+          <div style="font-size:13px;font-weight:500;color:var(--neutral-900);margin-bottom:4px;">个人信息</div>
+          <div style="font-size:13px;color:var(--neutral-600);">姓名、邮箱、所属机构</div>
+        </div>
+        <div class="dv-section dv-section--neutral">
+          <span class="dv-section__line"></span>
+          <span class="dv-section__label">偏好设置</span>
+          <span class="dv-section__line"></span>
+        </div>
+        <div class="placeholder-text" style="padding-top:12px;">
+          <div style="font-size:13px;font-weight:500;color:var(--neutral-900);margin-bottom:4px;">通知与推送</div>
+          <div style="font-size:13px;color:var(--neutral-600);">邮件通知、论文提醒频率</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">三种变体并排对比</div>
+      <div class="demo-canvas" style="display:flex; flex-direction:column; gap:24px;">
+        <div>
+          <div style="font-size:11px;color:var(--neutral-550);margin-bottom:8px;">Blue · 补充推荐</div>
+          <div class="dv-section dv-section--blue" style="margin:0;">
+            <span class="dv-section__line"></span>
+            <span class="dv-section__label">补充推荐</span>
+            <span class="dv-section__line"></span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--neutral-550);margin-bottom:8px;">Teal · 相关资讯</div>
+          <div class="dv-section dv-section--teal" style="margin:0;">
+            <span class="dv-section__line"></span>
+            <span class="dv-section__label">相关资讯</span>
+            <span class="dv-section__line"></span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--neutral-550);margin-bottom:8px;">Neutral · 偏好设置</div>
+          <div class="dv-section dv-section--neutral" style="margin:0;">
+            <span class="dv-section__line"></span>
+            <span class="dv-section__label">偏好设置</span>
+            <span class="dv-section__line"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vertical -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">Vertical · 垂直分割线</div>
+      <div class="section__subtitle">行内分隔，随父容器行高拉伸，或固定 12 / 16px</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">align-self: stretch（随父容器高度）</div>
+      <div class="demo-canvas">
+        <div style="display:inline-flex; align-items:stretch; gap:12px; background:var(--neutral-100); border-radius:6px; padding:8px 12px;">
+          <span style="font-size:13px;color:var(--neutral-700);">全部</span>
+          <span class="dv-vertical"></span>
+          <span style="font-size:13px;color:var(--neutral-700);">今日</span>
+          <span class="dv-vertical"></span>
+          <span style="font-size:13px;color:var(--neutral-700);">本周</span>
+          <span class="dv-vertical"></span>
+          <span style="font-size:13px;color:var(--neutral-700);">本月</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">固定高度 · 12px（行内元数据）</div>
+      <div class="demo-canvas">
+        <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--neutral-550);">
+          <span>Nature</span>
+          <span class="dv-vertical dv-vertical--12"></span>
+          <span>2024-11-08</span>
+          <span class="dv-vertical dv-vertical--12"></span>
+          <span>IF 69.5</span>
+          <span class="dv-vertical dv-vertical--12"></span>
+          <span>Q1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">固定高度 · 16px（工具栏按钮组之间）</div>
+      <div class="demo-canvas">
+        <div style="display:inline-flex; align-items:center; gap:4px; border:1px solid var(--neutral-200); border-radius:6px; padding:4px;">
+          <button style="font-size:12px;padding:4px 10px;border:none;background:transparent;border-radius:4px;cursor:pointer;color:var(--neutral-700);">复制</button>
+          <button style="font-size:12px;padding:4px 10px;border:none;background:transparent;border-radius:4px;cursor:pointer;color:var(--neutral-700);">分享</button>
+          <span class="dv-vertical dv-vertical--16" style="margin:0 4px;"></span>
+          <button style="font-size:12px;padding:4px 10px;border:none;background:transparent;border-radius:4px;cursor:pointer;color:var(--neutral-700);">导出</button>
+          <button style="font-size:12px;padding:4px 10px;border:none;background:transparent;border-radius:4px;cursor:pointer;color:var(--neutral-700);">删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 规格速查 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">规格速查</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">Plain</div>
+      <table class="spec-table">
+        <thead><tr><th>属性</th><th>值</th><th>Token</th></tr></thead>
+        <tbody>
+          <tr><td>高度</td><td>1px</td><td>—</td></tr>
+          <tr><td>颜色</td><td>#E9ECEF</td><td><span class="token">Neutral/200</span></td></tr>
+          <tr><td>外边距</td><td>由父容器控制，无内置间距</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">Section · 带标签</div>
+      <table class="spec-table">
+        <thead><tr><th>属性</th><th>Blue 主题</th><th>Teal 主题</th><th>Neutral</th><th>Token</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>线条高度</td>
+            <td colspan="3">1px</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>线条颜色</td>
+            <td>#1985A1 @ 35%</td>
+            <td>#13505B @ 35%</td>
+            <td>#DEE2E6</td>
+            <td><span class="token">Brand/Blue/500</span> / <span class="token">Brand/Teal/500</span> / <span class="token">Neutral/300</span></td>
+          </tr>
+          <tr>
+            <td>标签颜色</td>
+            <td>#1985A1</td>
+            <td>#13505B</td>
+            <td>#6C757D</td>
+            <td><span class="token">Brand/Blue/500</span> / <span class="token">Brand/Teal/500</span> / <span class="token">Neutral/600</span></td>
+          </tr>
+          <tr>
+            <td>标签字号</td>
+            <td colspan="3">12px / 500 / letter-spacing 0.04em</td>
+            <td><span class="token">--ui-text-label</span></td>
+          </tr>
+          <tr>
+            <td>线 ↔ 标签间距</td>
+            <td colspan="3">8px</td>
+            <td><span class="token">--space-inline-xs</span></td>
+          </tr>
+          <tr>
+            <td>上下外边距</td>
+            <td colspan="3">4px（产品对齐值）</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">Vertical · 垂直</div>
+      <table class="spec-table">
+        <thead><tr><th>属性</th><th>值</th><th>Token</th></tr></thead>
+        <tbody>
+          <tr><td>宽度</td><td>1px</td><td>—</td></tr>
+          <tr><td>颜色</td><td>#E9ECEF</td><td><span class="token">Neutral/200</span></td></tr>
+          <tr><td>高度</td><td>align-self: stretch（随父容器）/ 固定 12px / 固定 16px</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 使用规则 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">使用规则</div>
+    </div>
+    <div class="rule-list">
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>Plain 用于区分内容区块，外边距由父容器统一控制</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>Section 带标签变体用于区分性质不同的内容区段（如主推 vs 补充推荐），标签保持简短（2–6 字）</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>Section 主题色版（Blue / Teal）跟随当前产品线；无品牌色的通用场景用 Neutral 版</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>Vertical 用于行内元素之间的轻量分隔；固定高度版（12 / 16px）用于文字行内，stretch 版用于容器内按钮组或标签组</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>不用分割线代替间距；有足够的 margin / padding 时无需额外加线</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>不在列表末尾加分割线，最后一项下方不需要线条</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="ds-shell.js"></script>
+</body>
+</html>

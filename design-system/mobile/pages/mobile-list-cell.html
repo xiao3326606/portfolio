@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile List Cell · 知本 Design System</title>
+<style>
+  :root {
+    --brand-blue-500: #1985A1;
+    --neutral-0:    #FFFFFF;
+    --neutral-100:  #F8F9FA;
+    --neutral-200:  #E9ECEF;
+    --neutral-400:  #CED4DA;
+    --neutral-500:  #ADB5BD;
+    --neutral-600:  #6C757D;
+    --neutral-700:  #495057;
+    --neutral-900:  #212529;
+    --neutral-special: #ECF1F2;
+    --accent-amber: #FFBE33;
+    --space-1_5: 6px;
+    --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--neutral-100); color: var(--neutral-900); }
+
+  /* =====================
+     手机端：全屏真实预览
+     ===================== */
+  .mobile-view { display: none; }
+
+  @media (max-width: 430px) {
+    .desktop-view { display: none; }
+    .mobile-view  { display: block; }
+
+    body { background: var(--neutral-0); }
+
+    .m-statusbar {
+      height: 44px;
+      background: var(--neutral-0);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      padding-top: env(safe-area-inset-top);
+      flex-shrink: 0;
+    }
+    .m-statusbar__time { font-size: 15px; font-weight: 600; color: var(--neutral-900); }
+    .m-statusbar__icons { display: flex; align-items: center; gap: 6px; }
+
+    /* NavBar 首页 */
+    .m-navbar-home {
+      height: 44px;
+      background: var(--neutral-0);
+      border-bottom: 1px solid var(--neutral-200);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 16px;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .m-navbar-home__tab {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--neutral-600);
+      padding-bottom: 8px;
+      cursor: pointer;
+    }
+    .m-navbar-home__tab--active {
+      font-weight: 600;
+      color: var(--neutral-900);
+      border-bottom: 2px solid var(--brand-blue-500);
+      padding-bottom: 6px;
+    }
+
+    /* 收藏按钮 */
+    .m-header-action {
+      display: flex;
+      justify-content: flex-end;
+      padding: 8px 16px 4px;
+    }
+    .m-header-action__btn {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--neutral-600);
+      font-size: 13px;
+    }
+
+    /* 内容列表 */
+    .m-list { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+    /* === List Cell === */
+    .m-cell {
+      padding: 30px 16px;
+      border-bottom: 1px solid var(--neutral-200);
+      background: var(--neutral-0);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* metaTilteGroup */
+    .m-cell__meta-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* metaBlock */
+    .m-cell__meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .m-cell__meta-top-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .m-cell__type-badge {
+      background: var(--neutral-special);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 12px;
+      color: var(--neutral-900);
+    }
+    .m-cell__journal-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-1_5);
+      flex-shrink: 1;
+      min-width: 0;
+    }
+    .m-cell__journal-icon { color: var(--neutral-600); flex-shrink: 0; }
+    .m-cell__journal-name {
+      font-size: 13px;
+      color: var(--neutral-600);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* 元信息行（分区 badge 行）*/
+    .m-cell__meta-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      row-gap: 8px;
+      column-gap: 16px;
+    }
+    .m-cell__journal-badge {
+      background: var(--neutral-special);
+      padding: 3px 4px;
+      font-size: 14px;
+      line-height: 16px;
+      color: var(--brand-blue-500);
+    }
+    .m-cell__meta-text {
+      font-size: 14px;
+      line-height: 16px;
+      color: var(--neutral-600);
+    }
+    .m-cell__date {
+      font-size: 14px;
+      line-height: 16px;
+      color: var(--neutral-600);
+    }
+
+    /* cardTitleBlock */
+    .m-cell__title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .m-cell__title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 29px;
+      color: var(--neutral-900);
+      font-family: Inter, var(--font);
+    }
+    .m-cell__tag-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .m-cell__tag {
+      border-radius: 4px;
+      border-width: 0.5px;
+      border-style: solid;
+      padding: 3px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 13px;
+    }
+    .m-cell__tag--neutral {
+      background: var(--neutral-special);
+      border-color: var(--neutral-400);
+      color: var(--neutral-900);
+    }
+    .m-cell__tag--warning {
+      background: #FFF7E8;
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+    .m-cell__translation-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--space-1_5);
+      position: relative;
+    }
+    .m-cell__translation-icon { flex-shrink: 0; margin-top: 4px; color: var(--neutral-500); }
+    .m-cell__translation-text {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 26px;
+      color: var(--neutral-700);
+    }
+
+    /* relevanceBlock（AI 解读）*/
+    .m-cell__relevance-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px;
+      border-left: 2px solid var(--neutral-200);
+      border-radius: 8px;
+      background: var(--neutral-100);
+    }
+    .m-cell__relevance-section { display: flex; flex-direction: column; gap: 8px; }
+    .m-cell__relevance-label {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 26px;
+      color: var(--neutral-600);
+    }
+    .m-cell__relevance-text {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 26px;
+      color: var(--neutral-600);
+    }
+
+    /* actionRow：很有价值+不适合 为一组（组内 8px），与收藏之间 16px（Figma 实测坐标确认） */
+    .m-cell__action-row {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+    }
+    .m-cell__action-group {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+    }
+    .m-cell__action-chip {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-1_5);
+      height: 32px;
+      border-radius: 42px;
+      background: var(--neutral-special);
+      padding: 0 12px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .m-cell__action-chip--active {
+      background: var(--brand-blue-500);
+    }
+    .m-cell__action-chip--active .m-cell__action-text { color: var(--neutral-0); }
+    .m-cell__action-chip--active svg { color: var(--neutral-0); }
+    .m-cell__action-text {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 13px;
+      color: var(--neutral-900);
+    }
+
+    /* TabBar */
+    .m-tabbar { background: var(--neutral-0); border-top: 1px solid var(--neutral-200); flex-shrink: 0; }
+    .m-tabbar__inner { height: 60px; display: flex; }
+    .m-tabbar__item {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px;
+    }
+    .m-tabbar__label { font-size: 10px; color: var(--neutral-600); }
+    .m-tabbar__label--active { color: var(--brand-blue-500); }
+    .m-tabbar__safe { height: env(safe-area-inset-bottom, 20px); min-height: 20px; }
+  }
+
+  /* =====================
+     电脑端：规范文档
+     ===================== */
+  .desktop-view {
+    padding: 48px 64px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .page-header { margin-bottom: 48px; }
+  .page-header__label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--neutral-600); margin-bottom: 8px; }
+  .page-header__title { font-size: 24px; font-weight: 600; color: var(--neutral-900); margin-bottom: 6px; }
+  .page-header__desc { font-size: 13px; color: var(--neutral-600); line-height: 1.6; }
+
+  .section { margin-bottom: 56px; }
+  .section__header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  .section__title { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--neutral-600); white-space: nowrap; }
+  .section__line { flex: 1; height: 1px; background: var(--neutral-200); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--neutral-0); border-radius: 8px; overflow: hidden; border: 1px solid var(--neutral-200); margin-bottom: 24px; }
+  th { background: var(--neutral-100); font-weight: 600; text-align: left; padding: 10px 16px; color: var(--neutral-600); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--neutral-200); }
+  td { padding: 10px 16px; border-bottom: 1px solid var(--neutral-200); color: var(--neutral-900); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td code { background: var(--neutral-100); border: 1px solid var(--neutral-200); border-radius: 3px; padding: 1px 5px; font-size: 12px; font-family: "SF Mono", "Fira Code", monospace; color: var(--brand-blue-500); }
+
+  .layout-row { display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start; }
+
+  /* 手机模拟框 */
+  .phone {
+    width: 207px; background: var(--neutral-0); border-radius: 28px;
+    border: 1.5px solid var(--neutral-200); overflow: hidden;
+    box-shadow: 0px 4px 12px -2px rgba(22,50,57,0.08), 0px 3px 6px -3px rgba(22,50,57,0.12);
+    display: flex; flex-direction: column; flex-shrink: 0;
+  }
+  .d-statusbar { height: 22px; background: var(--neutral-0); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; flex-shrink: 0; }
+  .d-statusbar__time { font-size: 8px; font-weight: 600; color: var(--neutral-900); }
+
+  .d-navbar-home { height: 22px; background: var(--neutral-0); border-bottom: 1px solid var(--neutral-200); display: flex; align-items: flex-end; padding: 0 8px; flex-shrink: 0; gap: 8px; }
+  .d-navbar-home__tab { font-size: 9px; font-weight: 400; color: var(--neutral-600); padding-bottom: 4px; }
+  .d-navbar-home__tab--active { font-weight: 600; color: var(--neutral-900); border-bottom: 1.5px solid var(--brand-blue-500); padding-bottom: 3px; }
+
+  /* 缩放版 List Cell（约 0.5x） */
+  .d-cell {
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--neutral-200);
+    background: var(--neutral-0);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .d-cell__meta-title { display: flex; flex-direction: column; gap: 5px; }
+  .d-cell__meta-block { display: flex; flex-direction: column; gap: 3px; }
+  .d-cell__meta-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .d-cell__type-badge { background: var(--neutral-special); border-radius: 2px; padding: 1px 3px; font-size: 5px; font-weight: 600; color: var(--neutral-900); }
+  .d-cell__journal { font-size: 6px; color: var(--neutral-600); }
+  .d-cell__meta-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .d-cell__jbadge { background: var(--neutral-special); padding: 1px 2px; font-size: 6px; color: var(--brand-blue-500); }
+  .d-cell__meta-text { font-size: 6px; color: var(--neutral-600); }
+  .d-cell__title-block { display: flex; flex-direction: column; gap: 3px; }
+  .d-cell__title { font-size: 9px; font-weight: 800; line-height: 1.4; color: var(--neutral-900); }
+  .d-cell__tag-row { display: flex; gap: 3px; flex-wrap: wrap; }
+  .d-cell__tag { border-radius: 2px; border: 0.5px solid var(--neutral-400); padding: 1px 3px; font-size: 5px; font-weight: 600; color: var(--neutral-900); background: var(--neutral-special); }
+  .d-cell__translation { font-size: 7px; line-height: 1.5; color: var(--neutral-700); display: flex; gap: 2px; }
+  .d-cell__relevance { display: flex; flex-direction: column; gap: 5px; padding: 6px; border-left: 1px solid var(--neutral-200); border-radius: 4px; background: var(--neutral-100); }
+  .d-cell__relevance-label { font-size: 6px; font-weight: 600; color: var(--neutral-600); }
+  .d-cell__relevance-text { font-size: 6px; color: var(--neutral-600); line-height: 1.5; }
+  .d-cell__action-row { display: flex; justify-content: flex-end; gap: 4px; }
+  .d-cell__chip { height: 13px; border-radius: 20px; background: var(--neutral-special); padding: 0 5px; display: flex; align-items: center; gap: 2px; font-size: 5px; color: var(--neutral-900); }
+  .d-cell__chip--active { background: var(--brand-blue-500); color: var(--neutral-0); }
+
+  .d-tabbar { background: var(--neutral-0); border-top: 1px solid var(--neutral-200); flex-shrink: 0; }
+  .d-tabbar__inner { height: 30px; display: flex; align-items: center; }
+  .d-tabbar__item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .d-tabbar__icon { width: 12px; height: 12px; border-radius: 2px; background: var(--neutral-200); }
+  .d-tabbar__icon--active { background: var(--brand-blue-500); }
+  .d-tabbar__label { font-size: 5px; color: var(--neutral-600); }
+  .d-tabbar__label--active { color: var(--brand-blue-500); }
+
+  /* 标注卡片 */
+  .annot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .annot { background: var(--neutral-0); border: 1px solid var(--neutral-200); border-radius: 8px; padding: 16px 20px; }
+  .annot__name { font-size: 12px; font-weight: 600; color: var(--neutral-900); margin-bottom: 10px; }
+  .annot__example { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; background: var(--neutral-100); border-radius: 6px; margin-bottom: 12px; }
+  .annot__row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--neutral-600); padding: 5px 0; border-bottom: 1px solid var(--neutral-200); gap: 12px; }
+  .annot__row:last-child { border-bottom: none; }
+  .annot__key { flex-shrink: 0; }
+  .annot__val { color: var(--neutral-900); font-weight: 500; text-align: right; }
+
+  .note { font-size: 12px; color: var(--neutral-600); background: var(--neutral-100); border-left: 3px solid var(--neutral-200); padding: 10px 14px; border-radius: 0 6px 6px 0; line-height: 1.6; margin-top: 16px; }
+
+  /* 层级示意图 */
+  .layer-diagram { background: var(--neutral-0); border: 1px solid var(--neutral-200); border-radius: 8px; padding: 24px; font-size: 13px; color: var(--neutral-900); line-height: 1.8; }
+  .layer-indent-1 { padding-left: 20px; }
+  .layer-indent-2 { padding-left: 40px; }
+  .layer-indent-3 { padding-left: 60px; }
+  .layer-row { display: flex; align-items: center; gap: 8px; }
+  .layer-label { font-weight: 600; color: var(--neutral-900); }
+  .layer-desc { color: var(--neutral-600); font-size: 12px; }
+  .layer-badge { font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: 3px; background: var(--neutral-100); border: 1px solid var(--neutral-200); color: var(--neutral-600); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     手机端：全屏真实预览
+     ============================================================ -->
+<div class="mobile-view">
+  <div style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
+    <div class="m-statusbar">
+      <span class="m-statusbar__time">9:41</span>
+      <div class="m-statusbar__icons">
+        <div style="display:flex;align-items:flex-end;gap:1.5px;height:10px;">
+          <span style="width:3px;height:4px;background:var(--neutral-900);border-radius:1px;display:block;"></span>
+          <span style="width:3px;height:6px;background:var(--neutral-900);border-radius:1px;display:block;"></span>
+          <span style="width:3px;height:8px;background:var(--neutral-900);border-radius:1px;display:block;"></span>
+          <span style="width:3px;height:10px;background:var(--neutral-900);border-radius:1px;display:block;"></span>
+        </div>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M8 9.5C8.828 9.5 9.5 10.172 9.5 11C9.5 11.828 8.828 12.5 8 12.5C7.172 12.5 6.5 11.828 6.5 11C6.5 10.172 7.172 9.5 8 9.5Z" fill="#212529"/>
+          <path d="M1.5 5C3.2 3 5.5 2 8 2C10.5 2 12.8 3 14.5 5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M4 7.5C5.1 6.3 6.5 5.5 8 5.5C9.5 5.5 10.9 6.3 12 7.5" stroke="#212529" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div style="width:22px;height:11px;border:1.5px solid var(--neutral-900);border-radius:2px;position:relative;display:flex;align-items:center;padding:1.5px;">
+          <div style="height:100%;width:75%;background:var(--neutral-900);border-radius:1px;"></div>
+          <div style="position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:2px;height:5px;background:var(--neutral-900);border-radius:0 1px 1px 0;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-navbar-home">
+      <div class="m-navbar-home__tab m-navbar-home__tab--active">今日</div>
+      <div class="m-navbar-home__tab">历史</div>
+    </div>
+
+    <div class="m-list" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+
+      <!-- List Cell 1（完整展示：含 AI 解读） -->
+      <div class="m-cell">
+        <!-- metaTilteGroup -->
+        <div class="m-cell__meta-title-group">
+          <!-- metaBlock -->
+          <div class="m-cell__meta-block">
+            <!-- 类型 badge + 期刊名 -->
+            <div class="m-cell__meta-top-row">
+              <div class="m-cell__type-badge">竞争工作</div>
+              <div class="m-cell__journal-row">
+                <!-- 图标：book open -->
+                <svg class="m-cell__journal-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-600);">
+                  <path d="M8.66667 14V15.3333H7.33334V14H2C1.63182 14 1.33334 13.7015 1.33334 13.3333V2.66667C1.33334 2.29848 1.63182 2 2 2H6C6.79647 2 7.5114 2.34917 8 2.90279C8.4886 2.34917 9.20354 2 10 2H14C14.3682 2 14.6667 2.29848 14.6667 2.66667V13.3333C14.6667 13.7015 14.3682 14 14 14H8.66667ZM13.3333 12.6667V3.33333H10C9.2636 3.33333 8.66667 3.93029 8.66667 4.66667V12.6667H13.3333ZM7.33334 12.6667V4.66667C7.33334 3.93029 6.7364 3.33333 6 3.33333H2.66667V12.6667H7.33334Z" fill="currentColor"/>
+                </svg>
+                <span class="m-cell__journal-name">Nature Machine Intelligence</span>
+              </div>
+            </div>
+            <!-- 分区 badge 行 + 作者 -->
+            <div class="m-cell__meta-row">
+              <span class="m-cell__journal-badge">中科院 1区</span>
+              <span class="m-cell__journal-badge">JCR Q1</span>
+              <span class="m-cell__journal-badge">IF: 18.2</span>
+              <span class="m-cell__meta-text">M. Patel, et al.</span>
+            </div>
+            <!-- 日期 -->
+            <span class="m-cell__date">2026-06-20</span>
+          </div>
+
+          <!-- cardTitleBlock -->
+          <div class="m-cell__title-block">
+            <span class="m-cell__title">Evidence–Aware Multimodal Retrieval for Scientific Question Answering</span>
+            <!-- 标题下标签 -->
+            <div class="m-cell__tag-row">
+              <span class="m-cell__tag m-cell__tag--warning">Top 期刊</span>
+              <span class="m-cell__tag m-cell__tag--neutral">综述</span>
+              <span class="m-cell__tag m-cell__tag--neutral">预印本</span>
+            </div>
+            <!-- 译文行 -->
+            <div class="m-cell__translation-row">
+              <!-- 图标：IconPark · Translate outline -->
+              <svg class="m-cell__translation-icon" width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28.2857 37H39.7143M42 42L39.7143 37L42 42ZM26 42L28.2857 37L26 42ZM28.2857 37L34 24L39.7143 37H28.2857Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 6L17 9" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 11H28" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 16C10 16 11.7895 22.2609 16.2632 25.7391C20.7368 29.2174 28 32 28 32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 16C22 16 20.2105 21.7391 16.2632 25.7391C12.3158 29.7391 6 32 6 32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="m-cell__translation-text">面向科研问答的证据感知多模态检索方法</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- relevanceBlock（AI 解读） -->
+        <div class="m-cell__relevance-block">
+          <div class="m-cell__relevance-section">
+            <span class="m-cell__relevance-text"><span class="m-cell__relevance-label">【多模态检索】【证据链】【评测框架】</span>该研究把论文正文、图表和补充材料统一映射成可追踪证据链，适合对比当前仅基于标题摘要的推荐解释能力。</span>
+          </div>
+          <div class="m-cell__relevance-section">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <img src="../阅读层级/精读.svg" height="28" style="display:block;flex-shrink:0;">
+              <span class="m-cell__relevance-label">行动建议</span>
+            </div>
+            <span class="m-cell__relevance-text">建议重点看其 evidence packing 和 query decomposition 设计，评估是否能用于后续"为什么推荐"解释增强。</span>
+          </div>
+        </div>
+
+        <!-- actionRow -->
+        <div class="m-cell__action-row">
+          <div class="m-cell__action-group">
+            <!-- 很有价值：选中 · ThumbsUp filled (ID 1588204) -->
+            <div class="m-cell__action-chip m-cell__action-chip--active">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-0);">
+                <path d="M27.6002 18.5998V11.3998C27.6002 8.41743 25.1826 5.99977 22.2002 5.99977L15.0002 22.1998V41.9998H35.9162C37.7113 42.0201 39.2471 40.7147 39.5162 38.9398L42.0002 22.7398C42.1587 21.6955 41.8506 20.6343 41.1576 19.8373C40.4645 19.0403 39.4564 18.5878 38.4002 18.5998H27.6002Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M15 22.0001H10.194C8.08532 21.9628 6.2827 23.7095 6 25.7994V38.3994C6.2827 40.4894 8.08532 42.0367 10.194 41.9994H15V22.0001Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <span class="m-cell__action-text" style="color:var(--neutral-0);">很有价值</span>
+            </div>
+            <!-- 不适合：未选中 · ThumbsDown outline (ID 1588199) -->
+            <div class="m-cell__action-chip">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-900);">
+                <path d="M20.3793 29.4002V36.6002C20.3793 39.5826 22.7969 42.0002 25.7793 42.0002L32.9793 25.8002V6.00023H12.0633C10.2682 5.97994 8.73244 7.2853 8.46327 9.06023L5.97927 25.2602C5.82077 26.3045 6.12885 27.3657 6.82192 28.1627C7.51499 28.9597 8.52311 29.4122 9.57927 29.4002H20.3793Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M32.9795 6.00017H37.7855C39.8942 5.96288 41.6968 7.51019 41.9795 9.60017V22.2002C41.6968 24.2901 39.8942 26.0375 37.7855 26.0002H32.9795V6.00017Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <span class="m-cell__action-text">不适合</span>
+            </div>
+          </div>
+          <!-- 收藏：选中 · Star filled (ID 1588215) -->
+          <div class="m-cell__action-chip m-cell__action-chip--active">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-0);">
+              <path d="M23.9986 5L17.8856 17.4776L4 19.4911L14.0589 29.3251L11.6544 43L23.9986 36.4192L36.3454 43L33.9586 29.3251L44 19.4911L30.1913 17.4776L23.9986 5Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            <span class="m-cell__action-text" style="color:var(--neutral-0);">收藏</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- List Cell 2（读摘要和方法） -->
+      <div class="m-cell">
+        <div class="m-cell__meta-title-group">
+          <div class="m-cell__meta-block">
+            <div class="m-cell__meta-top-row">
+              <div class="m-cell__journal-row">
+                <!-- 图标：book open -->
+                <svg class="m-cell__journal-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-600);">
+                  <path d="M8.66667 14V15.3333H7.33334V14H2C1.63182 14 1.33334 13.7015 1.33334 13.3333V2.66667C1.33334 2.29848 1.63182 2 2 2H6C6.79647 2 7.5114 2.34917 8 2.90279C8.4886 2.34917 9.20354 2 10 2H14C14.3682 2 14.6667 2.29848 14.6667 2.66667V13.3333C14.6667 13.7015 14.3682 14 14 14H8.66667ZM13.3333 12.6667V3.33333H10C9.2636 3.33333 8.66667 3.93029 8.66667 4.66667V12.6667H13.3333ZM7.33334 12.6667V4.66667C7.33334 3.93029 6.7364 3.33333 6 3.33333H2.66667V12.6667H7.33334Z" fill="currentColor"/>
+                </svg>
+                <span class="m-cell__journal-name">Nature Communications</span>
+              </div>
+            </div>
+            <div class="m-cell__meta-row">
+              <span class="m-cell__journal-badge">中科院 1区</span>
+              <span class="m-cell__journal-badge">IF: 14.7</span>
+              <span class="m-cell__meta-text">L. Zhang, et al.</span>
+            </div>
+            <span class="m-cell__date">2026-06-18</span>
+          </div>
+          <div class="m-cell__title-block">
+            <span class="m-cell__title">Large Language Models for Automated Scientific Literature Review</span>
+            <div class="m-cell__tag-row">
+              <span class="m-cell__tag m-cell__tag--warning">Top 期刊</span>
+              <span class="m-cell__tag m-cell__tag--neutral">综述</span>
+            </div>
+            <div class="m-cell__translation-row">
+              <svg class="m-cell__translation-icon" width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28.2857 37H39.7143M42 42L39.7143 37L42 42ZM26 42L28.2857 37L26 42ZM28.2857 37L34 24L39.7143 37H28.2857Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 6L17 9" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 11H28" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 16C10 16 11.7895 22.2609 16.2632 25.7391C20.7368 29.2174 28 32 28 32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 16C22 16 20.2105 21.7391 16.2632 25.7391C12.3158 29.7391 6 32 6 32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="m-cell__translation-text">大语言模型在自动化科学文献综述中的应用</span>
+            </div>
+          </div>
+        </div>
+        <!-- relevanceBlock：读摘要和方法 -->
+        <div class="m-cell__relevance-block">
+          <div class="m-cell__relevance-section">
+            <span class="m-cell__relevance-text"><span class="m-cell__relevance-label">【大语言模型】【文献综述】</span>系统梳理了 LLM 在自动化综述中的技术路线与局限，与当前产品的推荐解释方向高度相关。</span>
+          </div>
+          <div class="m-cell__relevance-section">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <img src="../阅读层级/读摘要和方法.svg" height="28" style="display:block;flex-shrink:0;">
+              <span class="m-cell__relevance-label">行动建议</span>
+            </div>
+            <span class="m-cell__relevance-text">重点阅读摘要与方法章节，了解其评测框架设计，供需求讨论参考。</span>
+          </div>
+        </div>
+        <div class="m-cell__action-row">
+          <div class="m-cell__action-group">
+            <div class="m-cell__action-chip">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-900);">
+                <path d="M27.6002 18.5998V11.3998C27.6002 8.41743 25.1826 5.99977 22.2002 5.99977L15.0002 22.1998V41.9998H35.9162C37.7113 42.0201 39.2471 40.7147 39.5162 38.9398L42.0002 22.7398C42.1587 21.6955 41.8506 20.6343 41.1576 19.8373C40.4645 19.0403 39.4564 18.5878 38.4002 18.5998H27.6002Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M15 22.0001H10.194C8.08532 21.9628 6.2827 23.7095 6 25.7994V38.3994C6.2827 40.4894 8.08532 42.0367 10.194 41.9994H15V22.0001Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <span class="m-cell__action-text">很有价值</span>
+            </div>
+            <div class="m-cell__action-chip">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-900);">
+                <path d="M20.3793 29.4002V36.6002C20.3793 39.5826 22.7969 42.0002 25.7793 42.0002L32.9793 25.8002V6.00023H12.0633C10.2682 5.97994 8.73244 7.2853 8.46327 9.06023L5.97927 25.2602C5.82077 26.3045 6.12885 27.3657 6.82192 28.1627C7.51499 28.9597 8.52311 29.4122 9.57927 29.4002H20.3793Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M32.9795 6.00017H37.7855C39.8942 5.96288 41.6968 7.51019 41.9795 9.60017V22.2002C41.6968 24.2901 39.8942 26.0375 37.7855 26.0002H32.9795V6.00017Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <span class="m-cell__action-text">不适合</span>
+            </div>
+          </div>
+          <div class="m-cell__action-chip">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-900);">
+              <path d="M23.9986 5L17.8856 17.4776L4 19.4911L14.0589 29.3251L11.6544 43L23.9986 36.4192L36.3454 43L33.9586 29.3251L44 19.4911L30.1913 17.4776L23.9986 5Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            <span class="m-cell__action-text">收藏</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- List Cell 3（知道就好） -->
+      <div class="m-cell">
+        <div class="m-cell__meta-title-group">
+          <div class="m-cell__meta-block">
+            <div class="m-cell__meta-top-row">
+              <div class="m-cell__journal-row">
+                <svg class="m-cell__journal-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-600);">
+                  <path d="M8.66667 14V15.3333H7.33334V14H2C1.63182 14 1.33334 13.7015 1.33334 13.3333V2.66667C1.33334 2.29848 1.63182 2 2 2H6C6.79647 2 7.5114 2.34917 8 2.90279C8.4886 2.34917 9.20354 2 10 2H14C14.3682 2 14.6667 2.29848 14.6667 2.66667V13.3333C14.6667 13.7015 14.3682 14 14 14H8.66667ZM13.3333 12.6667V3.33333H10C9.2636 3.33333 8.66667 3.93029 8.66667 4.66667V12.6667H13.3333ZM7.33334 12.6667V4.66667C7.33334 3.93029 6.7364 3.33333 6 3.33333H2.66667V12.6667H7.33334Z" fill="currentColor"/>
+                </svg>
+                <span class="m-cell__journal-name">Science</span>
+              </div>
+            </div>
+            <div class="m-cell__meta-row">
+              <span class="m-cell__journal-badge">中科院 1区</span>
+              <span class="m-cell__journal-badge">IF: 56.9</span>
+              <span class="m-cell__meta-text">K. Chen, et al.</span>
+            </div>
+            <span class="m-cell__date">2026-06-15</span>
+          </div>
+          <div class="m-cell__title-block">
+            <span class="m-cell__title">Global Trends in Academic Publishing and Citation Networks</span>
+            <div class="m-cell__tag-row">
+              <span class="m-cell__tag m-cell__tag--neutral">综述</span>
+            </div>
+            <div class="m-cell__translation-row">
+              <svg class="m-cell__translation-icon" width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28.2857 37H39.7143M42 42L39.7143 37L42 42ZM26 42L28.2857 37L26 42ZM28.2857 37L34 24L39.7143 37H28.2857Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 6L17 9" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 11H28" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 16C10 16 11.7895 22.2609 16.2632 25.7391C20.7368 29.2174 28 32 28 32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 16C22 16 20.2105 21.7391 16.2632 25.7391C12.3158 29.7391 6 32 6 32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="m-cell__translation-text">学术出版与引用网络的全球趋势</span>
+            </div>
+          </div>
+        </div>
+        <div class="m-cell__relevance-block">
+          <div class="m-cell__relevance-section">
+            <span class="m-cell__relevance-text"><span class="m-cell__relevance-label">【引用网络】【出版趋势】</span>宏观背景资料，与核心产品方向关联度低，了解行业动态即可。</span>
+          </div>
+          <div class="m-cell__relevance-section">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <img src="../阅读层级/知道就好.svg" height="28" style="display:block;flex-shrink:0;">
+              <span class="m-cell__relevance-label">行动建议</span>
+            </div>
+            <span class="m-cell__relevance-text">扫一眼摘要即可，无需深入阅读。</span>
+          </div>
+        </div>
+        <div class="m-cell__action-row">
+          <div class="m-cell__action-group">
+            <div class="m-cell__action-chip">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-900);">
+                <path d="M27.6002 18.5998V11.3998C27.6002 8.41743 25.1826 5.99977 22.2002 5.99977L15.0002 22.1998V41.9998H35.9162C37.7113 42.0201 39.2471 40.7147 39.5162 38.9398L42.0002 22.7398C42.1587 21.6955 41.8506 20.6343 41.1576 19.8373C40.4645 19.0403 39.4564 18.5878 38.4002 18.5998H27.6002Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M15 22.0001H10.194C8.08532 21.9628 6.2827 23.7095 6 25.7994V38.3994C6.2827 40.4894 8.08532 42.0367 10.194 41.9994H15V22.0001Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <span class="m-cell__action-text">很有价值</span>
+            </div>
+            <div class="m-cell__action-chip">
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-900);">
+                <path d="M20.3793 29.4002V36.6002C20.3793 39.5826 22.7969 42.0002 25.7793 42.0002L32.9793 25.8002V6.00023H12.0633C10.2682 5.97994 8.73244 7.2853 8.46327 9.06023L5.97927 25.2602C5.82077 26.3045 6.12885 27.3657 6.82192 28.1627C7.51499 28.9597 8.52311 29.4122 9.57927 29.4002H20.3793Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M32.9795 6.00017H37.7855C39.8942 5.96288 41.6968 7.51019 41.9795 9.60017V22.2002C41.6968 24.2901 39.8942 26.0375 37.7855 26.0002H32.9795V6.00017Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <span class="m-cell__action-text">不适合</span>
+            </div>
+          </div>
+          <div class="m-cell__action-chip">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-900);">
+              <path d="M23.9986 5L17.8856 17.4776L4 19.4911L14.0589 29.3251L11.6544 43L23.9986 36.4192L36.3454 43L33.9586 29.3251L44 19.4911L30.1913 17.4776L23.9986 5Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            <span class="m-cell__action-text">收藏</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.m-list -->
+
+    <!-- TabBar -->
+    <div class="m-tabbar">
+      <div class="m-tabbar__inner">
+        <div class="m-tabbar__item">
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--brand-blue-500);">
+            <path d="M5 7C5 5.34315 6.34315 4 8 4H32C33.6569 4 35 5.34315 35 7V44H8C6.34315 44 5 42.6569 5 41V7Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M35 24C35 22.8954 35.8954 22 37 22H41C42.1046 22 43 22.8954 43 24V41C43 42.6569 41.6569 44 40 44H35V24Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M11 12H19" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 19H23" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="m-tabbar__label m-tabbar__label--active">速递</span>
+        </div>
+        <div class="m-tabbar__item">
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-600);">
+            <path d="M24 20C27.866 20 31 16.866 31 13C31 9.13401 27.866 6 24 6C20.134 6 17 9.13401 17 13C17 16.866 20.134 20 24 20Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 40.8V42H42V40.8C42 36.3196 42 34.0794 41.1281 32.3681C40.3611 30.8628 39.1372 29.6389 37.6319 28.8719C35.9206 28 33.6804 28 29.2 28H18.8C14.3196 28 12.0794 28 10.3681 28.8719C8.86278 29.6389 7.63893 30.8628 6.87195 32.3681C6 34.0794 6 36.3196 6 40.8Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="m-tabbar__label">我的</span>
+        </div>
+      </div>
+      <div class="m-tabbar__safe"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     电脑端：规范文档
+     ============================================================ -->
+<div class="desktop-view">
+
+  <div class="page-header">
+    <div class="page-header__label">Mobile · 移动端组件规范</div>
+    <div class="page-header__title">List Cell · 文献列表条目</div>
+    <div class="page-header__desc">速递首页核心内容单元，平铺列表样式，条目间以 Divider 分隔。数据来源：zb-push.zhibenai.com 实际实现。</div>
+  </div>
+
+  <!-- 整体结构 -->
+  <div class="section">
+    <div class="section__header"><div class="section__title">整体结构预览</div><div class="section__line"></div></div>
+    <div class="layout-row">
+      <!-- 手机模拟：含 AI 解读 -->
+      <div>
+        <div class="phone" style="height:auto;">
+          <div class="d-statusbar"><span class="d-statusbar__time">9:41</span></div>
+          <div class="d-navbar-home">
+            <div class="d-navbar-home__tab d-navbar-home__tab--active">今日</div>
+            <div class="d-navbar-home__tab">历史</div>
+          </div>
+          <!-- Cell 1 -->
+          <div class="d-cell">
+            <div class="d-cell__meta-title">
+              <div class="d-cell__meta-block">
+                <div class="d-cell__meta-top">
+                  <span class="d-cell__type-badge">竞争工作</span>
+                  <svg width="6" height="6" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-600);flex-shrink:0;"><path d="M8.66667 14V15.3333H7.33334V14H2C1.63182 14 1.33334 13.7015 1.33334 13.3333V2.66667C1.33334 2.29848 1.63182 2 2 2H6C6.79647 2 7.5114 2.34917 8 2.90279C8.4886 2.34917 9.20354 2 10 2H14C14.3682 2 14.6667 2.29848 14.6667 2.66667V13.3333C14.6667 13.7015 14.3682 14 14 14H8.66667ZM13.3333 12.6667V3.33333H10C9.2636 3.33333 8.66667 3.93029 8.66667 4.66667V12.6667H13.3333ZM7.33334 12.6667V4.66667C7.33334 3.93029 6.7364 3.33333 6 3.33333H2.66667V12.6667H7.33334Z" fill="currentColor"/></svg>
+                  <span class="d-cell__journal">Nature Machine Intelligence</span>
+                </div>
+                <div class="d-cell__meta-row">
+                  <span class="d-cell__jbadge">中科院 1区</span>
+                  <span class="d-cell__jbadge">JCR Q1</span>
+                  <span class="d-cell__jbadge">IF: 18.2</span>
+                  <span class="d-cell__meta-text">M. Patel, et al.</span>
+                </div>
+                <span class="d-cell__meta-text">2026-06-20</span>
+              </div>
+              <div class="d-cell__title-block">
+                <span class="d-cell__title">Evidence–Aware Multimodal Retrieval for Scientific Question Answering</span>
+                <div class="d-cell__tag-row"><span class="d-cell__tag" style="border-color:#FFBE33;color:#FFBE33;background:#FFF7E8;">Top 期刊</span><span class="d-cell__tag">综述</span><span class="d-cell__tag">预印本</span></div>
+                <div class="d-cell__translation" style="font-size:6px;color:var(--neutral-700);">面向科研问答的证据感知多模态检索方法</div>
+              </div>
+            </div>
+            <div class="d-cell__relevance">
+              <span class="d-cell__relevance-label">【多模态检索】【证据链】</span>
+              <span class="d-cell__relevance-text">该研究把论文正文、图表和补充材料统一映射成可追踪证据链...</span>
+              <div style="display:flex;align-items:center;gap:4px;margin-top:2px;">
+                <svg width="32" height="14" viewBox="0 0 64 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="27" rx="3.5" fill="white"/><rect x="0.5" y="0.5" width="63" height="27" rx="3.5" stroke="#F48A29"/><circle cx="15" cy="14" r="5.5" fill="#F48A29" fill-opacity="0.15"/><circle cx="15" cy="14" r="3" fill="#F48A29"/><path d="M28.756 12.532H30.758V7.59H31.724V12.532H33.404V13.442H31.724V13.89C32.3493 14.5433 33.0447 15.3507 33.81 16.312L33.236 17.166C32.6667 16.2047 32.1627 15.402 31.724 14.758V20.4H30.758V15.01C30.282 16.27 29.6613 17.3947 28.896 18.384L28.462 17.292C29.5073 16.144 30.254 14.8607 30.702 13.442H28.756V12.532ZM33.628 8.598C33.544 9.746 33.3293 10.796 32.984 11.748L32.298 11.524C32.5967 10.6373 32.788 9.62933 32.872 8.5L33.628 8.598ZM29.54 8.738C29.7547 9.58733 29.9507 10.5673 30.128 11.678L29.428 11.846C29.26 10.866 29.05 9.90933 28.798 8.976L29.54 8.738ZM37.17 7.548H38.136V8.444H41.048V9.284H38.136V10.208H40.656V11.02H38.136V11.972H41.412V12.812H33.852V11.972H37.17V11.02H34.566V10.208H37.17V9.284H34.174V8.444H37.17V7.548ZM35.574 16.368V17.362H39.648V16.368H35.574ZM39.648 15.584V14.548H35.574V15.584H39.648ZM35.574 18.132V20.372H34.622V13.722H40.628V19.196C40.628 19.9427 40.2453 20.316 39.48 20.316H38.5L38.248 19.42L39.2 19.462C39.4987 19.462 39.648 19.3033 39.648 18.986V18.132H35.574Z" fill="#F48A29"/></svg>
+                <span class="d-cell__relevance-label" style="font-size:5px;">行动建议</span>
+              </div>
+              <span class="d-cell__relevance-text">建议重点看其 evidence packing 和 query decomposition 设计...</span>
+            </div>
+            <div class="d-cell__action-row">
+              <div class="d-cell__chip d-cell__chip--active">赞 很有价值</div>
+              <div class="d-cell__chip">踩 不适合</div>
+              <div class="d-cell__chip d-cell__chip--active">收藏</div>
+            </div>
+          </div>
+          <!-- Cell 2 -->
+          <div class="d-cell" style="border-bottom:none;">
+            <div class="d-cell__meta-title">
+              <div class="d-cell__meta-block">
+                <div class="d-cell__meta-top">
+                  <svg width="6" height="6" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--neutral-600);flex-shrink:0;"><path d="M8.66667 14V15.3333H7.33334V14H2C1.63182 14 1.33334 13.7015 1.33334 13.3333V2.66667C1.33334 2.29848 1.63182 2 2 2H6C6.79647 2 7.5114 2.34917 8 2.90279C8.4886 2.34917 9.20354 2 10 2H14C14.3682 2 14.6667 2.29848 14.6667 2.66667V13.3333C14.6667 13.7015 14.3682 14 14 14H8.66667ZM13.3333 12.6667V3.33333H10C9.2636 3.33333 8.66667 3.93029 8.66667 4.66667V12.6667H13.3333ZM7.33334 12.6667V4.66667C7.33334 3.93029 6.7364 3.33333 6 3.33333H2.66667V12.6667H7.33334Z" fill="currentColor"/></svg>
+                  <span class="d-cell__journal">Nature Communications</span>
+                </div>
+                <div class="d-cell__meta-row">
+                  <span class="d-cell__jbadge">中科院 1区</span>
+                  <span class="d-cell__jbadge">IF: 14.7</span>
+                  <span class="d-cell__meta-text">L. Zhang, et al.</span>
+                </div>
+                <span class="d-cell__meta-text">2026-06-18</span>
+              </div>
+              <div class="d-cell__title-block">
+                <span class="d-cell__title">Large Language Models for Automated Scientific Literature Review</span>
+                <div class="d-cell__tag-row"><span class="d-cell__tag">Top 期刊</span><span class="d-cell__tag">综述</span></div>
+                <div class="d-cell__translation" style="font-size:6px;color:var(--neutral-700);">大语言模型在自动化科学文献综述中的应用</div>
+              </div>
+            </div>
+            <div class="d-cell__action-row">
+              <div class="d-cell__chip">赞 很有价值</div>
+              <div class="d-cell__chip">踩 不适合</div>
+              <div class="d-cell__chip">收藏</div>
+            </div>
+          </div>
+          <div class="d-tabbar">
+            <div class="d-tabbar__inner">
+              <div class="d-tabbar__item"><div class="d-tabbar__icon d-tabbar__icon--active"></div><span class="d-tabbar__label d-tabbar__label--active">速递</span></div>
+              <div class="d-tabbar__item"><div class="d-tabbar__icon"></div><span class="d-tabbar__label">我的</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:500;color:var(--neutral-600);text-align:center;margin-top:12px;">完整列表（含 AI 解读）</div>
+      </div>
+
+      <!-- 层级结构图 -->
+      <div style="flex:1;min-width:320px;">
+        <div class="layer-diagram">
+          <div class="layer-row"><span class="layer-label">card</span><span class="layer-badge">paddingVertical: 30px</span><span class="layer-badge">gap: 24px</span><span class="layer-badge">borderBottom: 1px Neutral/200</span></div>
+          <div class="layer-indent-1" style="border-left:2px solid var(--neutral-200);margin:6px 0 6px 6px;padding-left:14px;">
+            <div class="layer-row"><span class="layer-label">contentPressable</span><span class="layer-badge">gap: 24px</span></div>
+            <div class="layer-indent-1" style="border-left:2px solid var(--neutral-200);margin:6px 0 6px 6px;padding-left:14px;">
+              <div class="layer-row" style="margin-bottom:4px;"><span class="layer-label">metaTilteGroup</span><span class="layer-badge">gap: 12px</span></div>
+              <div class="layer-indent-1" style="border-left:2px solid var(--neutral-200);margin:4px 0 4px 6px;padding-left:14px;">
+                <div class="layer-row" style="margin-bottom:4px;"><span class="layer-label">metaBlock</span><span class="layer-badge">gap: 8px</span></div>
+                <div class="layer-indent-1" style="color:var(--neutral-600);font-size:12px;padding-left:8px;">
+                  <div>metaTopRow（类型Badge + 期刊名）<span class="layer-badge" style="margin-left:6px;">gap: 16px</span></div>
+                  <div>metaRowWrap（分区Badge + 作者）<span class="layer-badge" style="margin-left:6px;">columnGap: 16px</span></div>
+                  <div>date（日期文字）</div>
+                </div>
+                <div class="layer-row" style="margin-top:8px;"><span class="layer-label">cardTitleBlock</span><span class="layer-badge">gap: 8px</span></div>
+                <div class="layer-indent-1" style="color:var(--neutral-600);font-size:12px;padding-left:8px;">
+                  <div>titleText（英文标题）</div>
+                  <div>titleTagRow（标题下标签）<span class="layer-badge" style="margin-left:6px;">gap: 8px</span></div>
+                  <div>translationRow（译文行）</div>
+                </div>
+              </div>
+              <div class="layer-row" style="margin-top:8px;"><span class="layer-label">relevanceBlock</span><span class="layer-badge">padding: 16px</span><span class="layer-badge">gap: 16px</span><span class="layer-badge">可选</span></div>
+            </div>
+            <div class="layer-row" style="margin-top:6px;"><span class="layer-label">actionRow</span><span class="layer-badge">justifyContent: flex-end</span><span class="layer-badge">gap: 16px</span></div>
+            <div class="layer-indent-1" style="border-left:2px solid var(--neutral-200);margin:4px 0 4px 6px;padding-left:14px;color:var(--neutral-600);font-size:12px;">
+              <div>actionGroup（很有价值 + 不适合）<span class="layer-badge" style="margin-left:6px;">gap: 8px</span></div>
+              <div>收藏（单独一个，与 actionGroup 之间用 actionRow 的 16px）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片容器 -->
+  <div class="section">
+    <div class="section__header"><div class="section__title">card · 卡片容器</div><div class="section__line"></div></div>
+    <table>
+      <thead><tr><th>属性</th><th>值</th><th>Token</th></tr></thead>
+      <tbody>
+        <tr><td>背景</td><td><code>#FFFFFF</code></td><td>Neutral/0（surface）</td></tr>
+        <tr><td>上下内边距</td><td><code>30px</code></td><td>特殊值（与 Web 端 inset-modal 同级）</td></tr>
+        <tr><td>左右内边距</td><td><code>16px</code></td><td>页面级 Page Margin</td></tr>
+        <tr><td>底部分割线</td><td><code>1px solid #E9ECEF</code></td><td>Neutral/200（border-default）</td></tr>
+        <tr><td>内部主 gap（contentPressable）</td><td><code>24px</code></td><td>--space-stack-lg</td></tr>
+        <tr><td>metaTilteGroup gap</td><td><code>12px</code></td><td>--space-stack-sm</td></tr>
+        <tr><td>metaBlock gap</td><td><code>8px</code></td><td>--space-stack-xs</td></tr>
+        <tr><td>cardTitleBlock gap</td><td><code>8px</code></td><td>--space-stack-xs</td></tr>
+        <tr><td>图标与文字紧密配对间距（期刊图标↔期刊名、译文图标↔译文）</td><td><code>6px</code></td><td>--space-1.5（新增，仅用于图标+文字紧密配对场景）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 各元素规格 -->
+  <div class="section">
+    <div class="section__header"><div class="section__title">各元素规格</div><div class="section__line"></div></div>
+    <div class="annot-grid">
+      <div class="annot">
+        <div class="annot__name">类型 Badge（typeBadge）</div>
+        <div class="annot__example">
+          <span style="background:#ECF1F2;border-radius:4px;padding:6px 8px;font-size:12px;line-height:12px;font-weight:600;color:#212529;">竞争工作</span>
+          <span style="background:#ECF1F2;border-radius:4px;padding:6px 8px;font-size:12px;line-height:12px;font-weight:600;color:#212529;">关键论文</span>
+          <span style="background:#ECF1F2;border-radius:4px;padding:6px 8px;font-size:12px;line-height:12px;font-weight:600;color:#212529;">方法论</span>
+        </div>
+        <div class="annot__row"><span class="annot__key">背景</span><span class="annot__val">Neutral/Special #ECF1F2</span></div>
+        <div class="annot__row"><span class="annot__key">圆角</span><span class="annot__val">4px</span></div>
+        <div class="annot__row"><span class="annot__key">内边距</span><span class="annot__val">6px 8px</span></div>
+        <div class="annot__row"><span class="annot__key">字号 / 字重</span><span class="annot__val">12px / 600</span></div>
+        <div class="annot__row"><span class="annot__key">行高</span><span class="annot__val">12px</span></div>
+        <div class="annot__row"><span class="annot__key">颜色</span><span class="annot__val">Neutral/900 #212529</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">期刊分区 Badge（journalBadge）</div>
+        <div class="annot__row"><span class="annot__key">背景</span><span class="annot__val">Neutral/Special #ECF1F2</span></div>
+        <div class="annot__row"><span class="annot__key">圆角</span><span class="annot__val">无</span></div>
+        <div class="annot__row"><span class="annot__key">内边距</span><span class="annot__val">3px 4px</span></div>
+        <div class="annot__row"><span class="annot__key">字号 / 字重</span><span class="annot__val">14px / 400</span></div>
+        <div class="annot__row"><span class="annot__key">行高</span><span class="annot__val">16px</span></div>
+        <div class="annot__row"><span class="annot__key">颜色</span><span class="annot__val">Brand/Blue/500 #1985A1</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">元信息文字（metaText · 作者/日期）</div>
+        <div class="annot__row"><span class="annot__key">字号 / 字重</span><span class="annot__val">14px / 400</span></div>
+        <div class="annot__row"><span class="annot__key">行高</span><span class="annot__val">16px</span></div>
+        <div class="annot__row"><span class="annot__key">颜色</span><span class="annot__val">Neutral/600 #6C757D</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">标题（titleText）</div>
+        <div class="annot__example">
+          <span style="font-family:'Inter',sans-serif;font-size:18px;font-weight:800;line-height:29px;color:#212529;">Evidence-Aware Multimodal Retrieval</span>
+        </div>
+        <div class="annot__row"><span class="annot__key">字号 / 字重</span><span class="annot__val">18px / 800</span></div>
+        <div class="annot__row"><span class="annot__key">行高</span><span class="annot__val">29px</span></div>
+        <div class="annot__row"><span class="annot__key">字体</span><span class="annot__val">Inter</span></div>
+        <div class="annot__row"><span class="annot__key">颜色</span><span class="annot__val">Neutral/900 #212529</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">标题下标签（titleTagBadge）</div>
+        <div class="annot__example">
+          <span style="background:#FFF7E8;border:0.5px solid #FFBE33;border-radius:4px;padding:3px 6px;font-size:11px;line-height:13px;font-weight:600;color:#FFBE33;">Top 期刊</span>
+          <span style="background:#ECF1F2;border:0.5px solid #CED4DA;border-radius:4px;padding:3px 6px;font-size:11px;line-height:13px;font-weight:600;color:#212529;">综述</span>
+          <span style="background:#ECF1F2;border:0.5px solid #CED4DA;border-radius:4px;padding:3px 6px;font-size:11px;line-height:13px;font-weight:600;color:#212529;">预印本</span>
+        </div>
+        <div class="annot__row"><span class="annot__key">圆角</span><span class="annot__val">4px</span></div>
+        <div class="annot__row"><span class="annot__key">描边</span><span class="annot__val">0.5px</span></div>
+        <div class="annot__row"><span class="annot__key">内边距</span><span class="annot__val">3px 6px</span></div>
+        <div class="annot__row"><span class="annot__key">字号 / 字重</span><span class="annot__val">11px / 600</span></div>
+        <div class="annot__row"><span class="annot__key">行高</span><span class="annot__val">13px</span></div>
+        <div class="annot__row"><span class="annot__key">Neutral 变体</span><span class="annot__val">bg Neutral/Special · border Neutral/400 · color Neutral/900</span></div>
+        <div class="annot__row"><span class="annot__key">Warning 变体</span><span class="annot__val">bg #FFF7E8 · border Accent/Amber/500 · color Amber</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">译文行（translationText）</div>
+        <div class="annot__example" style="gap:6px;">
+          <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#ADB5BD;flex-shrink:0;">
+            <path d="M28.2857 37H39.7143M42 42L39.7143 37L42 42ZM26 42L28.2857 37L26 42ZM28.2857 37L34 24L39.7143 37H28.2857Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 6L17 9" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 11H28" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 16C10 16 11.7895 22.2609 16.2632 25.7391C20.7368 29.2174 28 32 28 32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 16C22 16 20.2105 21.7391 16.2632 25.7391C12.3158 29.7391 6 32 6 32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span style="font-size:16px;line-height:26px;font-weight:400;color:#495057;">面向科研问答的证据感知多模态检索方法</span>
+        </div>
+        <div class="annot__row"><span class="annot__key">图标</span><span class="annot__val">IconPark · Translate · 16px · Neutral/500</span></div>
+        <div class="annot__row"><span class="annot__key">字号 / 字重</span><span class="annot__val">16px / 400</span></div>
+        <div class="annot__row"><span class="annot__key">行高</span><span class="annot__val">26px</span></div>
+        <div class="annot__row"><span class="annot__key">颜色</span><span class="annot__val">Neutral/700 #495057</span></div>
+        <div class="annot__row"><span class="annot__key">图标与文字间距</span><span class="annot__val">6px</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">阅读层级标签（readingLevel）</div>
+        <div class="annot__example" style="flex-direction:column;align-items:flex-start;gap:8px;">
+          <img src="../阅读层级/精读.svg" height="28" style="display:block;">
+          <img src="../阅读层级/读摘要和方法.svg" height="28" style="display:block;">
+          <img src="../阅读层级/知道就好.svg" height="28" style="display:block;">
+        </div>
+        <div class="annot__row"><span class="annot__key">位置</span><span class="annot__val">行动建议标签左侧</span></div>
+        <div class="annot__row"><span class="annot__key">高度</span><span class="annot__val">28px</span></div>
+        <div class="annot__row"><span class="annot__key">圆角</span><span class="annot__val">4px</span></div>
+        <div class="annot__row"><span class="annot__key">与"行动建议"间距</span><span class="annot__val">8px</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">AI 解读块（relevanceBlock）</div>
+        <div class="annot__row"><span class="annot__key">背景</span><span class="annot__val">Neutral/100 #F8F9FA</span></div>
+        <div class="annot__row"><span class="annot__key">左侧边框</span><span class="annot__val">2px solid Neutral/200</span></div>
+        <div class="annot__row"><span class="annot__key">圆角</span><span class="annot__val">8px</span></div>
+        <div class="annot__row"><span class="annot__key">内边距</span><span class="annot__val">16px</span></div>
+        <div class="annot__row"><span class="annot__key">行间 gap</span><span class="annot__val">16px</span></div>
+        <div class="annot__row"><span class="annot__key">正文 字号/字重</span><span class="annot__val">16px / 400 · line-height 26px</span></div>
+        <div class="annot__row"><span class="annot__key">标题 字重</span><span class="annot__val">600（同色）</span></div>
+        <div class="annot__row"><span class="annot__key">颜色</span><span class="annot__val">Neutral/600 #6C757D</span></div>
+      </div>
+      <div class="annot">
+        <div class="annot__name">操作芯片（actionChip）</div>
+        <div class="annot__example">
+          <!-- 很有价值 选中 -->
+          <div style="height:32px;border-radius:42px;background:#1985A1;padding:0 12px;display:inline-flex;align-items:center;gap:6px;color:#fff;">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M27.6002 18.5998V11.3998C27.6002 8.41743 25.1826 5.99977 22.2002 5.99977L15.0002 22.1998V41.9998H35.9162C37.7113 42.0201 39.2471 40.7147 39.5162 38.9398L42.0002 22.7398C42.1587 21.6955 41.8506 20.6343 41.1576 19.8373C40.4645 19.0403 39.4564 18.5878 38.4002 18.5998H27.6002Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M15 22.0001H10.194C8.08532 21.9628 6.2827 23.7095 6 25.7994V38.3994C6.2827 40.4894 8.08532 42.0367 10.194 41.9994H15V22.0001Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            <span style="font-size:13px;font-weight:400;">很有价值</span>
+          </div>
+          <!-- 不适合 未选中 -->
+          <div style="height:32px;border-radius:42px;background:#ECF1F2;padding:0 12px;display:inline-flex;align-items:center;gap:6px;color:#212529;">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.3793 29.4002V36.6002C20.3793 39.5826 22.7969 42.0002 25.7793 42.0002L32.9793 25.8002V6.00023H12.0633C10.2682 5.97994 8.73244 7.2853 8.46327 9.06023L5.97927 25.2602C5.82077 26.3045 6.12885 27.3657 6.82192 28.1627C7.51499 28.9597 8.52311 29.4122 9.57927 29.4002H20.3793Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M32.9795 6.00017H37.7855C39.8942 5.96288 41.6968 7.51019 41.9795 9.60017V22.2002C41.6968 24.2901 39.8942 26.0375 37.7855 26.0002H32.9795V6.00017Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            <span style="font-size:13px;font-weight:400;">不适合</span>
+          </div>
+          <!-- 收藏 选中 -->
+          <div style="height:32px;border-radius:42px;background:#1985A1;padding:0 12px;display:inline-flex;align-items:center;gap:6px;color:#fff;">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M23.9986 5L17.8856 17.4776L4 19.4911L14.0589 29.3251L11.6544 43L23.9986 36.4192L36.3454 43L33.9586 29.3251L44 19.4911L30.1913 17.4776L23.9986 5Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            <span style="font-size:13px;font-weight:400;">收藏</span>
+          </div>
+        </div>
+        <div class="annot__row"><span class="annot__key">高度</span><span class="annot__val">32px</span></div>
+        <div class="annot__row"><span class="annot__key">圆角</span><span class="annot__val">42px（pill）</span></div>
+        <div class="annot__row"><span class="annot__key">水平内边距</span><span class="annot__val">12px</span></div>
+        <div class="annot__row"><span class="annot__key">图标尺寸</span><span class="annot__val">16px</span></div>
+        <div class="annot__row"><span class="annot__key">图标与文字 gap</span><span class="annot__val">6px</span></div>
+        <div class="annot__row"><span class="annot__key">字号 / 字重</span><span class="annot__val">13px / 400</span></div>
+        <div class="annot__row"><span class="annot__key">Default bg / color</span><span class="annot__val">Neutral/Special · Neutral/900</span></div>
+        <div class="annot__row"><span class="annot__key">Active bg / color</span><span class="annot__val">Brand/Blue/500 · Neutral/0</span></div>
+        <div class="annot__row"><span class="annot__key">图标</span><span class="annot__val">ThumbsUp(1588204) / ThumbsDown(1588199) / Star(1588215)</span></div>
+        <div class="annot__row"><span class="annot__key">选中风格</span><span class="annot__val">filled（fill + stroke 同色）</span></div>
+        <div class="annot__row"><span class="annot__key">未选中风格</span><span class="annot__val">outline（stroke only，fill none）</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 颜色 Token 速查 -->
+  <div class="section">
+    <div class="section__header"><div class="section__title">颜色 Token 速查</div><div class="section__line"></div></div>
+    <table>
+      <thead><tr><th>Token</th><th>Hex</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>Neutral/0</td><td><code>#FFFFFF</code></td><td>卡片背景、激活芯片文字</td></tr>
+        <tr><td>Neutral/100</td><td><code>#F8F9FA</code></td><td>AI 解读块背景</td></tr>
+        <tr><td>Neutral/200</td><td><code>#E9ECEF</code></td><td>分割线、AI 解读块左边框</td></tr>
+        <tr><td>Neutral/400</td><td><code>#CED4DA</code></td><td>Neutral 标签描边</td></tr>
+        <tr><td>Neutral/500</td><td><code>#ADB5BD</code></td><td>译文行图标</td></tr>
+        <tr><td>Neutral/600</td><td><code>#6C757D</code></td><td>元信息文字、AI 解读文字、期刊名</td></tr>
+        <tr><td>Neutral/700</td><td><code>#495057</code></td><td>译文行文字</td></tr>
+        <tr><td>Neutral/900</td><td><code>#212529</code></td><td>类型 Badge 文字、标题、芯片文字</td></tr>
+        <tr><td>Neutral/Special</td><td><code>#ECF1F2</code></td><td>类型 Badge bg、分区 Badge bg、芯片 bg、标签 bg</td></tr>
+        <tr><td>Brand/Blue/500</td><td><code>#1985A1</code></td><td>分区 Badge 文字、激活芯片 bg</td></tr>
+        <tr><td>Accent/Amber/500</td><td><code>#FFBE33</code></td><td>Warning 标签描边与文字</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 图标规范 -->
+  <div class="section">
+    <div class="section__header"><div class="section__title">图标规范</div><div class="section__line"></div></div>
+    <table>
+      <thead><tr><th>位置</th><th>IconPark 图标名</th><th>尺寸</th><th>颜色</th><th>风格</th></tr></thead>
+      <tbody>
+        <tr><td>期刊名前置图标</td><td>Book Open（open book）</td><td>14px</td><td>Neutral/600</td><td>filled path</td></tr>
+        <tr><td>译文行前置图标</td><td>Translate（翻译）</td><td>16px</td><td>Neutral/500</td><td>outline</td></tr>
+        <tr><td>操作芯片：很有价值</td><td>ThumbsUp（赞）</td><td>16px</td><td>Default: Neutral/900 · Active: Neutral/0</td><td>outline</td></tr>
+        <tr><td>操作芯片：不适合</td><td>ThumbsDown（踩）</td><td>16px</td><td>Neutral/900</td><td>outline</td></tr>
+        <tr><td>操作芯片：收藏</td><td>Star（1588215）</td><td>16px</td><td>Default: Neutral/900 · Active: Neutral/0</td><td>outline / filled</td></tr>
+      </tbody>
+    </table>
+    <div class="note">所有图标来自 IconPark 官方图标库，viewBox="0 0 48 48"，stroke-width: 4，stroke-linecap: round。</div>
+  </div>
+
+</div>
+
+</body>
+</html>

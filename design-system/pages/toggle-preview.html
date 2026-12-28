@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toggle · 切换开关 · 知本 Design System</title>
+  <style>
+    :root {
+      --brand-blue-500: #1985A1;
+      --brand-teal-500: #13505B;
+      --neutral-900: #212529;
+      --neutral-700: #495057;
+      --neutral-600: #6C757D;
+      --neutral-550: #899197;
+      --neutral-400: #CED4DA;
+      --neutral-200: #E9ECEF;
+      --neutral-100: #F8F9FA;
+      --neutral-50:  #FCFCFC;
+      --neutral-0:   #FFFFFF;
+      --space-inline-xs: 8px;
+      --space-inline-md: 16px;
+      --space-stack-xs:  8px;
+      --duration-fast: 150ms;
+      --easing-enter: ease-out;
+      --font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--neutral-50); color: var(--neutral-900); min-height: 100vh; }
+
+    /* ── Header ── */
+    .page-header { background: var(--brand-teal-500); padding: 40px 48px 32px; color: #fff; }
+    .header__back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: rgba(255,255,255,0.45); text-decoration: none;
+      margin-bottom: 20px; transition: color 0.15s;
+    }
+    .header__back:hover { color: rgba(255,255,255,0.8); }
+    .page-header__label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+    .page-header__title { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+    .page-header__desc  { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* ── Layout ── */
+    .content { padding: 48px; max-width: 960px; margin: 0 auto; }
+    .section { margin-bottom: 64px; }
+    .section__header {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 32px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .section__title    { font-size: 18px; font-weight: 600; }
+    .section__subtitle { font-size: 13px; color: var(--neutral-600); }
+
+    .subsection { margin-bottom: 40px; }
+    .subsection__label { font-size: 12px; font-weight: 500; letter-spacing: 0.05em; color: var(--neutral-600); margin-bottom: 16px; }
+
+    .state-row { display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start; }
+    .state-item { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .state-tag  { font-size: 11px; font-weight: 500; color: var(--neutral-550); }
+
+    .demo-canvas {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 32px;
+    }
+
+    /* ══════════════════════════════════
+       TOGGLE COMPONENT
+    ══════════════════════════════════ */
+
+    .tg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-inline-xs);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tg-item input[type="checkbox"] {
+      position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+    }
+
+    /* Track */
+    .tg-track {
+      position: relative;
+      width: 32px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--neutral-400);
+      flex-shrink: 0;
+      transition: background var(--duration-fast) var(--easing-enter);
+    }
+
+    /* Thumb */
+    .tg-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--neutral-0);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+      transition: transform var(--duration-fast) var(--easing-enter);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* On 状态 */
+    .tg-track--on {
+      background: var(--brand-blue-500);
+    }
+    .tg-track--on .tg-thumb {
+      transform: translateX(14px);
+    }
+
+    /* Disabled */
+    .tg-item--disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* Loading：thumb 显示转圈，不可点击 */
+    .tg-item--loading {
+      pointer-events: none;
+    }
+    .tg-thumb--loading::after {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: var(--neutral-400);
+      animation: tg-spin 600ms linear infinite;
+    }
+    .tg-track--on .tg-thumb--loading::after {
+      border-top-color: var(--brand-blue-500);
+    }
+    @keyframes tg-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Teal 主题变体 */
+    .tg-track--on-teal {
+      background: var(--brand-teal-500);
+    }
+    .tg-track--on-teal .tg-thumb--loading::after {
+      border-top-color: var(--brand-teal-500);
+    }
+
+    /* Label */
+    .tg-label { font-size: 14px; line-height: 1.5; color: var(--neutral-900); }
+
+    /* Group */
+    .tg-group { display: flex; flex-direction: column; gap: var(--space-stack-xs); }
+
+    /* ── Spec table ── */
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .spec-table th { text-align: left; padding: 8px 12px; font-weight: 500; color: var(--neutral-600); background: var(--neutral-100); border-bottom: 1px solid var(--neutral-200); }
+    .spec-table td { padding: 10px 12px; border-bottom: 1px solid var(--neutral-200); color: var(--neutral-900); vertical-align: top; }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .token { font-family: "SF Mono","Menlo",monospace; font-size: 11px; background: var(--neutral-100); color: var(--brand-blue-500); padding: 1px 5px; border-radius: 3px; }
+
+    /* Rules */
+    .rule-list { display: flex; flex-direction: column; gap: 8px; }
+    .rule-item { display: flex; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--neutral-700); }
+    .rule-icon { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px; font-size: 10px; font-weight: 700; }
+    .rule-icon--do   { background: #EBFFE8; color: #1C7A27; }
+    .rule-icon--dont { background: #FFEAE8; color: #C0192A; }
+  </style>
+  <link rel="stylesheet" href="ds-shell.css">
+</head>
+<body>
+
+<header class="ds-page-header">
+  <div class="ds-page-header__label">Components · 组件</div>
+  <h1 class="ds-page-header__title">Toggle · 切换开关</h1>
+  <p class="ds-page-header__desc">布尔开关，即时生效；操作异步时 thumb 显示转圈，等待结果后再切换</p>
+</header>
+
+<div class="content">
+
+  <!-- 状态总览 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">状态总览</div>
+      <div class="section__subtitle">所有视觉状态（静态展示）</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div class="state-row">
+
+        <div class="state-item">
+          <div class="state-tag">Off · Default</div>
+          <label class="tg-item" style="pointer-events:none;">
+            <div class="tg-track"><div class="tg-thumb"></div></div>
+            <span class="tg-label">关闭</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">On · Default</div>
+          <label class="tg-item" style="pointer-events:none;">
+            <div class="tg-track tg-track--on"><div class="tg-thumb"></div></div>
+            <span class="tg-label">开启</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">Off · Loading</div>
+          <label class="tg-item tg-item--loading">
+            <div class="tg-track"><div class="tg-thumb tg-thumb--loading"></div></div>
+            <span class="tg-label">处理中</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">On · Loading</div>
+          <label class="tg-item tg-item--loading">
+            <div class="tg-track tg-track--on"><div class="tg-thumb tg-thumb--loading"></div></div>
+            <span class="tg-label">处理中</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">Disabled · Off</div>
+          <label class="tg-item tg-item--disabled">
+            <div class="tg-track"><div class="tg-thumb"></div></div>
+            <span class="tg-label">不可用</span>
+          </label>
+        </div>
+
+        <div class="state-item">
+          <div class="state-tag">Disabled · On</div>
+          <label class="tg-item tg-item--disabled">
+            <div class="tg-track tg-track--on"><div class="tg-thumb"></div></div>
+            <span class="tg-label">不可用</span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 主题色对比 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">主题色对比</div>
+      <div class="section__subtitle">Blue（今日速递）vs Teal（全景）</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div style="display:flex; gap:48px; flex-wrap:wrap;">
+
+        <!-- Blue -->
+        <div>
+          <div class="subsection__label" style="margin-bottom:16px;">Brand/Blue/500 · #1985A1</div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <label class="tg-item" style="pointer-events:none;">
+              <div class="tg-track"><div class="tg-thumb"></div></div>
+              <span class="tg-label">Off</span>
+            </label>
+            <label class="tg-item" style="pointer-events:none;">
+              <div class="tg-track tg-track--on"><div class="tg-thumb"></div></div>
+              <span class="tg-label">On</span>
+            </label>
+            <label class="tg-item tg-item--loading">
+              <div class="tg-track tg-track--on"><div class="tg-thumb tg-thumb--loading"></div></div>
+              <span class="tg-label">On · Loading</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="width:1px; background:var(--neutral-200); align-self:stretch;"></div>
+
+        <!-- Teal -->
+        <div>
+          <div class="subsection__label" style="margin-bottom:16px;">Brand/Teal/500 · #13505B</div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <label class="tg-item" style="pointer-events:none;">
+              <div class="tg-track"><div class="tg-thumb"></div></div>
+              <span class="tg-label">Off</span>
+            </label>
+            <label class="tg-item" style="pointer-events:none;">
+              <div class="tg-track tg-track--on-teal" style="background:var(--brand-teal-500);">
+                <div class="tg-thumb" style="transform:translateX(14px);"></div>
+              </div>
+              <span class="tg-label">On</span>
+            </label>
+            <label class="tg-item tg-item--loading">
+              <div class="tg-track tg-track--on-teal" style="background:var(--brand-teal-500);">
+                <div class="tg-thumb tg-thumb--loading" style="transform:translateX(14px);"></div>
+              </div>
+              <span class="tg-label">On · Loading</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 可交互示例 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">可交互示例</div>
+      <div class="section__subtitle">点击切换；「异步模拟」按钮演示 Loading 状态（1.5 秒后生效）</div>
+    </div>
+
+    <div class="demo-canvas">
+      <div class="tg-group">
+
+        <label class="tg-item" id="toggle1" onclick="handleToggle(event, 'toggle1')">
+          <input type="checkbox" id="t1">
+          <div class="tg-track" id="track1"><div class="tg-thumb" id="thumb1"></div></div>
+          <span class="tg-label">每日论文推送</span>
+        </label>
+
+        <label class="tg-item" id="toggle2" onclick="handleToggle(event, 'toggle2')">
+          <input type="checkbox" id="t2" checked>
+          <div class="tg-track tg-track--on" id="track2"><div class="tg-thumb" id="thumb2"></div></div>
+          <span class="tg-label">邮件通知</span>
+        </label>
+
+        <label class="tg-item tg-item--disabled">
+          <input type="checkbox" disabled>
+          <div class="tg-track"><div class="tg-thumb"></div></div>
+          <span class="tg-label">高级功能（禁用）</span>
+        </label>
+
+      </div>
+
+      <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+        <button onclick="simulateAsync('toggle1','track1','thumb1')" style="font-size:13px; padding:6px 14px; border-radius:6px; border:1px solid var(--neutral-200); background:var(--neutral-100); cursor:pointer; color:var(--neutral-700);">
+          异步模拟：每日论文推送
+        </button>
+        <button onclick="simulateAsync('toggle2','track2','thumb2')" style="font-size:13px; padding:6px 14px; border-radius:6px; border:1px solid var(--neutral-200); background:var(--neutral-100); cursor:pointer; color:var(--neutral-700);">
+          异步模拟：邮件通知
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 规格速查 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">规格速查</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">尺寸与间距 · 仅 Medium 一个尺寸</div>
+      <table class="spec-table">
+        <thead><tr><th>属性</th><th>值</th><th>Token</th></tr></thead>
+        <tbody>
+          <tr><td>Track 尺寸</td><td>32 × 18px，border-radius: 9999px</td><td>—</td></tr>
+          <tr><td>Thumb 尺寸</td><td>14 × 14px，border-radius: 50%</td><td>—</td></tr>
+          <tr><td>Thumb 内边距</td><td>上下左右各 2px</td><td>—</td></tr>
+          <tr><td>Thumb 位移（On）</td><td>translateX(14px)（= 32 - 18）</td><td>—</td></tr>
+          <tr><td>Loading spinner 尺寸</td><td>8px，border 1.5px</td><td>—</td></tr>
+          <tr><td>控件 ↔ 标签间距</td><td>8px</td><td><span class="token">--space-inline-xs</span></td></tr>
+          <tr><td>Group 垂直间距</td><td>8px</td><td><span class="token">--space-stack-xs</span></td></tr>
+          <tr><td>标签字号</td><td>14px / 行高 1.5</td><td><span class="token">--ui-text-body</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">状态颜色</div>
+      <table class="spec-table">
+        <thead><tr><th>状态</th><th>Track</th><th>Thumb</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Off · Default</td>
+            <td><span class="token">Neutral/400</span></td>
+            <td><span class="token">Neutral/0</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>On · Default</td>
+            <td>主题色</td>
+            <td><span class="token">Neutral/0</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Off · Loading</td>
+            <td><span class="token">Neutral/400</span></td>
+            <td><span class="token">Neutral/0</span> + 转圈</td>
+            <td>Spinner 弧色 = <span class="token">Neutral/400</span></td>
+          </tr>
+          <tr>
+            <td>On · Loading</td>
+            <td>主题色</td>
+            <td><span class="token">Neutral/0</span> + 转圈</td>
+            <td>Spinner 弧色 = 主题色</td>
+          </tr>
+          <tr>
+            <td>Disabled（任意态）</td>
+            <td colspan="3">整体 <span class="token">opacity: 0.5</span>，不响应交互</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection__label">动效</div>
+      <table class="spec-table">
+        <thead><tr><th>动作</th><th>时长</th><th>缓动</th><th>属性</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Thumb 位移</td>
+            <td><span class="token">--duration-fast</span> 150ms</td>
+            <td><span class="token">--easing-enter</span> ease-out</td>
+            <td>transform: translateX</td>
+          </tr>
+          <tr>
+            <td>Track 颜色切换</td>
+            <td><span class="token">--duration-fast</span> 150ms</td>
+            <td><span class="token">--easing-enter</span> ease-out</td>
+            <td>background</td>
+          </tr>
+          <tr>
+            <td>Loading Spinner 旋转</td>
+            <td>600ms</td>
+            <td>linear infinite</td>
+            <td>transform: rotate</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 使用规则 -->
+  <div class="section">
+    <div class="section__header">
+      <div class="section__title">使用规则</div>
+    </div>
+    <div class="rule-list">
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>用于独立的布尔开关（开/关），操作即时生效或有明确的异步反馈</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>操作需要服务端确认时，点击后立即进入 Loading 状态，等待结果后再更新为最终态</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--do">✓</div>
+        <div>标签描述当前状态的含义，而非"开关"本身（用「每日推送」，而非「开启每日推送」）</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>不用于多选场景，多个选项并存时用 Checkbox</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>不用于需要「提交」才生效的表单项，用 Checkbox 代替</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon rule-icon--dont">✕</div>
+        <div>不在同一组内放置多个互斥的 Toggle，互斥场景用 Radio</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  /* 即时切换 */
+  function handleToggle(e, itemId) {
+    e.preventDefault();
+    const item = document.getElementById(itemId);
+    if (item.classList.contains('tg-item--loading')) return;
+    const track = item.querySelector('.tg-track');
+    const isOn = track.classList.contains('tg-track--on');
+    if (isOn) {
+      track.classList.remove('tg-track--on');
+    } else {
+      track.classList.add('tg-track--on');
+    }
+  }
+
+  /* 异步模拟：进入 Loading → 1.5s 后切换 */
+  function simulateAsync(itemId, trackId, thumbId) {
+    const item   = document.getElementById(itemId);
+    const track  = document.getElementById(trackId);
+    const thumb  = document.getElementById(thumbId);
+    if (item.classList.contains('tg-item--loading')) return;
+
+    item.classList.add('tg-item--loading');
+    thumb.classList.add('tg-thumb--loading');
+
+    setTimeout(() => {
+      const isOn = track.classList.contains('tg-track--on');
+      if (isOn) {
+        track.classList.remove('tg-track--on');
+      } else {
+        track.classList.add('tg-track--on');
+      }
+      item.classList.remove('tg-item--loading');
+      thumb.classList.remove('tg-thumb--loading');
+    }, 1500);
+  }
+</script>
+
+<script src="ds-shell.js"></script>
+</body>
+</html>
