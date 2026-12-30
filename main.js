@@ -3,13 +3,14 @@ import * as THREE from "three";
 /* ------------------------------------------------------------------ *
  * Config
  * ------------------------------------------------------------------ */
-const IMG_URL = "./portrait.jpg";
+const IMG_URL = "./portrait.jpg?v=2";
+const MASK_URL = "./portrait-mask.png?v=2";
 const isPhone = innerWidth < 700;
 const N = isPhone ? 80 : 120;          // voxel grid resolution (N x N)
 const SIZE = 8;                         // portrait size in world units
 const CELL = SIZE / N;
-// square crop around the subject, in source-image pixels (photo is 1770x1080)
-const CROP_REF = { w: 1770, h: 1080, x: 430, y: 150, s: 900 };
+// square crop centered on the subject in the 1024x1024 portrait
+const CROP_REF = { w: 1024, h: 1024, x: 96, y: 108, s: 912 };
 
 const smooth = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -26,8 +27,18 @@ renderer.setClearColor(0x000000, 1);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
 
+function isMobileView() {
+  return innerWidth <= 700;
+}
+
 function fitZ() {
   const half = THREE.MathUtils.degToRad(camera.fov / 2);
+  if (isMobileView()) {
+    // Frame the portrait snugly below HELLO and above the bottom info block
+    const zv = (SIZE * 1.88) / 2 / Math.tan(half);
+    const zh = (SIZE * 1.05) / 2 / (Math.tan(half) * camera.aspect);
+    return Math.max(zv, zh);
+  }
   const zv = (SIZE * 1.15) / 2 / Math.tan(half);
   const zh = (SIZE * 1.25) / 2 / (Math.tan(half) * camera.aspect);
   return Math.max(zv, zh);
@@ -39,14 +50,23 @@ function fitZ() {
 async function sampleImage() {
   const img = new Image();
   img.src = IMG_URL;
-  await img.decode();
+  const maskImg = new Image();
+  maskImg.src = MASK_URL;
+  await Promise.all([img.decode(), maskImg.decode()]);
   const kx = img.naturalWidth / CROP_REF.w, ky = img.naturalHeight / CROP_REF.h;
+  const mkx = maskImg.naturalWidth / CROP_REF.w, mky = maskImg.naturalHeight / CROP_REF.h;
 
   const cv = document.createElement("canvas");
   cv.width = cv.height = N;
   const ctx = cv.getContext("2d", { willReadFrequently: true });
   ctx.drawImage(img, CROP_REF.x * kx, CROP_REF.y * ky, CROP_REF.s * kx, CROP_REF.s * ky, 0, 0, N, N);
   const px = ctx.getImageData(0, 0, N, N).data;
+
+  const mcv = document.createElement("canvas");
+  mcv.width = mcv.height = N;
+  const mctx = mcv.getContext("2d", { willReadFrequently: true });
+  mctx.drawImage(maskImg, CROP_REF.x * mkx, CROP_REF.y * mky, CROP_REF.s * mkx, CROP_REF.s * mky, 0, 0, N, N);
+  const mpx = mctx.getImageData(0, 0, N, N).data;
 
   const bcv = document.createElement("canvas");
   bcv.width = bcv.height = N;
@@ -63,11 +83,6 @@ async function sampleImage() {
     maskTex: new Uint8Array(count * 4),
   };
 
-  // rough silhouette of this specific photo (normalized crop coords, v goes down)
-  const inHead = (u, v) => ((u - 0.5) / 0.215) ** 2 + ((v - 0.285) / 0.26) ** 2 < 1;
-  const inNeck = (u, v) => v > 0.45 && v < 0.65 && Math.abs(u - 0.5) < 0.1;
-  const inBody = (u, v) => Math.abs(u - 0.5) < 0.43 && v > 0.58 + 0.14 * ((u - 0.5) / 0.43) ** 4;
-
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
       const i = y * N + x, p = i * 4;
@@ -75,23 +90,28 @@ async function sampleImage() {
       const r = px[p] / 255, g = px[p + 1] / 255, b = px[p + 2] / 255;
       const raw = 0.299 * r + 0.587 * g + 0.114 * b;
       const bl = (0.299 * blur[p] + 0.587 * blur[p + 1] + 0.114 * blur[p + 2]) / 255;
-      const lum = Math.pow(Math.min(Math.max((raw - 0.025) / 0.75, 0), 1), 0.85);
+      const lum = Math.pow(Math.min(Math.max((raw - 0.02) / 0.92, 0), 1), 0.90);
 
-      const m = inHead(u, v) || inNeck(u, v) || inBody(u, v) || raw > 0.16 ? 1 : 0;
+      // pixel-accurate silhouette from person segmentation mask (keeps hair strands, drops street background)
+      const rawMask = mpx[p] / 255;
+      const m = rawMask > 0.25 ? smooth(0.25, 0.72, rawMask) : 0;
 
-      // fake depth: head ellipsoid + body cylinder + blurred brightness (nose/cheeks pop out)
-      const head = Math.sqrt(Math.max(0, 1 - ((u - 0.5) / 0.23) ** 2 - ((v - 0.3) / 0.3) ** 2));
-      const body = v > 0.55 ? 0.45 * Math.sqrt(Math.max(0, 1 - ((u - 0.5) / 0.45) ** 2)) : 0;
-      const depth = Math.min(1, 0.6 * head + 0.35 * Math.min(1, bl * 1.6) + body) * m;
+      // sculpted 3D depth tailored to this portrait: face pops forward, hair frames behind, shoulders/arms curve forward
+      const face = Math.sqrt(Math.max(0, 1 - ((u - 0.5) / 0.19) ** 2 - ((v - 0.34) / 0.23) ** 2));
+      const hair = Math.sqrt(Math.max(0, 1 - ((u - 0.5) / 0.28) ** 2 - ((v - 0.36) / 0.31) ** 2));
+      const body = v > 0.54 ? 0.42 * Math.sqrt(Math.max(0, 1 - ((u - 0.5) / 0.46) ** 2)) : 0;
+      const arms = v > 0.78 ? 0.16 * smooth(0.78, 0.94, v) * Math.sqrt(Math.max(0, 1 - ((u - 0.5) / 0.42) ** 2)) : 0;
+      const depth = Math.min(1, Math.max(0.62 * face, 0.36 * hair) + body + arms + 0.26 * bl) * m;
 
       out.uv[i * 2] = u; out.uv[i * 2 + 1] = v;
       out.rand[i] = Math.random();
       out.lum[i] = lum; out.depth[i] = depth; out.mask[i] = m;
-      // photo colour, lifted a bit so the dark shot reads on screen
-      out.col[i * 3] = Math.min(1, Math.pow(r, 0.75) * 1.25);
-      out.col[i * 3 + 1] = Math.min(1, Math.pow(g, 0.75) * 1.25);
-      out.col[i * 3 + 2] = Math.min(1, Math.pow(b, 0.75) * 1.25);
-      out.maskTex[p] = out.maskTex[p + 1] = out.maskTex[p + 2] = m * 255;
+      // balanced color curve so warm skin & light-grey sweatshirt stay natural without clipping
+      out.col[i * 3] = Math.min(1, Math.pow(r, 0.92) * 1.06);
+      out.col[i * 3 + 1] = Math.min(1, Math.pow(g, 0.92) * 1.05);
+      out.col[i * 3 + 2] = Math.min(1, Math.pow(b, 0.92) * 1.05);
+      const mt = Math.round(m * 255);
+      out.maskTex[p] = out.maskTex[p + 1] = out.maskTex[p + 2] = mt;
       out.maskTex[p + 3] = 255;
     }
   }
@@ -162,8 +182,8 @@ function makeHero(d) {
         mat3 R = rotX(tr * 1.1 * sin(ph)) * rotY(tr * 1.1 * cos(ph * 0.9 + aUv.x * 9.0));
         vec3 piv = vec3(0.0, 0.0, zlen * 0.5);
         p = R * (p - piv) + piv;
-        // dark voxels (hair / clothes) shrink a bit so the face reads first
-        p *= aMask * mix(0.55, 1.0, smoothstep(0.0, 0.3, aLum));
+        // dark voxels (hair) stay fuller so the silhouette reads cleanly while the face still leads
+        p *= aMask * mix(0.64, 1.0, smoothstep(0.0, 0.26, aLum));
 
         vec3 base = vec3((aUv.x - 0.5) * uSize, (0.5 - aUv.y) * uSize, 0.0);
         // intro: rows assemble top to bottom, flying in from depth
@@ -186,11 +206,11 @@ function makeHero(d) {
         vec3 L = normalize(vec3(-0.45, 0.55, 0.75));
         float diff = max(dot(vN, L), 0.0);
         float front = step(0.5, vN.z);
-        float l = pow(vLum, 1.1);
-        vec3 tint = vec3(0.70, 0.80, 0.92) * l;
-        vec3 base = mix(tint, vCol, 0.6);
-        vec3 col = base * (0.18 + 1.05 * diff) * mix(0.5, 1.0, front);
-        col *= 0.85 + 0.25 * vDepth;
+        float l = pow(vLum, 1.05);
+        vec3 tint = vec3(0.76, 0.82, 0.90) * l;
+        vec3 base = mix(tint, vCol, 0.78);
+        vec3 col = base * (0.24 + 0.96 * diff) * mix(0.55, 1.0, front);
+        col *= 0.86 + 0.24 * vDepth;
         // holographic thin-film foil under the pointer
         float ang = 1.0 - max(vN.z, 0.0);
         float spec = pow(max(dot(reflect(-L, vN), vec3(0.0, 0.0, 1.0)), 0.0), 28.0);
@@ -284,8 +304,10 @@ function makeHero(d) {
 
       pointer.sx += (pointer.x - pointer.sx) * Math.min(1, dt * 3);
       pointer.sy += (pointer.y - pointer.sy) * Math.min(1, dt * 3);
-      camera.position.set(pointer.sx * 0.35, pointer.sy * 0.22 + out * 1.6, fitZ() - out * 5);
-      camera.lookAt(0, -out * 0.8, 0);
+      // On mobile portrait, shift camera down so the voxel portrait sits nicely below HELLO
+      const mobileShiftY = isMobileView() ? -2.1 * (1 - out) : 0;
+      camera.position.set(pointer.sx * 0.35, pointer.sy * 0.22 + mobileShiftY + out * 1.6, fitZ() - out * 5);
+      camera.lookAt(0, mobileShiftY - out * 0.8, 0);
       camera.rotation.z = out * 0.12;
 
       mesh.updateMatrixWorld();
@@ -802,7 +824,14 @@ function updateNavState() {
   for (const sec of trackedSections) {
     if (sec.id !== "top" && getDocTop(sec) <= probe) currentId = sec.id;
   }
-  navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
+  navLinks.forEach((a) => {
+    const isActive = a.getAttribute("href") === `#${currentId}`;
+    const wasActive = a.classList.contains("active");
+    a.classList.toggle("active", isActive);
+    if (isActive && !wasActive && isMobileView()) {
+      a.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
+  });
 }
 addEventListener("scroll", updateNavState, { passive: true });
 addEventListener("resize", () => {
@@ -818,13 +847,26 @@ updateNavState();
 /* ------------------------------------------------------------------ *
  * Boot + loop
  * ------------------------------------------------------------------ */
-const data = await sampleImage();
+const bootStart = performance.now();
+const MIN_LOADER_MS = 1150;
+const loaderEl = document.getElementById("loader");
+
+const fontsReady = Promise.race([
+  document.fonts?.ready ?? Promise.resolve(),
+  new Promise((r) => setTimeout(r, 400)),
+]);
+const [data] = await Promise.all([sampleImage(), fontsReady]);
 const hero = makeHero(data);
-document.getElementById("loader").classList.add("done");
+
+const remaining = Math.max(0, MIN_LOADER_MS - (performance.now() - bootStart));
+if (remaining > 0) await new Promise((r) => setTimeout(r, remaining));
+
+loaderEl?.classList.add("done");
+document.body.classList.remove("is-loading");
 heroEl.classList.add("on");
 
 const clock = new THREE.Clock();
-const introStart = performance.now() + 300;
+const introStart = performance.now() + 180;
 let guideShown = false;
 
 function frame() {
